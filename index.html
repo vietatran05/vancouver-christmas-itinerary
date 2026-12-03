@@ -7,6 +7,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Vancouver Christmas Weekend Itinerary (Dec 12–13)</title>
 <link rel="apple-touch-icon" href="apple-touch-icon.jpeg">
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <style>
   :root {
     --bg-night: #0b192c;
@@ -648,10 +650,10 @@
       <div class="banner-pill">📅 Dec 12 – 13</div>
       <div class="header-controls">
         <button type="button" class="btn btn-edit-toggle" id="edit-toggle-btn" onclick="toggleEditMode()">✏️ Edit / Remove Items</button>
-        <button type="button" class="btn btn-refresh" id="refresh-btn" onclick="syncFromCloud()">🔄 Refresh</button>
+        <button type="button" class="btn btn-refresh" id="refresh-btn" onclick="manualRefresh()">🔄 Refresh</button>
         <button type="button" class="btn btn-reset" onclick="resetItinerary()">↺ Reset Default</button>
       </div>
-      <span class="sync-status" id="sync-status">Saved locally on this device</span>
+      <span class="sync-status" id="sync-status">Connecting live family sync...</span>
     </header>
 
     <div class="days-grid">
@@ -816,8 +818,7 @@
   </div>
 
 <script>
-  const FIREBASE_DB_URL = 'https://vancouver-xmas-itinerary-default-rtdb.firebaseio.com/';
-
+  const FIREBASE_DB_URL = 'https://vancouver-xmas-itinerary-default-rtdb.firebaseio.com';
   const STORAGE_KEY = 'van_xmas_itinerary_v3';
 
   const DEFAULT_DATA = {
@@ -952,6 +953,8 @@
     ]
   };
 
+  let pendingCloudData = null;
+
   function cloneDefaultData() {
     return JSON.parse(JSON.stringify(DEFAULT_DATA));
   }
@@ -972,9 +975,8 @@
     if (el) el.textContent = msg;
   }
 
-  function getFirebaseEndpoint() {
-    const clean = String(FIREBASE_DB_URL || '').trim().replace(/\/+$/, '');
-    return clean ? `${clean}/itinerary.json` : '';
+  function getCleanDbUrl() {
+    return String(FIREBASE_DB_URL || '').trim().replace(/\/+$/, '');
   }
 
   function parseStartMinutes(timeStr) {
@@ -1033,54 +1035,87 @@
     } catch (e) {}
   }
 
-  async function syncFromCloud() {
-    const endpoint = getFirebaseEndpoint();
-    const refreshBtn = document.getElementById('refresh-btn');
+  function isUserActivelyEditing() {
+    if (document.body.classList.contains('editing')) return true;
+    return Boolean(document.querySelector('.modal-backdrop.open'));
+  }
 
-    if (!endpoint) {
-      setSyncStatus('Saved locally on this device (add a Firebase URL to sync across phones)');
+  function applyRemoteData(normalized) {
+    appData = normalized;
+    sortAllDays();
+    saveLocalData();
+    renderAll();
+    setSyncStatus('Live sync active — shared family schedule');
+  }
+
+  let dbRef = null;
+
+  function initLiveSync() {
+    const cleanUrl = getCleanDbUrl();
+    if (!cleanUrl || typeof firebase === 'undefined') {
+      setSyncStatus('Saved locally on this device');
       return;
     }
 
-    if (refreshBtn) refreshBtn.disabled = true;
-    setSyncStatus('Refreshing latest family itinerary...');
     try {
-      const res = await fetch(endpoint, { cache: 'no-store' });
-      if (!res.ok) throw new Error('Network error');
-      const data = await res.json();
-      const normalized = normalizeData(data);
-      if (normalized) {
-        appData = normalized;
-        sortAllDays();
-        saveLocalData();
-        renderAll();
-        setSyncStatus('Synced with shared family schedule');
-      } else {
-        await pushToCloud(false);
+      if (!firebase.apps.length) {
+        firebase.initializeApp({ databaseURL: cleanUrl });
       }
+      dbRef = firebase.database().ref('itinerary');
+
+      dbRef.on('value', snapshot => {
+        const val = snapshot.val();
+        if (!val) {
+          dbRef.set(appData).catch(() => {});
+          setSyncStatus('Live sync active — shared family schedule');
+          return;
+        }
+
+        const normalized = normalizeData(val);
+        if (!normalized) return;
+
+        if (isUserActivelyEditing()) {
+          pendingCloudData = normalized;
+          setSyncStatus('New update available — finish editing to apply');
+          return;
+        }
+
+        pendingCloudData = null;
+        applyRemoteData(normalized);
+      }, () => {
+        setSyncStatus('Offline or sync unavailable — showing saved copy');
+      });
     } catch (e) {
-      setSyncStatus('Offline or sync unavailable — showing saved copy');
-    } finally {
-      if (refreshBtn) refreshBtn.disabled = false;
+      setSyncStatus('Saved locally (check FIREBASE_DB_URL)');
     }
   }
 
-  async function pushToCloud(updateLabel = true) {
-    const endpoint = getFirebaseEndpoint();
-    if (!endpoint) return;
-
-    if (updateLabel) setSyncStatus('Saving for everyone...');
-    try {
-      const res = await fetch(endpoint, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(appData)
-      });
-      if (!res.ok) throw new Error('Save failed');
-      setSyncStatus('Synced with shared family schedule');
-    } catch (e) {
-      setSyncStatus('Saved locally (cloud sync will retry next load)');
+  function manualRefresh() {
+    const cleanUrl = getCleanDbUrl();
+    if (!cleanUrl) {
+      setSyncStatus('Saved locally on this device');
+      return;
     }
+
+    if (dbRef) {
+      dbRef.once('value').then(snapshot => {
+        const normalized = normalizeData(snapshot.val());
+        if (normalized) {
+          pendingCloudData = null;
+          applyRemoteData(normalized);
+        }
+      }).catch(() => {
+        setSyncStatus('Offline or sync unavailable — showing saved copy');
+      });
+    }
+  }
+
+  function pushToCloud() {
+    if (!dbRef) return;
+    setSyncStatus('Saving for everyone...');
+    dbRef.set(appData)
+      .then(() => setSyncStatus('Live sync active — shared family schedule'))
+      .catch(() => setSyncStatus('Saved locally (will sync when online)'));
   }
 
   function persistData() {
@@ -1241,6 +1276,14 @@
     renderNotes();
   }
 
+  function flushPendingIfSafe() {
+    if (!isUserActivelyEditing() && pendingCloudData) {
+      const next = pendingCloudData;
+      pendingCloudData = null;
+      applyRemoteData(next);
+    }
+  }
+
   function updateProgress() {
     const tickets = appData.tickets || [];
     const total = tickets.length;
@@ -1275,10 +1318,12 @@
     const btn = document.getElementById('edit-toggle-btn');
     btn.classList.toggle('active', isEditing);
     btn.textContent = isEditing ? '✓ Done Editing' : '✏️ Edit / Remove Items';
+    if (!isEditing) flushPendingIfSafe();
   }
 
   function closeModal(modalId) {
     document.getElementById(modalId).classList.remove('open');
+    flushPendingIfSafe();
   }
 
   // --- STOPS ---
@@ -1452,7 +1497,7 @@
   });
 
   renderAll();
-  syncFromCloud();
+  initLiveSync();
 </script>
 </body>
 </html>
