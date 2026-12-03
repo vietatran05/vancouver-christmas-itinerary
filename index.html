@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>  
+<head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Vancouver Christmas Weekend Itinerary (Dec 12–13)</title>
@@ -45,7 +45,7 @@
   header {
     text-align: center;
     color: #fff;
-    padding: 20px 16px 28px;
+    padding: 20px 16px 24px;
   }
 
   .lights-bar {
@@ -60,7 +60,16 @@
     font-size: clamp(2rem, 4.5vw, 3.1rem);
     font-weight: 700;
     text-shadow: 0 3px 12px rgba(0, 0, 0, 0.5);
-    margin-bottom: 10px;
+    margin-bottom: 12px;
+  }
+
+  .header-controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-top: 14px;
   }
 
   .banner-pill {
@@ -69,11 +78,55 @@
     gap: 10px;
     background: linear-gradient(135deg, var(--red-festive), var(--red-dark));
     border: 2px solid #fca5a5;
-    padding: 8px 24px;
+    padding: 8px 22px;
     border-radius: 999px;
-    font-size: 1.15rem;
+    font-size: 1.05rem;
     font-weight: 700;
     box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: none;
+    border-radius: 999px;
+    padding: 9px 16px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
+  }
+
+  .btn:hover {
+    opacity: 0.92;
+    transform: translateY(-1px);
+  }
+
+  .btn-edit-toggle {
+    background: #fff;
+    color: var(--bg-night);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  }
+
+  .btn-edit-toggle.active {
+    background: #facc15;
+    color: #111827;
+  }
+
+  .btn-reset {
+    background: rgba(255, 255, 255, 0.14);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+  }
+
+  .btn-add-day {
+    background: rgba(255, 255, 255, 0.22);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    padding: 6px 14px;
+    font-size: 0.84rem;
+    margin-top: 10px;
   }
 
   .days-grid {
@@ -213,6 +266,8 @@
     padding: 4px 10px;
     border-radius: 6px;
     text-decoration: none;
+    cursor: pointer;
+    border: none;
     transition: opacity 0.15s;
   }
 
@@ -226,6 +281,18 @@
     border: 1px solid #bfdbfe;
   }
 
+  .chip-edit {
+    background: #fef3c7;
+    color: #92400e;
+    border: 1px solid #fcd34d;
+  }
+
+  .chip-del {
+    background: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fca5a5;
+  }
+
   .badge-opt {
     background: #dbeafe;
     color: #1e40af;
@@ -234,6 +301,103 @@
     padding: 2px 7px;
     border-radius: 999px;
     text-transform: uppercase;
+  }
+
+  .edit-actions {
+    display: none;
+    gap: 6px;
+    margin-top: 6px;
+  }
+
+  body.editing .edit-actions {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  /* Modal Form */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(11, 25, 44, 0.72);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 1000;
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+  }
+
+  .modal {
+    background: var(--card-cream);
+    border: 3px solid var(--card-border);
+    border-radius: 18px;
+    width: 100%;
+    max-width: 450px;
+    padding: 20px;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+  }
+
+  .modal h3 {
+    font-size: 1.2rem;
+    color: var(--bg-night);
+    margin-bottom: 14px;
+  }
+
+  .form-row-2 {
+    display: grid;
+    grid-template-columns: 1fr 90px;
+    gap: 10px;
+  }
+
+  .form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 12px;
+  }
+
+  .form-field label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #374151;
+  }
+
+  .form-field input {
+    width: 100%;
+    padding: 9px 11px;
+    border: 1.5px solid #d1c4a8;
+    border-radius: 9px;
+    background: #fff;
+    font-size: 0.95rem;
+    color: #111827;
+  }
+
+  .form-check {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  .modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+
+  .btn-cancel {
+    background: #e5e7eb;
+    color: #1f2937;
+  }
+
+  .btn-save {
+    background: var(--green-light);
+    color: #fff;
   }
 
   /* Bottom Section */
@@ -393,6 +557,10 @@
       <div class="lights-bar">🎄 ✨ ❄️ ✨ 🎄 ✨ ❄️ ✨ 🎄</div>
       <h1>Vancouver Christmas Weekend Itinerary</h1>
       <div class="banner-pill">📅 Dec 12 – 13</div>
+      <div class="header-controls">
+        <button type="button" class="btn btn-edit-toggle" id="edit-toggle-btn" onclick="toggleEditMode()">✏️ Edit / Remove Stops</button>
+        <button type="button" class="btn btn-reset" onclick="resetItinerary()">↺ Reset Default</button>
+      </div>
     </header>
 
     <div class="days-grid">
@@ -401,93 +569,9 @@
         <div class="day-header sat">
           <h2>📅 Saturday, Dec 12</h2>
           <p>Downtown Vancouver &amp; Langley</p>
+          <button type="button" class="btn btn-add-day" onclick="openAddModal('sat')">+ Add Stop</button>
         </div>
-        <div class="schedule-list">
-          <div class="item">
-            <div class="time-badge">10:00 AM</div>
-            <div class="item-body">
-              <div class="item-title">🥟 Dim Sum</div>
-            </div>
-          </div>
-
-          <div class="item">
-            <div class="time-badge">11:15 AM</div>
-            <div class="item-body">
-              <div class="item-title">🍪 <a href="https://www.google.com/maps/dir/?api=1&destination=Hyatt+Regency+Vancouver+655+Burrard+St+Vancouver+BC" target="_blank" rel="noopener">Gingerbread Lane</a></div>
-              <div class="item-sub">Hyatt Regency – open all day</div>
-              <div class="actions-row">
-                <a class="chip chip-dir" href="https://www.google.com/maps/dir/?api=1&destination=Hyatt+Regency+Vancouver+655+Burrard+St+Vancouver+BC" target="_blank" rel="noopener">🧭 Google Maps Directions</a>
-              </div>
-            </div>
-          </div>
-
-          <div class="item">
-            <div class="time-badge">12:00 PM</div>
-            <div class="item-body">
-              <div class="item-title">🕰️ <a href="https://www.google.com/maps/dir/?api=1&destination=Gastown+Steam+Clock+Vancouver+BC" target="_blank" rel="noopener">Gastown Steam Clock</a></div>
-              <div class="actions-row">
-                <a class="chip chip-dir" href="https://www.google.com/maps/dir/?api=1&destination=Gastown+Steam+Clock+Vancouver+BC" target="_blank" rel="noopener">🧭 Google Maps Directions</a>
-              </div>
-            </div>
-          </div>
-
-          <div class="item">
-            <div class="time-badge">12:30 PM</div>
-            <div class="item-body">
-              <div class="item-title">⛵ <a href="https://www.google.com/maps/dir/?api=1&destination=Canada+Place+Vancouver+BC" target="_blank" rel="noopener">Canada Place Waterfront</a></div>
-              <div class="actions-row">
-                <a class="chip chip-dir" href="https://www.google.com/maps/dir/?api=1&destination=Canada+Place+Vancouver+BC" target="_blank" rel="noopener">🧭 Google Maps Directions</a>
-              </div>
-            </div>
-          </div>
-
-          <div class="item">
-            <div class="time-badge">1:00 – 3:00 PM</div>
-            <div class="item-body">
-              <div class="item-title">🎪 <a href="https://www.google.com/maps/dir/?api=1&destination=Vancouver+Christmas+Market+Jack+Poole+Plaza+Vancouver+BC" target="_blank" rel="noopener">Vancouver Christmas Market</a></div>
-              <div class="item-sub">Ticket required</div>
-              <div class="actions-row">
-                <a class="chip chip-dir" href="https://www.google.com/maps/dir/?api=1&destination=Vancouver+Christmas+Market+Jack+Poole+Plaza+Vancouver+BC" target="_blank" rel="noopener">🧭 Google Maps Directions</a>
-              </div>
-            </div>
-          </div>
-
-          <div class="item">
-            <div class="time-badge">3:00 – 4:15 PM</div>
-            <div class="item-body">
-              <div class="item-title">🚗 Drive to Langley / Nap time</div>
-            </div>
-          </div>
-
-          <div class="item">
-            <div class="time-badge">4:30 – 5:45 PM</div>
-            <div class="item-body">
-              <div class="item-title">🍴 Dinner in Langley</div>
-            </div>
-          </div>
-
-          <div class="item">
-            <div class="time-badge">6:00 – 7:30 PM</div>
-            <div class="item-body">
-              <div class="item-title">✨ <a href="https://www.google.com/maps/dir/?api=1&destination=Glow+Langley+6690+216+St+Langley+BC" target="_blank" rel="noopener">Glow Langley</a></div>
-              <div class="item-sub">Ticket required</div>
-              <div class="actions-row">
-                <a class="chip chip-dir" href="https://www.google.com/maps/dir/?api=1&destination=Glow+Langley+6690+216+St+Langley+BC" target="_blank" rel="noopener">🧭 Google Maps Directions</a>
-              </div>
-            </div>
-          </div>
-
-          <div class="item optional">
-            <div class="time-badge">8:15 – 9:30 PM</div>
-            <div class="item-body">
-              <div class="item-title">🎄 <a href="https://www.google.com/maps/dir/?api=1&destination=1123+272+St+Aldergrove+BC" target="_blank" rel="noopener">Merry &amp; Bright</a> <span class="badge-opt">Optional</span></div>
-              <div class="item-sub">Martini Town, Aldergrove (1123 272 Street)</div>
-              <div class="actions-row">
-                <a class="chip chip-dir" href="https://www.google.com/maps/dir/?api=1&destination=1123+272+St+Aldergrove+BC" target="_blank" rel="noopener">🧭 Google Maps Directions</a>
-              </div>
-            </div>
-          </div>
-        </div>
+        <div class="schedule-list" id="list-sat"></div>
       </section>
 
       <!-- SUNDAY -->
@@ -495,69 +579,9 @@
         <div class="day-header sun">
           <h2>📅 Sunday, Dec 13</h2>
           <p>North Vancouver &rarr; Langley &rarr; Home</p>
+          <button type="button" class="btn btn-add-day" onclick="openAddModal('sun')">+ Add Stop</button>
         </div>
-        <div class="schedule-list">
-          <div class="item">
-            <div class="time-badge">9:30 AM</div>
-            <div class="item-body">
-              <div class="item-title">🥐 Breakfast</div>
-            </div>
-          </div>
-
-          <div class="item">
-            <div class="time-badge">11:00 AM – 1:30 PM</div>
-            <div class="item-body">
-              <div class="item-title">🎅 <a href="https://www.google.com/maps/dir/?api=1&destination=The+Shipyards+North+Vancouver+BC" target="_blank" rel="noopener">Shipyards Christmas Market &amp; Lunch</a></div>
-              <div class="item-sub">The Shipyards, North Vancouver (open 11:00 AM – 9:00 PM)</div>
-              <div class="actions-row">
-                <a class="chip chip-dir" href="https://www.google.com/maps/dir/?api=1&destination=The+Shipyards+North+Vancouver+BC" target="_blank" rel="noopener">🧭 Google Maps Directions</a>
-              </div>
-            </div>
-          </div>
-
-          <div class="item">
-            <div class="time-badge">1:30 – 2:45 PM</div>
-            <div class="item-body">
-              <div class="item-title">💤 Nap / Relax</div>
-            </div>
-          </div>
-
-          <div class="item">
-            <div class="time-badge">3:00 – 5:00 PM</div>
-            <div class="item-body">
-              <div class="item-title">🌉 <a href="https://www.google.com/maps/dir/?api=1&destination=Capilano+Suspension+Bridge+Park+North+Vancouver+BC" target="_blank" rel="noopener">Canyon Lights (Suspension Bridge)</a></div>
-              <div class="item-sub">Ticket required</div>
-              <div class="actions-row">
-                <a class="chip chip-dir" href="https://www.google.com/maps/dir/?api=1&destination=Capilano+Suspension+Bridge+Park+North+Vancouver+BC" target="_blank" rel="noopener">🧭 Google Maps Directions</a>
-              </div>
-            </div>
-          </div>
-
-          <div class="item">
-            <div class="time-badge">5:00 – 6:30 PM</div>
-            <div class="item-body">
-              <div class="item-title">🚗 Drive to Aldergrove (Langley)</div>
-            </div>
-          </div>
-
-          <div class="item">
-            <div class="time-badge">6:30 – 8:00 PM</div>
-            <div class="item-body">
-              <div class="item-title">🎄 <a href="https://www.google.com/maps/dir/?api=1&destination=1123+272+St+Aldergrove+BC" target="_blank" rel="noopener">Merry &amp; Bright</a></div>
-              <div class="item-sub">Martini Town, Aldergrove (1123 272 Street) • Ticket required</div>
-              <div class="actions-row">
-                <a class="chip chip-dir" href="https://www.google.com/maps/dir/?api=1&destination=1123+272+St+Aldergrove+BC" target="_blank" rel="noopener">🧭 Google Maps Directions</a>
-              </div>
-            </div>
-          </div>
-
-          <div class="item">
-            <div class="time-badge">8:00 PM</div>
-            <div class="item-body">
-              <div class="item-title">🏠 Head home (via border)</div>
-            </div>
-          </div>
-        </div>
+        <div class="schedule-list" id="list-sun"></div>
       </section>
     </div>
 
@@ -632,12 +656,361 @@
     </div>
   </div>
 
-<script>
-  const STORAGE_KEY = 'van_xmas_tickets_v2';
+  <!-- ADD / EDIT STOP MODAL -->
+  <div class="modal-backdrop" id="stop-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal">
+      <h3 id="modal-title">Add Stop</h3>
+      <form id="stop-form" onsubmit="saveStop(event)">
+        <input type="hidden" id="edit-day">
+        <input type="hidden" id="edit-index">
 
-  function loadState() {
+        <div class="form-row-2">
+          <div class="form-field">
+            <label for="stop-time">Time (auto-sorts in order)</label>
+            <input type="text" id="stop-time" placeholder="e.g. 9:00 AM or 1:00 – 3:00 PM" required>
+          </div>
+          <div class="form-field">
+            <label for="stop-emoji">Icon</label>
+            <input type="text" id="stop-emoji" placeholder="✨" maxlength="6">
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="stop-title">Activity / Place Name</label>
+          <input type="text" id="stop-title" placeholder="e.g. Coffee & Pastries" required>
+        </div>
+
+        <div class="form-field">
+          <label for="stop-sub">Notes (optional)</label>
+          <input type="text" id="stop-sub" placeholder="e.g. Ticket required or open all day">
+        </div>
+
+        <div class="form-field">
+          <label for="stop-dest">Google Maps Address or Link (optional)</label>
+          <input type="text" id="stop-dest" placeholder="e.g. Gastown Vancouver BC or https://...">
+        </div>
+
+        <div class="form-check">
+          <input type="checkbox" id="stop-optional">
+          <label for="stop-optional">Optional stop</label>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-cancel" onclick="closeModal()">Cancel</button>
+          <button type="submit" class="btn btn-save">Save Stop</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+<script>
+  const TICKETS_STORAGE_KEY = 'van_xmas_tickets_v2';
+  const SCHEDULE_STORAGE_KEY = 'van_xmas_schedule_v2';
+
+  const DEFAULT_SCHEDULE = {
+    sat: [
+      { time: '10:00 AM', emoji: '🥟', title: 'Dim Sum', sub: '', dest: '', optional: false },
+      {
+        time: '11:15 AM',
+        emoji: '🍪',
+        title: 'Gingerbread Lane',
+        sub: 'Hyatt Regency – open all day',
+        dest: 'Hyatt Regency Vancouver 655 Burrard St Vancouver BC',
+        optional: false
+      },
+      {
+        time: '12:00 PM',
+        emoji: '🕰️',
+        title: 'Gastown Steam Clock',
+        sub: '',
+        dest: 'Gastown Steam Clock Vancouver BC',
+        optional: false
+      },
+      {
+        time: '12:30 PM',
+        emoji: '⛵',
+        title: 'Canada Place Waterfront',
+        sub: '',
+        dest: 'Canada Place Vancouver BC',
+        optional: false
+      },
+      {
+        time: '1:00 – 3:00 PM',
+        emoji: '🎪',
+        title: 'Vancouver Christmas Market',
+        sub: 'Ticket required',
+        dest: 'Vancouver Christmas Market Jack Poole Plaza Vancouver BC',
+        optional: false
+      },
+      { time: '3:00 – 4:15 PM', emoji: '🚗', title: 'Drive to Langley / Nap time', sub: '', dest: '', optional: false },
+      { time: '4:30 – 5:45 PM', emoji: '🍴', title: 'Dinner in Langley', sub: '', dest: '', optional: false },
+      {
+        time: '6:00 – 7:30 PM',
+        emoji: '✨',
+        title: 'Glow Langley',
+        sub: 'Ticket required',
+        dest: 'Glow Langley 6690 216 St Langley BC',
+        optional: false
+      },
+      {
+        time: '8:15 – 9:30 PM',
+        emoji: '🎄',
+        title: 'Merry & Bright',
+        sub: 'Martini Town, Aldergrove (1123 272 Street)',
+        dest: '1123 272 St Aldergrove BC',
+        optional: true
+      }
+    ],
+    sun: [
+      { time: '9:30 AM', emoji: '🥐', title: 'Breakfast', sub: '', dest: '', optional: false },
+      {
+        time: '11:00 AM – 1:30 PM',
+        emoji: '🎅',
+        title: 'Shipyards Christmas Market & Lunch',
+        sub: 'The Shipyards, North Vancouver (open 11:00 AM – 9:00 PM)',
+        dest: 'The Shipyards North Vancouver BC',
+        optional: false
+      },
+      { time: '1:30 – 2:45 PM', emoji: '💤', title: 'Nap / Relax', sub: '', dest: '', optional: false },
+      {
+        time: '3:00 – 5:00 PM',
+        emoji: '🌉',
+        title: 'Canyon Lights (Suspension Bridge)',
+        sub: 'Ticket required',
+        dest: 'Capilano Suspension Bridge Park North Vancouver BC',
+        optional: false
+      },
+      { time: '5:00 – 6:30 PM', emoji: '🚗', title: 'Drive to Aldergrove (Langley)', sub: '', dest: '', optional: false },
+      {
+        time: '6:30 – 8:00 PM',
+        emoji: '🎄',
+        title: 'Merry & Bright',
+        sub: 'Martini Town, Aldergrove (1123 272 Street) • Ticket required',
+        dest: '1123 272 St Aldergrove BC',
+        optional: false
+      },
+      { time: '8:00 PM', emoji: '🏠', title: 'Head home (via border)', sub: '', dest: '', optional: false }
+    ]
+  };
+
+  function parseStartMinutes(timeStr) {
+    const raw = String(timeStr || '').trim();
+    if (!raw) return Number.MAX_SAFE_INTEGER;
+
+    // Extract the start portion before a range separator (-, –, —, to)
+    const startPart = raw.split(/\s*(?:–|—|-|\bto\b)\s*/i)[0].trim();
+    const match = startPart.match(/^(\d{1,2})(?::(\d{2}))?\s*(am|pm)?/i);
+    if (!match) return Number.MAX_SAFE_INTEGER;
+
+    let hours = parseInt(match[1], 10);
+    const minutes = match[2] ? parseInt(match[2], 10) : 0;
+    const period = match[3] ? match[3].toLowerCase() : null;
+
+    if (period === 'am') {
+      if (hours === 12) hours = 0;
+    } else if (period === 'pm') {
+      if (hours !== 12) hours += 12;
+    } else {
+      // No AM/PM written: treat 1–7 as afternoon/evening for typical trip schedules, 8–11 as morning, 12 as noon
+      if (hours >= 1 && hours <= 7) hours += 12;
+    }
+
+    return hours * 60 + minutes;
+  }
+
+  function sortDayItems(dayKey) {
+    const list = scheduleData[dayKey] || [];
+    list.sort((a, b) => {
+      const diff = parseStartMinutes(a.time) - parseStartMinutes(b.time);
+      return diff !== 0 ? diff : String(a.title || '').localeCompare(String(b.title || ''));
+    });
+  }
+
+  function sortAllDays() {
+    sortDayItems('sat');
+    sortDayItems('sun');
+  }
+
+  let scheduleData = loadSchedule();
+  sortAllDays();
+
+  function cloneDefaultSchedule() {
+    return JSON.parse(JSON.stringify(DEFAULT_SCHEDULE));
+  }
+
+  function loadSchedule() {
     try {
-      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+      const raw = localStorage.getItem(SCHEDULE_STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed.sat) && Array.isArray(parsed.sun)) {
+          return parsed;
+        }
+      }
+    } catch (e) {}
+    return cloneDefaultSchedule();
+  }
+
+  function saveSchedule() {
+    sortAllDays();
+    try {
+      localStorage.setItem(SCHEDULE_STORAGE_KEY, JSON.stringify(scheduleData));
+    } catch (e) {}
+  }
+
+  function escapeHtml(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function buildMapsUrl(dest) {
+    const trimmed = String(dest || '').trim();
+    if (!trimmed) return '';
+    if (/^https?:\/\//i.test(trimmed)) return trimmed;
+    return 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(trimmed);
+  }
+
+  function renderDay(dayKey) {
+    const container = document.getElementById('list-' + dayKey);
+    const items = scheduleData[dayKey] || [];
+    container.innerHTML = '';
+
+    items.forEach((item, idx) => {
+      const mapUrl = buildMapsUrl(item.dest);
+      const article = document.createElement('div');
+      article.className = 'item' + (item.optional ? ' optional' : '');
+
+      const titleText = escapeHtml(item.title);
+      const titleHtml = mapUrl
+        ? `<a href="${escapeHtml(mapUrl)}" target="_blank" rel="noopener">${titleText}</a>`
+        : titleText;
+
+      const optBadge = item.optional ? ' <span class="badge-opt">Optional</span>' : '';
+      const emojiPrefix = item.emoji ? `${escapeHtml(item.emoji)} ` : '';
+      const subHtml = item.sub ? `<div class="item-sub">${escapeHtml(item.sub)}</div>` : '';
+      const dirHtml = mapUrl
+        ? `<div class="actions-row"><a class="chip chip-dir" href="${escapeHtml(mapUrl)}" target="_blank" rel="noopener">🧭 Google Maps Directions</a></div>`
+        : '';
+
+      article.innerHTML = `
+        <div class="time-badge">${escapeHtml(item.time)}</div>
+        <div class="item-body">
+          <div class="item-title">${emojiPrefix}${titleHtml}${optBadge}</div>
+          ${subHtml}
+          ${dirHtml}
+          <div class="edit-actions">
+            <button type="button" class="chip chip-edit" onclick="openEditModal('${dayKey}', ${idx})">✏️ Edit</button>
+            <button type="button" class="chip chip-del" onclick="removeStop('${dayKey}', ${idx})">🗑️ Remove</button>
+          </div>
+        </div>
+      `;
+
+      container.appendChild(article);
+    });
+  }
+
+  function renderAllDays() {
+    renderDay('sat');
+    renderDay('sun');
+  }
+
+  function toggleEditMode() {
+    const isEditing = document.body.classList.toggle('editing');
+    const btn = document.getElementById('edit-toggle-btn');
+    btn.classList.toggle('active', isEditing);
+    btn.textContent = isEditing ? '✓ Done Editing' : '✏️ Edit / Remove Stops';
+  }
+
+  function openAddModal(dayKey) {
+    document.getElementById('modal-title').textContent =
+      dayKey === 'sat' ? 'Add Stop – Saturday, Dec 12' : 'Add Stop – Sunday, Dec 13';
+    document.getElementById('edit-day').value = dayKey;
+    document.getElementById('edit-index').value = '';
+    document.getElementById('stop-time').value = '';
+    document.getElementById('stop-emoji').value = '✨';
+    document.getElementById('stop-title').value = '';
+    document.getElementById('stop-sub').value = '';
+    document.getElementById('stop-dest').value = '';
+    document.getElementById('stop-optional').checked = false;
+    document.getElementById('stop-modal').classList.add('open');
+    document.getElementById('stop-time').focus();
+  }
+
+  function openEditModal(dayKey, idx) {
+    const item = scheduleData[dayKey][idx];
+    if (!item) return;
+
+    document.getElementById('modal-title').textContent = 'Edit Stop';
+    document.getElementById('edit-day').value = dayKey;
+    document.getElementById('edit-index').value = String(idx);
+    document.getElementById('stop-time').value = item.time || '';
+    document.getElementById('stop-emoji').value = item.emoji || '';
+    document.getElementById('stop-title').value = item.title || '';
+    document.getElementById('stop-sub').value = item.sub || '';
+    document.getElementById('stop-dest').value = item.dest || '';
+    document.getElementById('stop-optional').checked = Boolean(item.optional);
+    document.getElementById('stop-modal').classList.add('open');
+    document.getElementById('stop-title').focus();
+  }
+
+  function closeModal() {
+    document.getElementById('stop-modal').classList.remove('open');
+  }
+
+  function saveStop(event) {
+    event.preventDefault();
+    const dayKey = document.getElementById('edit-day').value;
+    const idxVal = document.getElementById('edit-index').value;
+
+    const updated = {
+      time: document.getElementById('stop-time').value.trim(),
+      emoji: document.getElementById('stop-emoji').value.trim(),
+      title: document.getElementById('stop-title').value.trim(),
+      sub: document.getElementById('stop-sub').value.trim(),
+      dest: document.getElementById('stop-dest').value.trim(),
+      optional: document.getElementById('stop-optional').checked
+    };
+
+    if (!updated.time || !updated.title) return;
+
+    if (idxVal === '') {
+      scheduleData[dayKey].push(updated);
+    } else {
+      scheduleData[dayKey][Number(idxVal)] = updated;
+    }
+
+    saveSchedule();
+    renderAllDays();
+    closeModal();
+  }
+
+  function removeStop(dayKey, idx) {
+    const item = scheduleData[dayKey][idx];
+    const label = item ? item.title : 'this stop';
+    if (!confirm(`Remove "${label}" from the itinerary?`)) return;
+
+    scheduleData[dayKey].splice(idx, 1);
+    saveSchedule();
+    renderAllDays();
+  }
+
+  function resetItinerary() {
+    if (!confirm('Reset the itinerary back to the default Dec 12–13 schedule?')) return;
+    scheduleData = cloneDefaultSchedule();
+    saveSchedule();
+    renderAllDays();
+  }
+
+  document.getElementById('stop-modal').addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+  });
+
+  function loadTicketState() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(TICKETS_STORAGE_KEY) || '{}');
       for (let i = 1; i <= 4; i++) {
         const chk = document.getElementById('chk-' + i);
         if (saved['chk-' + i]) chk.checked = true;
@@ -672,12 +1045,13 @@
 
     if (save) {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        localStorage.setItem(TICKETS_STORAGE_KEY, JSON.stringify(state));
       } catch (e) {}
     }
   }
 
-  loadState();
+  renderAllDays();
+  loadTicketState();
 </script>
 </body>
 </html>
