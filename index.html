@@ -147,6 +147,14 @@
     margin-top: 10px;
   }
 
+  .btn-panel-add {
+    background: var(--green-light);
+    color: #fff;
+    min-height: 34px;
+    padding: 6px 12px;
+    font-size: 0.8rem;
+  }
+
   .days-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
@@ -293,10 +301,10 @@
     align-items: center;
     justify-content: center;
     gap: 4px;
-    min-height: 34px;
-    font-size: 0.8rem;
+    min-height: 32px;
+    font-size: 0.78rem;
     font-weight: 600;
-    padding: 6px 11px;
+    padding: 5px 10px;
     border-radius: 8px;
     text-decoration: none;
     cursor: pointer;
@@ -339,7 +347,7 @@
 
   .edit-actions {
     display: none;
-    gap: 8px;
+    gap: 6px;
     margin-top: 6px;
   }
 
@@ -402,15 +410,25 @@
     color: #374151;
   }
 
-  .form-field input {
+  .form-field input,
+  .form-field textarea {
     width: 100%;
-    min-height: 42px;
     padding: 9px 12px;
     border: 1.5px solid #d1c4a8;
     border-radius: 10px;
     background: #fff;
     font-size: 16px;
+    font-family: inherit;
     color: #111827;
+  }
+
+  .form-field input {
+    min-height: 42px;
+  }
+
+  .form-field textarea {
+    min-height: 84px;
+    resize: vertical;
   }
 
   .form-check {
@@ -463,6 +481,8 @@
     border-radius: 20px;
     padding: 18px;
     box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    display: flex;
+    flex-direction: column;
   }
 
   .panel-header {
@@ -479,6 +499,13 @@
   .panel-header h3 {
     font-size: 1.2rem;
     color: #7c2d12;
+  }
+
+  .panel-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
   }
 
   .tickets-grid {
@@ -517,6 +544,7 @@
     flex-direction: column;
     gap: 3px;
     min-width: 0;
+    flex: 1;
   }
 
   .ticket-info label {
@@ -585,6 +613,12 @@
   .notes-list li span.check {
     color: var(--green-light);
     font-weight: 900;
+    flex-shrink: 0;
+  }
+
+  .note-content {
+    min-width: 0;
+    flex: 1;
   }
 
   .notes-list a {
@@ -596,6 +630,13 @@
   .notes-list a:hover {
     text-decoration: underline;
   }
+
+  .empty-hint {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    font-style: italic;
+    padding: 6px 2px;
+  }
 </style>
 </head>
 <body>
@@ -605,7 +646,7 @@
       <h1>Vancouver Christmas Weekend Itinerary</h1>
       <div class="banner-pill">📅 Dec 12 – 13</div>
       <div class="header-controls">
-        <button type="button" class="btn btn-edit-toggle" id="edit-toggle-btn" onclick="toggleEditMode()">✏️ Edit / Remove Stops</button>
+        <button type="button" class="btn btn-edit-toggle" id="edit-toggle-btn" onclick="toggleEditMode()">✏️ Edit / Remove Items</button>
         <button type="button" class="btn btn-reset" onclick="resetItinerary()">↺ Reset Default</button>
       </div>
       <span class="sync-status" id="sync-status">Saved locally on this device</span>
@@ -617,7 +658,7 @@
         <div class="day-header sat">
           <h2>📅 Saturday, Dec 12</h2>
           <p>Downtown Vancouver &amp; Langley</p>
-          <button type="button" class="btn btn-add-day" onclick="openAddModal('sat')">+ Add Stop</button>
+          <button type="button" class="btn btn-add-day" onclick="openStopModal('sat')">+ Add Stop</button>
         </div>
         <div class="schedule-list" id="list-sat"></div>
       </section>
@@ -627,7 +668,7 @@
         <div class="day-header sun">
           <h2>📅 Sunday, Dec 13</h2>
           <p>North Vancouver &rarr; Langley &rarr; Home</p>
-          <button type="button" class="btn btn-add-day" onclick="openAddModal('sun')">+ Add Stop</button>
+          <button type="button" class="btn btn-add-day" onclick="openStopModal('sun')">+ Add Stop</button>
         </div>
         <div class="schedule-list" id="list-sun"></div>
       </section>
@@ -637,80 +678,36 @@
     <div class="bottom-grid">
       <section class="panel">
         <div class="panel-header">
-          <h3>🎟️ Tickets to Purchase (4)</h3>
-          <span style="font-size: 0.82rem; color: #6b7280;">Click boxes to track</span>
-        </div>
-
-        <div class="tickets-grid">
-          <div class="ticket-card" id="card-1">
-            <input type="checkbox" id="chk-1" onchange="updateProgress()">
-            <div class="ticket-info">
-              <label for="chk-1">Vancouver Christmas Market</label>
-              <div class="ticket-time">Sat, Dec 12 – 1:00 PM</div>
-              <a class="ticket-link" href="https://www.vancouverchristmasmarket.com/" target="_blank" rel="noopener">https://www.vancouverchristmasmarket.com/</a>
-            </div>
-          </div>
-
-          <div class="ticket-card" id="card-2">
-            <input type="checkbox" id="chk-2" onchange="updateProgress()">
-            <div class="ticket-info">
-              <label for="chk-2">Glow Langley</label>
-              <div class="ticket-time">Sat, Dec 12 – 6:00 PM</div>
-              <a class="ticket-link" href="https://langley.glowgardens.com/" target="_blank" rel="noopener">https://langley.glowgardens.com/</a>
-            </div>
-          </div>
-
-          <div class="ticket-card" id="card-3">
-            <input type="checkbox" id="chk-3" onchange="updateProgress()">
-            <div class="ticket-info">
-              <label for="chk-3">Canyon Lights</label>
-              <div class="ticket-time">Sun, Dec 13 – 3:00 PM</div>
-              <a class="ticket-link" href="https://www.capbridge.com/tickets-and-hours/" target="_blank" rel="noopener">https://www.capbridge.com/tickets-and-hours/</a>
-            </div>
-          </div>
-
-          <div class="ticket-card" id="card-4">
-            <input type="checkbox" id="chk-4" onchange="updateProgress()">
-            <div class="ticket-info">
-              <label for="chk-4">Merry &amp; Bright</label>
-              <div class="ticket-time">Sun, Dec 13 – 6:30 PM</div>
-              <a class="ticket-link" href="https://merrybright.ca/" target="_blank" rel="noopener">https://merrybright.ca/</a>
-            </div>
+          <h3 id="tickets-heading">🎟️ Tickets to Purchase (4)</h3>
+          <div class="panel-header-actions">
+            <span style="font-size: 0.82rem; color: #6b7280;">Click boxes to track</span>
+            <button type="button" class="btn btn-panel-add" onclick="openTicketModal()">+ Add Ticket</button>
           </div>
         </div>
 
+        <div class="tickets-grid" id="tickets-list"></div>
         <div class="progress-bar" id="progress-bar">0 of 4 bookings completed</div>
       </section>
 
       <section class="panel">
         <div class="panel-header">
           <h3>📌 Quick Notes</h3>
+          <div class="panel-header-actions">
+            <button type="button" class="btn btn-panel-add" onclick="openNoteModal()">+ Add Note</button>
+          </div>
         </div>
-        <ul class="notes-list">
-          <li>
-            <span class="check">✔</span>
-            <div><strong>Merry &amp; Bright:</strong> <a href="https://www.google.com/maps/dir/?api=1&destination=1123+272+St+Aldergrove+BC" target="_blank" rel="noopener">Martini Town, Aldergrove (1123 272 Street)</a></div>
-          </li>
-          <li>
-            <span class="check">✔</span>
-            <div>Open 3:00 – 10:00 PM (both days).</div>
-          </li>
-          <li>
-            <span class="check">✔</span>
-            <div>Aldergrove is near the US border, perfect as the last stop before heading home.</div>
-          </li>
-        </ul>
+        <ul class="notes-list" id="notes-list"></ul>
       </section>
     </div>
   </div>
 
-  <!-- ADD / EDIT STOP MODAL -->
-  <div class="modal-backdrop" id="stop-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <!-- STOP MODAL -->
+  <div class="modal-backdrop" id="stop-modal" role="dialog" aria-modal="true" aria-labelledby="stop-modal-title">
     <div class="modal">
-      <h3 id="modal-title">Add Stop</h3>
+      <h3 id="stop-modal-title">Add Stop</h3>
       <form id="stop-form" onsubmit="saveStop(event)">
-        <input type="hidden" id="edit-day">
-        <input type="hidden" id="edit-index">
+        <input type="hidden" id="edit-stop-day">
+        <input type="hidden" id="edit-stop-index">
 
         <div class="form-row-2">
           <div class="form-field">
@@ -744,8 +741,73 @@
         </div>
 
         <div class="modal-actions">
-          <button type="button" class="btn btn-cancel" onclick="closeModal()">Cancel</button>
+          <button type="button" class="btn btn-cancel" onclick="closeModal('stop-modal')">Cancel</button>
           <button type="submit" class="btn btn-save">Save Stop</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- TICKET MODAL -->
+  <div class="modal-backdrop" id="ticket-modal" role="dialog" aria-modal="true" aria-labelledby="ticket-modal-title">
+    <div class="modal">
+      <h3 id="ticket-modal-title">Add Ticket</h3>
+      <form id="ticket-form" onsubmit="saveTicket(event)">
+        <input type="hidden" id="edit-ticket-index">
+
+        <div class="form-field">
+          <label for="ticket-name">Event / Ticket Name</label>
+          <input type="text" id="ticket-name" placeholder="e.g. Vancouver Christmas Market" required>
+        </div>
+
+        <div class="form-field">
+          <label for="ticket-time">Day &amp; Time</label>
+          <input type="text" id="ticket-time" placeholder="e.g. Sat, Dec 12 – 1:00 PM">
+        </div>
+
+        <div class="form-field">
+          <label for="ticket-url">Booking Link (optional)</label>
+          <input type="text" id="ticket-url" placeholder="https://...">
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-cancel" onclick="closeModal('ticket-modal')">Cancel</button>
+          <button type="submit" class="btn btn-save">Save Ticket</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- NOTE MODAL -->
+  <div class="modal-backdrop" id="note-modal" role="dialog" aria-modal="true" aria-labelledby="note-modal-title">
+    <div class="modal">
+      <h3 id="note-modal-title">Add Note</h3>
+      <form id="note-form" onsubmit="saveNote(event)">
+        <input type="hidden" id="edit-note-index">
+
+        <div class="form-field">
+          <label for="note-label">Label / Bold Prefix (optional)</label>
+          <input type="text" id="note-label" placeholder="e.g. Merry & Bright: or Parking:">
+        </div>
+
+        <div class="form-field">
+          <label for="note-text">Note Text</label>
+          <textarea id="note-text" placeholder="e.g. Martini Town, Aldergrove (1123 272 Street)" required></textarea>
+        </div>
+
+        <div class="form-field">
+          <label for="note-url">Link URL (optional)</label>
+          <input type="text" id="note-url" placeholder="https://www.google.com/maps/dir/?api=1&destination=...">
+        </div>
+
+        <div class="form-field">
+          <label for="note-link-text">Link Label (optional)</label>
+          <input type="text" id="note-link-text" placeholder="e.g. Open in Google Maps">
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-cancel" onclick="closeModal('note-modal')">Cancel</button>
+          <button type="submit" class="btn btn-save">Save Note</button>
         </div>
       </form>
     </div>
@@ -753,11 +815,9 @@
 
 <script>
   const FIREBASE_DB_URL = 'https://vancouver-xmas-itinerary-default-rtdb.firebaseio.com/';
+  const STORAGE_KEY = 'van_xmas_itinerary_v3';
 
-  const TICKETS_STORAGE_KEY = 'van_xmas_tickets_v2';
-  const SCHEDULE_STORAGE_KEY = 'van_xmas_schedule_v2';
-
-  const DEFAULT_SCHEDULE = {
+  const DEFAULT_DATA = {
     sat: [
       { time: '10:00 AM', emoji: '🥟', title: 'Dim Sum', sub: '', dest: '', optional: false },
       {
@@ -840,8 +900,69 @@
         optional: false
       },
       { time: '8:00 PM', emoji: '🏠', title: 'Head home (via border)', sub: '', dest: '', optional: false }
+    ],
+    tickets: [
+      {
+        name: 'Vancouver Christmas Market',
+        time: 'Sat, Dec 12 – 1:00 PM',
+        url: 'https://www.vancouverchristmasmarket.com/',
+        checked: false
+      },
+      {
+        name: 'Glow Langley',
+        time: 'Sat, Dec 12 – 6:00 PM',
+        url: 'https://langley.glowgardens.com/',
+        checked: false
+      },
+      {
+        name: 'Canyon Lights',
+        time: 'Sun, Dec 13 – 3:00 PM',
+        url: 'https://www.capbridge.com/tickets-and-hours/',
+        checked: false
+      },
+      {
+        name: 'Merry & Bright',
+        time: 'Sun, Dec 13 – 6:30 PM',
+        url: 'https://merrybright.ca/',
+        checked: false
+      }
+    ],
+    notes: [
+      {
+        label: 'Merry & Bright:',
+        text: 'Martini Town, Aldergrove (1123 272 Street)',
+        url: 'https://www.google.com/maps/dir/?api=1&destination=1123+272+St+Aldergrove+BC',
+        linkText: 'Google Maps Directions'
+      },
+      {
+        label: '',
+        text: 'Open 3:00 – 10:00 PM (both days).',
+        url: '',
+        linkText: ''
+      },
+      {
+        label: '',
+        text: 'Aldergrove is near the US border, perfect as the last stop before heading home.',
+        url: '',
+        linkText: ''
+      }
     ]
   };
+
+  function cloneDefaultData() {
+    return JSON.parse(JSON.stringify(DEFAULT_DATA));
+  }
+
+  function normalizeData(parsed) {
+    if (!parsed || typeof parsed !== 'object') return null;
+    const base = cloneDefaultData();
+    return {
+      sat: Array.isArray(parsed.sat) ? parsed.sat : base.sat,
+      sun: Array.isArray(parsed.sun) ? parsed.sun : base.sun,
+      tickets: Array.isArray(parsed.tickets) ? parsed.tickets : base.tickets,
+      notes: Array.isArray(parsed.notes) ? parsed.notes : base.notes
+    };
+  }
 
   function setSyncStatus(msg) {
     const el = document.getElementById('sync-status');
@@ -877,7 +998,7 @@
   }
 
   function sortDayItems(dayKey) {
-    const list = scheduleData[dayKey] || [];
+    const list = appData[dayKey] || [];
     list.sort((a, b) => {
       const diff = parseStartMinutes(a.time) - parseStartMinutes(b.time);
       return diff !== 0 ? diff : String(a.title || '').localeCompare(String(b.title || ''));
@@ -889,34 +1010,23 @@
     sortDayItems('sun');
   }
 
-  function normalizeSchedule(parsed) {
-    if (!parsed || typeof parsed !== 'object') return null;
-    const sat = Array.isArray(parsed.sat) ? parsed.sat : [];
-    const sun = Array.isArray(parsed.sun) ? parsed.sun : [];
-    return { sat, sun };
-  }
-
-  let scheduleData = loadLocalSchedule();
-  sortAllDays();
-
-  function cloneDefaultSchedule() {
-    return JSON.parse(JSON.stringify(DEFAULT_SCHEDULE));
-  }
-
-  function loadLocalSchedule() {
+  function loadLocalData() {
     try {
-      const raw = localStorage.getItem(SCHEDULE_STORAGE_KEY);
+      const raw = localStorage.getItem(STORAGE_KEY);
       if (raw) {
-        const normalized = normalizeSchedule(JSON.parse(raw));
+        const normalized = normalizeData(JSON.parse(raw));
         if (normalized) return normalized;
       }
     } catch (e) {}
-    return cloneDefaultSchedule();
+    return cloneDefaultData();
   }
 
-  function saveLocalSchedule() {
+  let appData = loadLocalData();
+  sortAllDays();
+
+  function saveLocalData() {
     try {
-      localStorage.setItem(SCHEDULE_STORAGE_KEY, JSON.stringify(scheduleData));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
     } catch (e) {}
   }
 
@@ -927,17 +1037,17 @@
       return;
     }
 
-    setSyncStatus('Syncing latest family schedule...');
+    setSyncStatus('Syncing latest family itinerary...');
     try {
       const res = await fetch(endpoint, { cache: 'no-store' });
       if (!res.ok) throw new Error('Network error');
       const data = await res.json();
-      const normalized = normalizeSchedule(data);
-      if (normalized && (normalized.sat.length || normalized.sun.length)) {
-        scheduleData = normalized;
+      const normalized = normalizeData(data);
+      if (normalized) {
+        appData = normalized;
         sortAllDays();
-        saveLocalSchedule();
-        renderAllDays();
+        saveLocalData();
+        renderAll();
         setSyncStatus('Synced with shared family schedule');
       } else {
         await pushToCloud(false);
@@ -956,7 +1066,7 @@
       const res = await fetch(endpoint, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(scheduleData)
+        body: JSON.stringify(appData)
       });
       if (!res.ok) throw new Error('Save failed');
       setSyncStatus('Synced with shared family schedule');
@@ -965,9 +1075,9 @@
     }
   }
 
-  function saveSchedule() {
+  function persistData() {
     sortAllDays();
-    saveLocalSchedule();
+    saveLocalData();
     pushToCloud();
   }
 
@@ -979,6 +1089,12 @@
       .replace(/"/g, '&quot;');
   }
 
+  function sanitizeUrl(url) {
+    const trimmed = String(url || '').trim();
+    if (!trimmed) return '';
+    return /^https?:\/\//i.test(trimmed) ? trimmed : '';
+  }
+
   function buildMapsUrl(dest) {
     const trimmed = String(dest || '').trim();
     if (!trimmed) return '';
@@ -988,8 +1104,13 @@
 
   function renderDay(dayKey) {
     const container = document.getElementById('list-' + dayKey);
-    const items = scheduleData[dayKey] || [];
+    const items = appData[dayKey] || [];
     container.innerHTML = '';
+
+    if (!items.length) {
+      container.innerHTML = '<div class="empty-hint">No stops scheduled yet. Tap + Add Stop above.</div>';
+      return;
+    }
 
     items.forEach((item, idx) => {
       const mapUrl = buildMapsUrl(item.dest);
@@ -1015,7 +1136,7 @@
           ${subHtml}
           ${dirHtml}
           <div class="edit-actions">
-            <button type="button" class="chip chip-edit" onclick="openEditModal('${dayKey}', ${idx})">✏️ Edit</button>
+            <button type="button" class="chip chip-edit" onclick="openStopModal('${dayKey}', ${idx})">✏️ Edit</button>
             <button type="button" class="chip chip-del" onclick="removeStop('${dayKey}', ${idx})">🗑️ Remove</button>
           </div>
         </div>
@@ -1025,58 +1146,158 @@
     });
   }
 
-  function renderAllDays() {
+  function renderTickets() {
+    const container = document.getElementById('tickets-list');
+    const heading = document.getElementById('tickets-heading');
+    const tickets = appData.tickets || [];
+
+    heading.textContent = `🎟️ Tickets to Purchase (${tickets.length})`;
+    container.innerHTML = '';
+
+    if (!tickets.length) {
+      container.innerHTML = '<div class="empty-hint">No tickets listed. Tap + Add Ticket to add one.</div>';
+      updateProgress();
+      return;
+    }
+
+    tickets.forEach((ticket, idx) => {
+      const safeUrl = sanitizeUrl(ticket.url);
+      const card = document.createElement('div');
+      card.className = 'ticket-card' + (ticket.checked ? ' checked' : '');
+      card.id = 'ticket-card-' + idx;
+
+      const timeHtml = ticket.time ? `<div class="ticket-time">${escapeHtml(ticket.time)}</div>` : '';
+      const linkHtml = safeUrl
+        ? `<a class="ticket-link" href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener">${escapeHtml(safeUrl)}</a>`
+        : '';
+
+      card.innerHTML = `
+        <input type="checkbox" id="ticket-chk-${idx}" ${ticket.checked ? 'checked' : ''} onchange="toggleTicketChecked(${idx})">
+        <div class="ticket-info">
+          <label for="ticket-chk-${idx}">${escapeHtml(ticket.name)}</label>
+          ${timeHtml}
+          ${linkHtml}
+          <div class="edit-actions">
+            <button type="button" class="chip chip-edit" onclick="openTicketModal(${idx})">✏️ Edit</button>
+            <button type="button" class="chip chip-del" onclick="removeTicket(${idx})">🗑️ Remove</button>
+          </div>
+        </div>
+      `;
+
+      container.appendChild(card);
+    });
+
+    updateProgress();
+  }
+
+  function renderNotes() {
+    const container = document.getElementById('notes-list');
+    const notes = appData.notes || [];
+    container.innerHTML = '';
+
+    if (!notes.length) {
+      container.innerHTML = '<li><div class="note-content empty-hint">No notes yet. Tap + Add Note to add one.</div></li>';
+      return;
+    }
+
+    notes.forEach((note, idx) => {
+      const safeUrl = sanitizeUrl(note.url);
+      const li = document.createElement('li');
+
+      const labelHtml = note.label ? `<strong>${escapeHtml(note.label)}</strong> ` : '';
+      const textHtml = escapeHtml(note.text);
+      const linkLabel = note.linkText ? escapeHtml(note.linkText) : escapeHtml(safeUrl);
+      const linkHtml = safeUrl
+        ? ` <a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener">${linkLabel}</a>`
+        : '';
+
+      li.innerHTML = `
+        <span class="check">✔</span>
+        <div class="note-content">
+          <div>${labelHtml}${textHtml}${linkHtml}</div>
+          <div class="edit-actions">
+            <button type="button" class="chip chip-edit" onclick="openNoteModal(${idx})">✏️ Edit</button>
+            <button type="button" class="chip chip-del" onclick="removeNote(${idx})">🗑️ Remove</button>
+          </div>
+        </div>
+      `;
+
+      container.appendChild(li);
+    });
+  }
+
+  function renderAll() {
     renderDay('sat');
     renderDay('sun');
+    renderTickets();
+    renderNotes();
+  }
+
+  function updateProgress() {
+    const tickets = appData.tickets || [];
+    const total = tickets.length;
+    const count = tickets.filter(t => Boolean(t.checked)).length;
+    const bar = document.getElementById('progress-bar');
+
+    if (total === 0) {
+      bar.textContent = 'No tickets tracked';
+      bar.classList.remove('all-done');
+      return;
+    }
+
+    if (count === total) {
+      bar.classList.add('all-done');
+      bar.textContent = `🎉 All ${total} bookings completed!`;
+    } else {
+      bar.classList.remove('all-done');
+      bar.textContent = `${count} of ${total} bookings completed`;
+    }
+  }
+
+  function toggleTicketChecked(idx) {
+    const ticket = appData.tickets[idx];
+    if (!ticket) return;
+    ticket.checked = !ticket.checked;
+    persistData();
+    renderTickets();
   }
 
   function toggleEditMode() {
     const isEditing = document.body.classList.toggle('editing');
     const btn = document.getElementById('edit-toggle-btn');
     btn.classList.toggle('active', isEditing);
-    btn.textContent = isEditing ? '✓ Done Editing' : '✏️ Edit / Remove Stops';
+    btn.textContent = isEditing ? '✓ Done Editing' : '✏️ Edit / Remove Items';
   }
 
-  function openAddModal(dayKey) {
-    document.getElementById('modal-title').textContent =
-      dayKey === 'sat' ? 'Add Stop – Saturday, Dec 12' : 'Add Stop – Sunday, Dec 13';
-    document.getElementById('edit-day').value = dayKey;
-    document.getElementById('edit-index').value = '';
-    document.getElementById('stop-time').value = '';
-    document.getElementById('stop-emoji').value = '✨';
-    document.getElementById('stop-title').value = '';
-    document.getElementById('stop-sub').value = '';
-    document.getElementById('stop-dest').value = '';
-    document.getElementById('stop-optional').checked = false;
+  function closeModal(modalId) {
+    document.getElementById(modalId).classList.remove('open');
+  }
+
+  // --- STOPS ---
+  function openStopModal(dayKey, idx = null) {
+    const isEdit = idx !== null && appData[dayKey] && appData[dayKey][idx];
+    const item = isEdit ? appData[dayKey][idx] : null;
+
+    document.getElementById('stop-modal-title').textContent = isEdit
+      ? 'Edit Stop'
+      : (dayKey === 'sat' ? 'Add Stop – Saturday, Dec 12' : 'Add Stop – Sunday, Dec 13');
+    document.getElementById('edit-stop-day').value = dayKey;
+    document.getElementById('edit-stop-index').value = isEdit ? String(idx) : '';
+    document.getElementById('stop-time').value = item ? item.time || '' : '';
+    document.getElementById('stop-emoji').value = item ? item.emoji || '' : '✨';
+    document.getElementById('stop-title').value = item ? item.title || '' : '';
+    document.getElementById('stop-sub').value = item ? item.sub || '' : '';
+    document.getElementById('stop-dest').value = item ? item.dest || '' : '';
+    document.getElementById('stop-optional').checked = item ? Boolean(item.optional) : false;
+
     document.getElementById('stop-modal').classList.add('open');
     document.getElementById('stop-time').focus();
   }
 
-  function openEditModal(dayKey, idx) {
-    const item = scheduleData[dayKey][idx];
-    if (!item) return;
-
-    document.getElementById('modal-title').textContent = 'Edit Stop';
-    document.getElementById('edit-day').value = dayKey;
-    document.getElementById('edit-index').value = String(idx);
-    document.getElementById('stop-time').value = item.time || '';
-    document.getElementById('stop-emoji').value = item.emoji || '';
-    document.getElementById('stop-title').value = item.title || '';
-    document.getElementById('stop-sub').value = item.sub || '';
-    document.getElementById('stop-dest').value = item.dest || '';
-    document.getElementById('stop-optional').checked = Boolean(item.optional);
-    document.getElementById('stop-modal').classList.add('open');
-    document.getElementById('stop-title').focus();
-  }
-
-  function closeModal() {
-    document.getElementById('stop-modal').classList.remove('open');
-  }
-
   function saveStop(event) {
     event.preventDefault();
-    const dayKey = document.getElementById('edit-day').value;
-    const idxVal = document.getElementById('edit-index').value;
+    const dayKey = document.getElementById('edit-stop-day').value;
+    const idxVal = document.getElementById('edit-stop-index').value;
 
     const updated = {
       time: document.getElementById('stop-time').value.trim(),
@@ -1090,81 +1311,139 @@
     if (!updated.time || !updated.title) return;
 
     if (idxVal === '') {
-      scheduleData[dayKey].push(updated);
+      appData[dayKey].push(updated);
     } else {
-      scheduleData[dayKey][Number(idxVal)] = updated;
+      appData[dayKey][Number(idxVal)] = updated;
     }
 
-    saveSchedule();
-    renderAllDays();
-    closeModal();
+    persistData();
+    renderAll();
+    closeModal('stop-modal');
   }
 
   function removeStop(dayKey, idx) {
-    const item = scheduleData[dayKey][idx];
+    const item = appData[dayKey][idx];
     const label = item ? item.title : 'this stop';
     if (!confirm(`Remove "${label}" from the itinerary?`)) return;
 
-    scheduleData[dayKey].splice(idx, 1);
-    saveSchedule();
-    renderAllDays();
+    appData[dayKey].splice(idx, 1);
+    persistData();
+    renderAll();
+  }
+
+  // --- TICKETS ---
+  function openTicketModal(idx = null) {
+    const isEdit = idx !== null && appData.tickets[idx];
+    const ticket = isEdit ? appData.tickets[idx] : null;
+
+    document.getElementById('ticket-modal-title').textContent = isEdit ? 'Edit Ticket' : 'Add Ticket';
+    document.getElementById('edit-ticket-index').value = isEdit ? String(idx) : '';
+    document.getElementById('ticket-name').value = ticket ? ticket.name || '' : '';
+    document.getElementById('ticket-time').value = ticket ? ticket.time || '' : '';
+    document.getElementById('ticket-url').value = ticket ? ticket.url || '' : '';
+
+    document.getElementById('ticket-modal').classList.add('open');
+    document.getElementById('ticket-name').focus();
+  }
+
+  function saveTicket(event) {
+    event.preventDefault();
+    const idxVal = document.getElementById('edit-ticket-index').value;
+    const name = document.getElementById('ticket-name').value.trim();
+    const time = document.getElementById('ticket-time').value.trim();
+    const url = document.getElementById('ticket-url').value.trim();
+
+    if (!name) return;
+
+    if (idxVal === '') {
+      appData.tickets.push({ name, time, url, checked: false });
+    } else {
+      const existing = appData.tickets[Number(idxVal)] || {};
+      appData.tickets[Number(idxVal)] = {
+        name,
+        time,
+        url,
+        checked: Boolean(existing.checked)
+      };
+    }
+
+    persistData();
+    renderTickets();
+    closeModal('ticket-modal');
+  }
+
+  function removeTicket(idx) {
+    const ticket = appData.tickets[idx];
+    const label = ticket ? ticket.name : 'this ticket';
+    if (!confirm(`Remove "${label}" from tickets?`)) return;
+
+    appData.tickets.splice(idx, 1);
+    persistData();
+    renderTickets();
+  }
+
+  // --- NOTES ---
+  function openNoteModal(idx = null) {
+    const isEdit = idx !== null && appData.notes[idx];
+    const note = isEdit ? appData.notes[idx] : null;
+
+    document.getElementById('note-modal-title').textContent = isEdit ? 'Edit Note' : 'Add Note';
+    document.getElementById('edit-note-index').value = isEdit ? String(idx) : '';
+    document.getElementById('note-label').value = note ? note.label || '' : '';
+    document.getElementById('note-text').value = note ? note.text || '' : '';
+    document.getElementById('note-url').value = note ? note.url || '' : '';
+    document.getElementById('note-link-text').value = note ? note.linkText || '' : '';
+
+    document.getElementById('note-modal').classList.add('open');
+    document.getElementById('note-text').focus();
+  }
+
+  function saveNote(event) {
+    event.preventDefault();
+    const idxVal = document.getElementById('edit-note-index').value;
+    const updated = {
+      label: document.getElementById('note-label').value.trim(),
+      text: document.getElementById('note-text').value.trim(),
+      url: document.getElementById('note-url').value.trim(),
+      linkText: document.getElementById('note-link-text').value.trim()
+    };
+
+    if (!updated.text) return;
+
+    if (idxVal === '') {
+      appData.notes.push(updated);
+    } else {
+      appData.notes[Number(idxVal)] = updated;
+    }
+
+    persistData();
+    renderNotes();
+    closeModal('note-modal');
+  }
+
+  function removeNote(idx) {
+    if (!confirm('Remove this quick note?')) return;
+
+    appData.notes.splice(idx, 1);
+    persistData();
+    renderNotes();
   }
 
   function resetItinerary() {
-    if (!confirm('Reset the itinerary back to the default Dec 12–13 schedule?')) return;
-    scheduleData = cloneDefaultSchedule();
-    saveSchedule();
-    renderAllDays();
+    if (!confirm('Reset the schedule, tickets, and notes back to the default Dec 12–13 itinerary?')) return;
+    appData = cloneDefaultData();
+    sortAllDays();
+    persistData();
+    renderAll();
   }
 
-  document.getElementById('stop-modal').addEventListener('click', function(e) {
-    if (e.target === this) closeModal();
+  ['stop-modal', 'ticket-modal', 'note-modal'].forEach(id => {
+    document.getElementById(id).addEventListener('click', function(e) {
+      if (e.target === this) closeModal(id);
+    });
   });
 
-  function loadTicketState() {
-    try {
-      const saved = JSON.parse(localStorage.getItem(TICKETS_STORAGE_KEY) || '{}');
-      for (let i = 1; i <= 4; i++) {
-        const chk = document.getElementById('chk-' + i);
-        if (saved['chk-' + i]) chk.checked = true;
-      }
-    } catch (e) {}
-    updateProgress(false);
-  }
-
-  function updateProgress(save = true) {
-    let count = 0;
-    const state = {};
-    for (let i = 1; i <= 4; i++) {
-      const chk = document.getElementById('chk-' + i);
-      const card = document.getElementById('card-' + i);
-      if (chk.checked) {
-        count++;
-        card.classList.add('checked');
-      } else {
-        card.classList.remove('checked');
-      }
-      state['chk-' + i] = chk.checked;
-    }
-
-    const bar = document.getElementById('progress-bar');
-    bar.textContent = `${count} of 4 bookings completed`;
-    if (count === 4) {
-      bar.classList.add('all-done');
-      bar.textContent = '🎉 All 4 bookings completed!';
-    } else {
-      bar.classList.remove('all-done');
-    }
-
-    if (save) {
-      try {
-        localStorage.setItem(TICKETS_STORAGE_KEY, JSON.stringify(state));
-      } catch (e) {}
-    }
-  }
-
-  renderAllDays();
-  loadTicketState();
+  renderAll();
   syncFromCloud();
 </script>
 </body>
