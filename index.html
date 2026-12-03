@@ -131,6 +131,7 @@
     color: #111827;
   }
 
+  .btn-refresh,
   .btn-reset {
     background: rgba(255, 255, 255, 0.14);
     color: #fff;
@@ -348,7 +349,7 @@
   .edit-actions {
     display: none;
     gap: 6px;
-    margin-top: 6px;
+    margin-top: 8px;
   }
 
   body.editing .edit-actions {
@@ -647,6 +648,7 @@
       <div class="banner-pill">📅 Dec 12 – 13</div>
       <div class="header-controls">
         <button type="button" class="btn btn-edit-toggle" id="edit-toggle-btn" onclick="toggleEditMode()">✏️ Edit / Remove Items</button>
+        <button type="button" class="btn btn-refresh" id="refresh-btn" onclick="syncFromCloud()">🔄 Refresh</button>
         <button type="button" class="btn btn-reset" onclick="resetItinerary()">↺ Reset Default</button>
       </div>
       <span class="sync-status" id="sync-status">Saved locally on this device</span>
@@ -815,6 +817,7 @@
 
 <script>
   const FIREBASE_DB_URL = 'https://vancouver-xmas-itinerary-default-rtdb.firebaseio.com/';
+
   const STORAGE_KEY = 'van_xmas_itinerary_v3';
 
   const DEFAULT_DATA = {
@@ -1032,12 +1035,15 @@
 
   async function syncFromCloud() {
     const endpoint = getFirebaseEndpoint();
+    const refreshBtn = document.getElementById('refresh-btn');
+
     if (!endpoint) {
       setSyncStatus('Saved locally on this device (add a Firebase URL to sync across phones)');
       return;
     }
 
-    setSyncStatus('Syncing latest family itinerary...');
+    if (refreshBtn) refreshBtn.disabled = true;
+    setSyncStatus('Refreshing latest family itinerary...');
     try {
       const res = await fetch(endpoint, { cache: 'no-store' });
       if (!res.ok) throw new Error('Network error');
@@ -1054,6 +1060,8 @@
       }
     } catch (e) {
       setSyncStatus('Offline or sync unavailable — showing saved copy');
+    } finally {
+      if (refreshBtn) refreshBtn.disabled = false;
     }
   }
 
