@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vancouver Christmas Weekend Itinerary (Dec 12–13)</title>
+<style>
+  :root {
+    --bg-night: #0b192c;
+    --bg-deep: #13294b;
+    --card-cream: #fdf8ee;
+    --card-border: #e5d5b7;
+    --red-festive: #b91c1c;
+    --red-dark: #881313;
+    --green-pine: #14532d;
+    --green-light: #166534;
+    --text-main: #1f2937;
+    --text-muted: #4b5563;
+    --time-pill: #fee2e2;
+    --time-text: #991b1b;
+    --link-blue: #1d4ed8;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: linear-gradient(180deg, var(--bg-night) 0%, var(--bg-deep) 45%, #1e3a5f 100%);
+    color: var(--text-main);
+    min-height: 100vh;
+    padding: 24px 16px 48px;
+    line-height: 1.45;
+  }
+
+  .container {
+    max-width: 1120px;
+    margin: 0 auto;
+  }
+
+  header {
+    text-align: center;
+    color: #fff;
+    padding: 20px 16px 28px;
+  }
+
+  .lights-bar {
+    font-size: 1.1rem;
+    letter-spacing: 6px;
+    margin-bottom: 10px;
+    opacity: 0.9;
+  }
+
+  header h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(2rem, 4.5vw, 3.1rem);
+    font-weight: 700;
+    text-shadow: 0 3px 12px rgba(0, 0, 0, 0.5);
+    margin-bottom: 10px;
+  }
+
+  .banner-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: linear-gradient(135deg, var(--red-festive), var(--red-dark));
+    border: 2px solid #fca5a5;
+    padding: 8px 24px;
+    border-radius: 999px;
+    font-size: 1.15rem;
+    font-weight: 700;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  }
+
+  .days-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 24px;
+    margin-bottom: 24px;
+  }
+
+  .day-card {
+    background: var(--card-cream);
+    border: 3px solid var(--card-border);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .day-header {
+    padding: 18px 20px;
+    color: #fff;
+    text-align: center;
+  }
+
+  .day-header.sat {
+    background: linear-gradient(135deg, var(--red-festive), var(--red-dark));
+  }
+
+  .day-header.sun {
+    background: linear-gradient(135deg, var(--green-light), var(--green-pine));
+  }
+
+  .day-header h2 {
+    font-size: 1.55rem;
+    margin-bottom: 4px;
+  }
+
+  .day-header p {
+    font-size: 0.95rem;
+    opacity: 0.92;
+    font-weight: 500;
+  }
+
+  .schedule-list {
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex: 1;
+  }
+
+  .item {
+    display: grid;
+    grid-template-columns: 118px 1fr;
+    gap: 12px;
+    align-items: start;
+    background: #fff;
+    border: 1px solid #ede2ce;
+    border-radius: 12px;
+    padding: 12px;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .item:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  }
+
+  .item.optional {
+    border: 2px dashed #dc2626;
+    background: #fffafa;
+  }
+
+  .time-badge {
+    background: var(--time-pill);
+    color: var(--time-text);
+    font-weight: 700;
+    font-size: 0.82rem;
+    padding: 6px 8px;
+    border-radius: 8px;
+    text-align: center;
+    line-height: 1.25;
+  }
+
+  .day-card.sun-card .time-badge {
+    background: #dcfce7;
+    color: #166534;
+  }
+
+  .item-body {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .item-title {
+    font-weight: 700;
+    font-size: 1.03rem;
+    color: #111827;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .item-title a {
+    color: var(--link-blue);
+    text-decoration: none;
+    border-bottom: 1.5px solid rgba(29, 78, 216, 0.35);
+    transition: color 0.15s, border-color 0.15s;
+  }
+
+  .item-title a:hover {
+    color: #1e3a8a;
+    border-bottom-color: #1e3a8a;
+  }
+
+  .item-sub {
+    font-size: 0.86rem;
+    color: var(--text-muted);
+  }
+
+  .actions-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 4px;
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: opacity 0.15s;
+  }
+
+  .chip:hover {
+    opacity: 0.85;
+  }
+
+  .chip-dir {
+    background: #eff6ff;
+    color: #1d4ed8;
+    border: 1px solid #bfdbfe;
+  }
+
+  .badge-opt {
+    background: #dbeafe;
+    color: #1e40af;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+    text-transform: uppercase;
+  }
+
+  /* Bottom Section */
+  .bottom-grid {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 24px;
+  }
+
+  @media (max-width: 820px) {
+    .bottom-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .panel {
+    background: var(--card-cream);
+    border: 3px solid var(--card-border);
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+  }
+
+  .panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #e5d5b7;
+  }
+
+  .panel-header h3 {
+    font-size: 1.25rem;
+    color: #7c2d12;
+  }
+
+  .tickets-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 12px;
+  }
+
+  .ticket-card {
+    background: #fff;
+    border: 1.5px solid #e5d5b7;
+    border-radius: 12px;
+    padding: 12px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    transition: background 0.15s, border-color 0.15s;
+  }
+
+  .ticket-card.checked {
+    background: #f0fdf4;
+    border-color: #86efac;
+  }
+
+  .ticket-card input[type="checkbox"] {
+    width: 19px;
+    height: 19px;
+    margin-top: 2px;
+    accent-color: var(--green-light);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .ticket-info {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .ticket-info label {
+    font-weight: 700;
+    font-size: 0.98rem;
+    cursor: pointer;
+    color: #111827;
+  }
+
+  .ticket-card.checked .ticket-info label {
+    text-decoration: line-through;
+    color: #4b5563;
+  }
+
+  .ticket-time {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+
+  .ticket-link {
+    font-size: 0.83rem;
+    font-weight: 600;
+    color: var(--link-blue);
+    text-decoration: none;
+    word-break: break-all;
+  }
+
+  .ticket-link:hover {
+    text-decoration: underline;
+  }
+
+  .progress-bar {
+    margin-top: 16px;
+    background: linear-gradient(135deg, var(--red-festive), var(--red-dark));
+    color: #fff;
+    text-align: center;
+    font-weight: 700;
+    padding: 10px 16px;
+    border-radius: 999px;
+    font-size: 0.98rem;
+    transition: background 0.25s ease;
+  }
+
+  .progress-bar.all-done {
+    background: linear-gradient(135deg, var(--green-light), var(--green-pine));
+  }
+
+  .notes-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+
+  .notes-list li {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    font-size: 0.94rem;
+    background: #fff;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid #ede2ce;
+  }
+
+  .notes-list li span.check {
+    color: var(--green-light);
+    font-weight: 900;
+  }
+
+  .notes-list a {
+    color: var(--link-blue);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .notes-list a:hover {
+    text-decoration: underline;
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="lights-bar">🎄 ✨ ❄️ ✨ 🎄 ✨ ❄️ ✨ 🎄</div>
+      <h1>Vancouver Christmas Weekend Itinerary</h1>
+      <div class="banner-pill">📅 Dec 12 – 13</div>
+    </header>
+
+    <div class="days-grid">
+      <!-- SATURDAY -->
+      <section class="day-card">
+        <div class="day-header sat">
+          <h2>📅 Saturday, Dec 12</h2>
+          <p>Downtown Vancouver &amp; Langley</p>
+        </div>
+        <div class="schedule-list">
+          <div class="item">
+            <div class="time-badge">10:00 AM</div>
+            <div class="item-body">
+              <div class="item-title">🥟 Dim Sum</div>
+            </div>
+          </div>
+
+          <div class="item">
+            <div class="time-badge">11:15 AM</div>
+            <div class="item-body">
+              <div class="item-title">🍪 <a href="https://www.google.com/maps/dir/?api=1&destination=Hyatt+Regency+Vancouver+655+Burrard+St+Vancouver+BC" target="_blank" rel="noopener">Gingerbread Lane</a></div>
+              <div class="item-sub">Hyatt Regency – open all day</div>
+              <div class="actions-row">
+                <a class="chip chip-dir" href="https://www.google.com/maps/dir/?api=1&destination=Hyatt+Regency+Vancouver+655+Burrard+St+Vancouver+BC" target="_blank" rel="noopener">🧭 Google Maps Directions</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="item">
+            <div class="time-badge">12:00 PM</div>
+            <div class="item-body">
+              <div class="item-title">🕰️ <a href="https://www.google.com/maps/dir/?api=1&destination=Gastown+Steam+Clock+Vancouver+BC" target="_blank" rel="noopener">Gastown Steam Clock</a></div>
+              <div class="actions-row">
+                <a class="chip chip-dir" href="https://www.google.com/maps/dir/?api=1&destination=Gastown+Steam+Clock+Vancouver+BC" target="_blank" rel="noopener">🧭 Google Maps Directions</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="item">
+            <div class="time-badge">12:30 PM</div>
+            <div class="item-body">
+              <div class="item-title">⛵ <a href="https://www.google.com/maps/dir/?api=1&destination=Canada+Place+Vancouver+BC" target="_blank" rel="noopener">Canada Place Waterfront</a></div>
+              <div class="actions-row">
+                <a class="chip chip-dir" href="https://www.google.com/maps/dir/?api=1&destination=Canada+Place+Vancouver+BC" target="_blank" rel="noopener">🧭 Google Maps Directions</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="item">
+            <div class="time-badge">1:00 – 3:00 PM</div>
+            <div class="item-body">
+              <div class="item-title">🎪 <a href="https://www.google.com/maps/dir/?api=1&destination=Vancouver+Christmas+Market+Jack+Poole+Plaza+Vancouver+BC" target="_blank" rel="noopener">Vancouver Christmas Market</a></div>
+              <div class="item-sub">Ticket required</div>
+              <div class="actions-row">
+                <a class="chip chip-dir" href="https://www.google.com/maps/dir/?api=1&destination=Vancouver+Christmas+Market+Jack+Poole+Plaza+Vancouver+BC" target="_blank" rel="noopener">🧭 Google Maps Directions</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="item">
+            <div class="time-badge">3:00 – 4:15 PM</div>
+            <div class="item-body">
+              <div class="item-title">🚗 Drive to Langley / Nap time</div>
+            </div>
+          </div>
+
+          <div class="item">
+            <div class="time-badge">4:30 – 5:45 PM</div>
+            <div class="item-body">
+              <div class="item-title">🍴 Dinner in Langley</div>
+            </div>
+          </div>
+
+          <div class="item">
+            <div class="time-badge">6:00 – 7:30 PM</div>
+            <div class="item-body">
+              <div class="item-title">✨ <a href="https://www.google.com/maps/dir/?api=1&destination=Glow+Langley+6690+216+St+Langley+BC" target="_blank" rel="noopener">Glow Langley</a></div>
+              <div class="item-sub">Ticket required</div>
+              <div class="actions-row">
+                <a class="chip chip-dir" href="https://www.google.com/maps/dir/?api=1&destination=Glow+Langley+6690+216+St+Langley+BC" target="_blank" rel="noopener">🧭 Google Maps Directions</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="item optional">
+            <div class="time-badge">8:15 – 9:30 PM</div>
+            <div class="item-body">
+              <div class="item-title">🎄 <a href="https://www.google.com/maps/dir/?api=1&destination=1123+272+St+Aldergrove+BC" target="_blank" rel="noopener">Merry &amp; Bright</a> <span class="badge-opt">Optional</span></div>
+              <div class="item-sub">Martini Town, Aldergrove (1123 272 Street)</div>
+              <div class="actions-row">
+                <a class="chip chip-dir" href="https://www.google.com/maps/dir/?api=1&destination=1123+272+St+Aldergrove+BC" target="_blank" rel="noopener">🧭 Google Maps Directions</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SUNDAY -->
+      <section class="day-card sun-card">
+        <div class="day-header sun">
+          <h2>📅 Sunday, Dec 13</h2>
+          <p>North Vancouver &rarr; Langley &rarr; Home</p>
+        </div>
+        <div class="schedule-list">
+          <div class="item">
+            <div class="time-badge">9:30 AM</div>
+            <div class="item-body">
+              <div class="item-title">🥐 Breakfast</div>
+            </div>
+          </div>
+
+          <div class="item">
+            <div class="time-badge">11:00 AM – 1:30 PM</div>
+            <div class="item-body">
+              <div class="item-title">🎅 <a href="https://www.google.com/maps/dir/?api=1&destination=The+Shipyards+North+Vancouver+BC" target="_blank" rel="noopener">Shipyards Christmas Market &amp; Lunch</a></div>
+              <div class="item-sub">The Shipyards, North Vancouver (open 11:00 AM – 9:00 PM)</div>
+              <div class="actions-row">
+                <a class="chip chip-dir" href="https://www.google.com/maps/dir/?api=1&destination=The+Shipyards+North+Vancouver+BC" target="_blank" rel="noopener">🧭 Google Maps Directions</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="item">
+            <div class="time-badge">1:30 – 2:45 PM</div>
+            <div class="item-body">
+              <div class="item-title">💤 Nap / Relax</div>
+            </div>
+          </div>
+
+          <div class="item">
+            <div class="time-badge">3:00 – 5:00 PM</div>
+            <div class="item-body">
+              <div class="item-title">🌉 <a href="https://www.google.com/maps/dir/?api=1&destination=Capilano+Suspension+Bridge+Park+North+Vancouver+BC" target="_blank" rel="noopener">Canyon Lights (Suspension Bridge)</a></div>
+              <div class="item-sub">Ticket required</div>
+              <div class="actions-row">
+                <a class="chip chip-dir" href="https://www.google.com/maps/dir/?api=1&destination=Capilano+Suspension+Bridge+Park+North+Vancouver+BC" target="_blank" rel="noopener">🧭 Google Maps Directions</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="item">
+            <div class="time-badge">5:00 – 6:30 PM</div>
+            <div class="item-body">
+              <div class="item-title">🚗 Drive to Aldergrove (Langley)</div>
+            </div>
+          </div>
+
+          <div class="item">
+            <div class="time-badge">6:30 – 8:00 PM</div>
+            <div class="item-body">
+              <div class="item-title">🎄 <a href="https://www.google.com/maps/dir/?api=1&destination=1123+272+St+Aldergrove+BC" target="_blank" rel="noopener">Merry &amp; Bright</a></div>
+              <div class="item-sub">Martini Town, Aldergrove (1123 272 Street) • Ticket required</div>
+              <div class="actions-row">
+                <a class="chip chip-dir" href="https://www.google.com/maps/dir/?api=1&destination=1123+272+St+Aldergrove+BC" target="_blank" rel="noopener">🧭 Google Maps Directions</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="item">
+            <div class="time-badge">8:00 PM</div>
+            <div class="item-body">
+              <div class="item-title">🏠 Head home (via border)</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- BOTTOM ROW: TICKETS CHECKLIST & QUICK NOTES -->
+    <div class="bottom-grid">
+      <section class="panel">
+        <div class="panel-header">
+          <h3>🎟️ Tickets to Purchase (4)</h3>
+          <span style="font-size: 0.82rem; color: #6b7280;">Click boxes to track</span>
+        </div>
+
+        <div class="tickets-grid">
+          <div class="ticket-card" id="card-1">
+            <input type="checkbox" id="chk-1" onchange="updateProgress()">
+            <div class="ticket-info">
+              <label for="chk-1">Vancouver Christmas Market</label>
+              <div class="ticket-time">Sat, Dec 12 – 1:00 PM</div>
+              <a class="ticket-link" href="https://www.vancouverchristmasmarket.com/" target="_blank" rel="noopener">https://www.vancouverchristmasmarket.com/</a>
+            </div>
+          </div>
+
+          <div class="ticket-card" id="card-2">
+            <input type="checkbox" id="chk-2" onchange="updateProgress()">
+            <div class="ticket-info">
+              <label for="chk-2">Glow Langley</label>
+              <div class="ticket-time">Sat, Dec 12 – 6:00 PM</div>
+              <a class="ticket-link" href="https://langley.glowgardens.com/" target="_blank" rel="noopener">https://langley.glowgardens.com/</a>
+            </div>
+          </div>
+
+          <div class="ticket-card" id="card-3">
+            <input type="checkbox" id="chk-3" onchange="updateProgress()">
+            <div class="ticket-info">
+              <label for="chk-3">Canyon Lights</label>
+              <div class="ticket-time">Sun, Dec 13 – 3:00 PM</div>
+              <a class="ticket-link" href="https://www.capbridge.com/tickets-and-hours/" target="_blank" rel="noopener">https://www.capbridge.com/tickets-and-hours/</a>
+            </div>
+          </div>
+
+          <div class="ticket-card" id="card-4">
+            <input type="checkbox" id="chk-4" onchange="updateProgress()">
+            <div class="ticket-info">
+              <label for="chk-4">Merry &amp; Bright</label>
+              <div class="ticket-time">Sun, Dec 13 – 6:30 PM</div>
+              <a class="ticket-link" href="https://merrybright.ca/" target="_blank" rel="noopener">https://merrybright.ca/</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="progress-bar" id="progress-bar">0 of 4 bookings completed</div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h3>📌 Quick Notes</h3>
+        </div>
+        <ul class="notes-list">
+          <li>
+            <span class="check">✔</span>
+            <div><strong>Merry &amp; Bright:</strong> <a href="https://www.google.com/maps/dir/?api=1&destination=1123+272+St+Aldergrove+BC" target="_blank" rel="noopener">Martini Town, Aldergrove (1123 272 Street)</a></div>
+          </li>
+          <li>
+            <span class="check">✔</span>
+            <div>Open 3:00 – 10:00 PM (both days).</div>
+          </li>
+          <li>
+            <span class="check">✔</span>
+            <div>Aldergrove is near the US border, perfect as the last stop before heading home.</div>
+          </li>
+        </ul>
+      </section>
+    </div>
+  </div>
+
+<script>
+  const STORAGE_KEY = 'van_xmas_tickets_v2';
+
+  function loadState() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+      for (let i = 1; i <= 4; i++) {
+        const chk = document.getElementById('chk-' + i);
+        if (saved['chk-' + i]) chk.checked = true;
+      }
+    } catch (e) {}
+    updateProgress(false);
+  }
+
+  function updateProgress(save = true) {
+    let count = 0;
+    const state = {};
+    for (let i = 1; i <= 4; i++) {
+      const chk = document.getElementById('chk-' + i);
+      const card = document.getElementById('card-' + i);
+      if (chk.checked) {
+        count++;
+        card.classList.add('checked');
+      } else {
+        card.classList.remove('checked');
+      }
+      state['chk-' + i] = chk.checked;
+    }
+
+    const bar = document.getElementById('progress-bar');
+    bar.textContent = `${count} of 4 bookings completed`;
+    if (count === 4) {
+      bar.classList.add('all-done');
+      bar.textContent = '🎉 All 4 bookings completed!';
+    } else {
+      bar.classList.remove('all-done');
+    }
+
+    if (save) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+  }
+
+  loadState();
+</script>
+</body>
+</html>
