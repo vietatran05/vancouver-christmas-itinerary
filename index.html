@@ -1347,8 +1347,7 @@
 
   let pendingCloudData = null;
   let activeMobileTab = '2026-12-12';
-  let localMutationEpoch = 0;
-  let lastPushedEpoch = 0;
+  let inflightPushes = 0;
 
   function cloneDefaultData() {
     return JSON.parse(JSON.stringify(DEFAULT_DATA));
@@ -1564,14 +1563,11 @@
       dbRef = firebase.database().ref('itinerary');
 
       dbRef.on('value', snapshot => {
-        // Ignore stale echo snapshots while a newer local delete/edit is still saving
-        if (localMutationEpoch > lastPushedEpoch) {
-          return;
-        }
-
         const val = snapshot.val();
         if (!val) {
-          dbRef.set(appData).catch(() => {});
+          if (inflightPushes === 0) {
+            dbRef.set(appData).catch(() => {});
+          }
           setSyncStatus('Synced', 'online');
           return;
         }
@@ -1579,9 +1575,9 @@
         const normalized = normalizeData(val);
         if (!normalized) return;
 
-        if (isUserActivelyEditing()) {
+        if (inflightPushes > 0 || isUserActivelyEditing()) {
           pendingCloudData = normalized;
-          setSyncStatus('Update waiting', 'warn');
+          setSyncStatus(inflightPushes > 0 ? 'Saving...' : 'Update waiting', 'warn');
           return;
         }
 
@@ -1603,12 +1599,14 @@
 
     setSyncStatus('Refreshing...');
     dbRef.once('value').then(snapshot => {
-      if (localMutationEpoch > lastPushedEpoch) return;
       const normalized = normalizeData(snapshot.val());
-      if (normalized) {
-        pendingCloudData = null;
-        applyRemoteData(normalized);
+      if (!normalized) return;
+      if (inflightPushes > 0 || isUserActivelyEditing()) {
+        pendingCloudData = normalized;
+        return;
       }
+      pendingCloudData = null;
+      applyRemoteData(normalized);
     }).catch(() => {
       setSyncStatus('Offline', 'warn');
     });
@@ -1616,21 +1614,26 @@
 
   function pushToCloud() {
     if (!dbRef) return;
-    const epochAtStart = localMutationEpoch;
+    inflightPushes += 1;
     setSyncStatus('Saving...');
+
     dbRef.set(appData)
       .then(() => {
-        if (epochAtStart === localMutationEpoch) {
-          lastPushedEpoch = epochAtStart;
-          setSyncStatus('Synced', 'online');
+        inflightPushes = Math.max(0, inflightPushes - 1);
+        setSyncStatus('Synced', 'online');
+        if (inflightPushes === 0 && pendingCloudData && !isUserActivelyEditing()) {
+          const next = pendingCloudData;
+          pendingCloudData = null;
+          applyRemoteData(next);
         }
       })
-      .catch(() => setSyncStatus('Saved locally', 'warn'));
+      .catch(() => {
+        inflightPushes = Math.max(0, inflightPushes - 1);
+        setSyncStatus('Sync failed — check DB', 'warn');
+      });
   }
 
   function persistData() {
-    localMutationEpoch += 1;
-    pendingCloudData = null;
     sortAllDays();
     saveLocalData();
     pushToCloud();
@@ -1929,11 +1932,11 @@
   }
 
   function flushPendingIfSafe() {
-    if (!isUserActivelyEditing() && pendingCloudData && localMutationEpoch <= lastPushedEpoch) {
+    if (!isUserActivelyEditing() && pendingCloudData && inflightPushes === 0) {
       const next = pendingCloudData;
       pendingCloudData = null;
       applyRemoteData(next);
-    } else if (!isUserActivelyEditing()) {
+    } else if (!isUserActivelyEditing() && inflightPushes === 0) {
       pendingCloudData = null;
     }
   }
