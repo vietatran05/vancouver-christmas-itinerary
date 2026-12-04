@@ -122,7 +122,8 @@
     flex-wrap: wrap;
   }
 
-  .date-pill {
+  .date-pill,
+  .food-pill {
     display: inline-flex;
     align-items: center;
     gap: 6px;
@@ -135,11 +136,22 @@
     font-weight: 700;
     cursor: pointer;
     white-space: nowrap;
+    text-decoration: none;
     transition: background 0.15s;
   }
 
-  .date-pill:hover {
+  .date-pill:hover,
+  .food-pill:hover {
     background: rgba(255, 255, 255, 0.22);
+  }
+
+  .food-pill {
+    background: rgba(22, 101, 52, 0.55);
+    border-color: rgba(134, 239, 172, 0.45);
+  }
+
+  .food-pill:hover {
+    background: rgba(22, 101, 52, 0.78);
   }
 
   .sync-dot-wrap {
@@ -591,21 +603,11 @@
     background: #fef2f2;
   }
 
-  /* BOTTOM SECTION */
+  /* BOTTOM SECTION (SINGLE PANEL) */
   .bottom-grid {
     display: grid;
-    grid-template-columns: 1.35fr 1fr;
-    gap: 16px;
-  }
-
-  .bottom-grid.single-col {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  @media (max-width: 820px) {
-    .bottom-grid {
-      grid-template-columns: minmax(0, 1fr);
-    }
+    gap: 16px;
   }
 
   .panel {
@@ -687,7 +689,7 @@
 
   .tickets-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
     gap: 9px;
   }
 
@@ -773,51 +775,6 @@
     background: linear-gradient(135deg, var(--green-light), var(--green-pine));
   }
 
-  .notes-list {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-
-  .notes-list li {
-    position: relative;
-    display: flex;
-    gap: 8px;
-    align-items: flex-start;
-    font-size: 0.88rem;
-    background: #fff;
-    padding: 9px 10px;
-    border-radius: 10px;
-    border: 1px solid #ede2ce;
-  }
-
-  .notes-list li span.check {
-    color: var(--green-light);
-    font-weight: 900;
-    flex-shrink: 0;
-  }
-
-  .note-content {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 6px;
-    min-width: 0;
-    flex: 1;
-  }
-
-  .note-text-wrap {
-    min-width: 0;
-    flex: 1;
-  }
-
-  .notes-list a {
-    color: var(--link-blue);
-    font-weight: 600;
-    text-decoration: none;
-  }
-
   .empty-hint {
     font-size: 0.84rem;
     color: var(--text-muted);
@@ -885,9 +842,9 @@
     color: #374151;
   }
 
-  .form-field input,
-  .form-field textarea {
+  .form-field input {
     width: 100%;
+    min-height: 40px;
     padding: 8px 11px;
     border: 1.5px solid #d1c4a8;
     border-radius: 10px;
@@ -895,15 +852,6 @@
     font-size: 16px;
     font-family: inherit;
     color: #111827;
-  }
-
-  .form-field input {
-    min-height: 40px;
-  }
-
-  .form-field textarea {
-    min-height: 76px;
-    resize: vertical;
   }
 
   .form-hint {
@@ -959,6 +907,7 @@
       <div class="header-meta-row">
         <div class="meta-left">
           <button type="button" class="date-pill" id="trip-date-pill" onclick="openTripModal()">📅 Dec 12 – 13 ✎</button>
+          <a class="food-pill" id="food-list-pill" href="https://www.google.com/maps/search/Vancouver+Eats" target="_blank" rel="noopener">🍜 Vancouver Eats ↗</a>
           <span class="sync-dot-wrap" id="sync-status-wrap" title="Live sync status">
             <span class="sync-dot" id="sync-dot"></span>
             <span id="sync-status">Connecting...</span>
@@ -973,7 +922,7 @@
     <!-- DYNAMIC DAY CARDS -->
     <div class="days-grid tabbed-mobile" id="days-grid"></div>
 
-    <!-- BOTTOM ROW: TICKETS & NOTES -->
+    <!-- BOTTOM ROW: TICKETS & BOOKINGS -->
     <div class="bottom-grid" id="bottom-section">
       <section class="panel" id="tickets-panel">
         <div class="panel-header">
@@ -987,28 +936,16 @@
         <div class="tickets-grid" id="tickets-list"></div>
         <div class="progress-bar" id="progress-bar">0 of 4 bookings completed</div>
       </section>
-
-      <section class="panel" id="notes-panel">
-        <div class="panel-header">
-          <div class="panel-title-wrap">
-            <h3 id="notes-heading" onclick="openSectionModal('notes')">📌 Quick Notes</h3>
-          </div>
-          <div class="panel-controls">
-            <button type="button" class="btn btn-panel-add" onclick="openNoteModal()">+ Add</button>
-          </div>
-        </div>
-        <ul class="notes-list" id="notes-list"></ul>
-      </section>
     </div>
 
     <!-- RESTORE HIDDEN SECTIONS BAR -->
     <div class="restore-sections-bar" id="restore-sections-bar"></div>
   </div>
 
-  <!-- TRIP SETTINGS MODAL (Title, Emoji, Date Range, Section Toggles) -->
+  <!-- TRIP SETTINGS MODAL (Title, Emoji, Date Range, Food List Link, Section Toggle) -->
   <div class="modal-backdrop" id="trip-modal" role="dialog" aria-modal="true" aria-labelledby="trip-modal-title">
     <div class="modal">
-      <h3 id="trip-modal-title">Trip Details &amp; Date Range</h3>
+      <h3 id="trip-modal-title">Trip Details &amp; Settings</h3>
       <form id="trip-form" onsubmit="saveTripSettings(event)">
         <div class="form-row-2">
           <div class="form-field">
@@ -1032,14 +969,19 @@
           </div>
         </div>
 
-        <div class="form-check">
-          <input type="checkbox" id="trip-show-tickets" checked>
-          <label for="trip-show-tickets" id="trip-show-tickets-label">Show Tickets &amp; Bookings section</label>
+        <div class="form-field">
+          <label for="trip-food-label-input">Food / Map List Button Label</label>
+          <input type="text" id="trip-food-label-input" placeholder="e.g. 🍜 Vancouver Eats">
+        </div>
+
+        <div class="form-field">
+          <label for="trip-food-url-input">Google Maps Shared List Link</label>
+          <input type="text" id="trip-food-url-input" placeholder="Paste Google Maps share link (https://maps.app.goo.gl/...)">
         </div>
 
         <div class="form-check">
-          <input type="checkbox" id="trip-show-notes" checked>
-          <label for="trip-show-notes" id="trip-show-notes-label">Show Quick Notes section</label>
+          <input type="checkbox" id="trip-show-tickets" checked>
+          <label for="trip-show-tickets" id="trip-show-tickets-label">Show Tickets &amp; Bookings section</label>
         </div>
 
         <p class="form-hint">Extending the date range adds new day sections while keeping your existing stops on matching dates.</p>
@@ -1052,12 +994,11 @@
     </div>
   </div>
 
-  <!-- SECTION TITLE MODAL (Rename Tickets or Notes panel) -->
+  <!-- SECTION TITLE MODAL (Rename Tickets panel) -->
   <div class="modal-backdrop" id="section-modal" role="dialog" aria-modal="true" aria-labelledby="section-modal-title">
     <div class="modal">
       <h3 id="section-modal-title">Edit Section Title</h3>
       <form id="section-form" onsubmit="saveSectionTitle(event)">
-        <input type="hidden" id="edit-section-key">
         <div class="form-row-2">
           <div class="form-field">
             <label for="section-title-input">Section Title</label>
@@ -1171,44 +1112,9 @@
     </div>
   </div>
 
-  <!-- NOTE MODAL -->
-  <div class="modal-backdrop" id="note-modal" role="dialog" aria-modal="true" aria-labelledby="note-modal-title">
-    <div class="modal">
-      <h3 id="note-modal-title">Add Note</h3>
-      <form id="note-form" onsubmit="saveNote(event)">
-        <input type="hidden" id="edit-note-index">
-
-        <div class="form-field">
-          <label for="note-label">Label / Bold Prefix (optional)</label>
-          <input type="text" id="note-label" placeholder="e.g. Merry & Bright: or Parking:">
-        </div>
-
-        <div class="form-field">
-          <label for="note-text">Note Text</label>
-          <textarea id="note-text" placeholder="e.g. Martini Town, Aldergrove (1123 272 Street)" required></textarea>
-        </div>
-
-        <div class="form-field">
-          <label for="note-url">Link URL (optional)</label>
-          <input type="text" id="note-url" placeholder="https://www.google.com/maps/dir/?api=1&destination=...">
-        </div>
-
-        <div class="form-field">
-          <label for="note-link-text">Link Label (optional)</label>
-          <input type="text" id="note-link-text" placeholder="e.g. Open in Google Maps">
-        </div>
-
-        <div class="modal-actions">
-          <button type="button" class="btn btn-cancel" onclick="closeModal('note-modal')">Cancel</button>
-          <button type="submit" class="btn btn-save">Save Note</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
 <script>
   const FIREBASE_DB_URL = 'https://vancouver-xmas-itinerary-default-rtdb.firebaseio.com';
-  const STORAGE_KEY = 'van_xmas_itinerary_v3';
+  const STORAGE_KEY = 'van_xmas_itinerary_v4';
   const MAX_DAYS = 21;
 
   const DEFAULT_DATA = {
@@ -1217,12 +1123,11 @@
       emoji: '🎄',
       startDate: '2026-12-12',
       endDate: '2026-12-13',
+      foodLabel: '🍜 Vancouver Eats',
+      foodUrl: 'https://www.google.com/maps/search/Vancouver+Eats',
       ticketsEmoji: '🎟️',
       ticketsTitle: 'Tickets & Bookings',
-      showTickets: true,
-      notesEmoji: '📌',
-      notesTitle: 'Quick Notes',
-      showNotes: true
+      showTickets: true
     },
     days: [
       {
@@ -1342,26 +1247,6 @@
         url: 'https://merrybright.ca/',
         checked: false
       }
-    ],
-    notes: [
-      {
-        label: 'Merry & Bright:',
-        text: 'Martini Town, Aldergrove (1123 272 Street)',
-        url: 'https://www.google.com/maps/dir/?api=1&destination=1123+272+St+Aldergrove+BC',
-        linkText: 'Google Maps Directions'
-      },
-      {
-        label: '',
-        text: 'Open 3:00 – 10:00 PM (both days).',
-        url: '',
-        linkText: ''
-      },
-      {
-        label: '',
-        text: 'Aldergrove is near the US border, perfect as the last stop before heading home.',
-        url: '',
-        linkText: ''
-      }
     ]
   };
 
@@ -1443,12 +1328,11 @@
       emoji: (typeof m.emoji === 'string') ? m.emoji.trim() : base.meta.emoji,
       startDate: parseIsoDate(m.startDate) ? m.startDate : base.meta.startDate,
       endDate: parseIsoDate(m.endDate) ? m.endDate : base.meta.endDate,
+      foodLabel: typeof m.foodLabel === 'string' ? m.foodLabel.trim() : base.meta.foodLabel,
+      foodUrl: typeof m.foodUrl === 'string' ? m.foodUrl.trim() : base.meta.foodUrl,
       ticketsEmoji: (typeof m.ticketsEmoji === 'string') ? m.ticketsEmoji.trim() : base.meta.ticketsEmoji,
       ticketsTitle: (typeof m.ticketsTitle === 'string' && m.ticketsTitle.trim()) ? m.ticketsTitle.trim() : base.meta.ticketsTitle,
-      showTickets: m.showTickets !== false,
-      notesEmoji: (typeof m.notesEmoji === 'string') ? m.notesEmoji.trim() : base.meta.notesEmoji,
-      notesTitle: (typeof m.notesTitle === 'string' && m.notesTitle.trim()) ? m.notesTitle.trim() : base.meta.notesTitle,
-      showNotes: m.showNotes !== false
+      showTickets: m.showTickets !== false
     };
 
     let days = [];
@@ -1479,11 +1363,7 @@
       ? (Array.isArray(parsed.tickets) ? parsed.tickets : [])
       : base.tickets;
 
-    const notes = hasOwn(parsed, 'notes')
-      ? (Array.isArray(parsed.notes) ? parsed.notes : [])
-      : base.notes;
-
-    return { meta, days, tickets, notes };
+    return { meta, days, tickets };
   }
 
   function setSyncStatus(msg, state = 'neutral') {
@@ -1692,14 +1572,14 @@
     `;
   }
 
-  function hasAnyBottomSection() {
+  function hasBottomSection() {
     const meta = appData.meta || DEFAULT_DATA.meta;
-    return Boolean(meta.showTickets || meta.showNotes);
+    return Boolean(meta.showTickets);
   }
 
   function ensureActiveTab() {
     const validIds = (appData.days || []).map(d => d.date);
-    if (hasAnyBottomSection()) validIds.push('INFO');
+    if (hasBottomSection()) validIds.push('INFO');
     if (!validIds.includes(activeMobileTab)) {
       activeMobileTab = (appData.days && appData.days[0]) ? appData.days[0].date : 'INFO';
     }
@@ -1720,6 +1600,16 @@
     document.getElementById('trip-title').textContent = meta.title || 'Trip Itinerary';
     document.title = meta.title || 'Trip Itinerary';
     document.getElementById('trip-date-pill').textContent = `📅 ${formatDateRangeLabel(meta.startDate, meta.endDate)} ✎`;
+
+    const foodPill = document.getElementById('food-list-pill');
+    const safeFoodUrl = sanitizeUrl(meta.foodUrl);
+    if (safeFoodUrl) {
+      foodPill.style.display = 'inline-flex';
+      foodPill.href = safeFoodUrl;
+      foodPill.textContent = `${meta.foodLabel || '🍜 Vancouver Eats'} ↗`;
+    } else {
+      foodPill.style.display = 'none';
+    }
   }
 
   function renderTabsAndDays() {
@@ -1810,19 +1700,11 @@
       });
     });
 
-    if (hasAnyBottomSection()) {
+    if (hasBottomSection()) {
       const infoTab = document.createElement('button');
       infoTab.type = 'button';
       infoTab.className = 'day-tab' + (activeMobileTab === 'INFO' ? ' active' : '');
-
-      if (meta.showTickets && meta.showNotes) {
-        infoTab.textContent = `${meta.ticketsEmoji || '🎟️'} ${meta.ticketsTitle || 'Tickets'} & ${meta.notesTitle || 'Notes'}`;
-      } else if (meta.showTickets) {
-        infoTab.textContent = `${meta.ticketsEmoji || '🎟️'} ${meta.ticketsTitle || 'Tickets'}`;
-      } else {
-        infoTab.textContent = `${meta.notesEmoji || '📌'} ${meta.notesTitle || 'Notes'}`;
-      }
-
+      infoTab.textContent = `${meta.ticketsEmoji || '🎟️'} ${meta.ticketsTitle || 'Tickets'}`;
       infoTab.onclick = () => selectMobileTab('INFO');
       tabsBar.appendChild(infoTab);
     }
@@ -1832,41 +1714,20 @@
     const meta = appData.meta || DEFAULT_DATA.meta;
     const bottomGrid = document.getElementById('bottom-section');
     const ticketsPanel = document.getElementById('tickets-panel');
-    const notesPanel = document.getElementById('notes-panel');
     const restoreBar = document.getElementById('restore-sections-bar');
 
     ticketsPanel.classList.toggle('hidden-section', !meta.showTickets);
-    notesPanel.classList.toggle('hidden-section', !meta.showNotes);
-
-    const visibleCount = (meta.showTickets ? 1 : 0) + (meta.showNotes ? 1 : 0);
-    bottomGrid.style.display = visibleCount === 0 ? 'none' : '';
-    bottomGrid.classList.toggle('single-col', visibleCount === 1);
+    bottomGrid.style.display = meta.showTickets ? '' : 'none';
 
     restoreBar.innerHTML = '';
-    const hiddenButtons = [];
     if (!meta.showTickets) {
+      restoreBar.classList.add('has-hidden');
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'btn-restore-sec';
       btn.textContent = `+ Show ${meta.ticketsEmoji || '🎟️'} ${meta.ticketsTitle || 'Tickets & Bookings'}`;
       btn.onclick = () => toggleSectionVisibility('tickets', true);
-      hiddenButtons.push(btn);
-    }
-    if (!meta.showNotes) {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'btn-restore-sec';
-      btn.textContent = `+ Show ${meta.notesEmoji || '📌'} ${meta.notesTitle || 'Quick Notes'}`;
-      btn.onclick = () => toggleSectionVisibility('notes', true);
-      hiddenButtons.push(btn);
-    }
-
-    if (hiddenButtons.length) {
-      restoreBar.classList.add('has-hidden');
-      const label = document.createElement('span');
-      label.textContent = 'Hidden sections:';
-      restoreBar.appendChild(label);
-      hiddenButtons.forEach(b => restoreBar.appendChild(b));
+      restoreBar.appendChild(btn);
     } else {
       restoreBar.classList.remove('has-hidden');
     }
@@ -1923,58 +1784,12 @@
     updateProgress();
   }
 
-  function renderNotes() {
-    const meta = appData.meta || DEFAULT_DATA.meta;
-    const heading = document.getElementById('notes-heading');
-    const container = document.getElementById('notes-list');
-    const notes = appData.notes || [];
-
-    const icon = meta.notesEmoji ? `${meta.notesEmoji} ` : '';
-    const title = meta.notesTitle || 'Quick Notes';
-    heading.textContent = `${icon}${title}`;
-    container.innerHTML = '';
-
-    if (!notes.length) {
-      container.innerHTML = '<li><div class="note-content"><div class="note-text-wrap empty-hint">No notes yet. Tap + Add to add one.</div></div></li>';
-      return;
-    }
-
-    notes.forEach((note, idx) => {
-      const safeUrl = sanitizeUrl(note.url);
-      const li = document.createElement('li');
-
-      const labelHtml = note.label ? `<strong>${escapeHtml(note.label)}</strong> ` : '';
-      const textHtml = escapeHtml(note.text);
-      const linkLabel = note.linkText ? escapeHtml(note.linkText) : escapeHtml(safeUrl);
-      const linkHtml = safeUrl
-        ? ` <a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener">${linkLabel}</a>`
-        : '';
-
-      const menuHtml = renderTileMenu(
-        `menu-note-${idx}`,
-        `openNoteModal(${idx})`,
-        `removeNote(${idx})`
-      );
-
-      li.innerHTML = `
-        <span class="check">✔</span>
-        <div class="note-content">
-          <div class="note-text-wrap">${labelHtml}${textHtml}${linkHtml}</div>
-          ${menuHtml}
-        </div>
-      `;
-
-      container.appendChild(li);
-    });
-  }
-
   function renderAll() {
     closeAllTileMenus();
     renderHeader();
     renderSectionLayout();
     renderTabsAndDays();
     renderTickets();
-    renderNotes();
   }
 
   function flushPendingIfSafe() {
@@ -2025,70 +1840,50 @@
   function toggleSectionVisibility(sectionKey, isVisible) {
     const meta = appData.meta || DEFAULT_DATA.meta;
     if (sectionKey === 'tickets') {
-      if (!isVisible && !confirm(`Remove "${meta.ticketsTitle || 'Tickets & Bookings'}" from view? (You can re-add it anytime in ⚙️ Settings.)`)) return;
       meta.showTickets = isVisible;
-    } else if (sectionKey === 'notes') {
-      if (!isVisible && !confirm(`Remove "${meta.notesTitle || 'Quick Notes'}" from view? (You can re-add it anytime in ⚙️ Settings.)`)) return;
-      meta.showNotes = isVisible;
     }
     appData.meta = meta;
     persistData();
     renderAll();
   }
 
-  function openSectionModal(sectionKey) {
+  function openSectionModal() {
     const meta = appData.meta || DEFAULT_DATA.meta;
-    document.getElementById('edit-section-key').value = sectionKey;
-
-    if (sectionKey === 'tickets') {
-      document.getElementById('section-modal-title').textContent = 'Rename Checklist Section';
-      document.getElementById('section-title-input').value = meta.ticketsTitle || 'Tickets & Bookings';
-      document.getElementById('section-emoji-input').value = meta.ticketsEmoji || '🎟️';
-    } else {
-      document.getElementById('section-modal-title').textContent = 'Rename Notes Section';
-      document.getElementById('section-title-input').value = meta.notesTitle || 'Quick Notes';
-      document.getElementById('section-emoji-input').value = meta.notesEmoji || '📌';
-    }
-
+    document.getElementById('section-modal-title').textContent = 'Rename Section';
+    document.getElementById('section-title-input').value = meta.ticketsTitle || 'Tickets & Bookings';
+    document.getElementById('section-emoji-input').value = meta.ticketsEmoji || '🎟️';
     document.getElementById('section-modal').classList.add('open');
     document.getElementById('section-title-input').focus();
   }
 
   function saveSectionTitle(event) {
     event.preventDefault();
-    const key = document.getElementById('edit-section-key').value;
     const title = document.getElementById('section-title-input').value.trim();
     const emoji = document.getElementById('section-emoji-input').value.trim();
     if (!title) return;
 
     const meta = appData.meta || DEFAULT_DATA.meta;
-    if (key === 'tickets') {
-      meta.ticketsTitle = title;
-      meta.ticketsEmoji = emoji;
-    } else {
-      meta.notesTitle = title;
-      meta.notesEmoji = emoji;
-    }
+    meta.ticketsTitle = title;
+    meta.ticketsEmoji = emoji;
     appData.meta = meta;
     persistData();
     renderAll();
     closeModal('section-modal');
   }
 
-  // --- TRIP SETTINGS (TITLE, EMOJI, DATE RANGE, SECTIONS) ---
+  // --- TRIP SETTINGS ---
   function openTripModal() {
     const meta = appData.meta || DEFAULT_DATA.meta;
     const ticketsLabel = `${meta.ticketsEmoji ? meta.ticketsEmoji + ' ' : ''}${meta.ticketsTitle || 'Tickets & Bookings'}`;
-    const notesLabel = `${meta.notesEmoji ? meta.notesEmoji + ' ' : ''}${meta.notesTitle || 'Quick Notes'}`;
 
     document.getElementById('trip-title-input').value = meta.title || '';
     document.getElementById('trip-emoji-input').value = meta.emoji || '✈️';
     document.getElementById('trip-start-input').value = meta.startDate || '2026-12-12';
     document.getElementById('trip-end-input').value = meta.endDate || '2026-12-13';
+    document.getElementById('trip-food-label-input').value = meta.foodLabel || '🍜 Vancouver Eats';
+    document.getElementById('trip-food-url-input').value = meta.foodUrl || '';
     document.getElementById('trip-show-tickets').checked = meta.showTickets !== false;
-    document.getElementById('trip-show-notes').checked = meta.showNotes !== false;
     document.getElementById('trip-show-tickets-label').textContent = `Show ${ticketsLabel} section`;
-    document.getElementById('trip-show-notes-label').textContent = `Show ${notesLabel} section`;
     document.getElementById('trip-modal').classList.add('open');
   }
 
@@ -2099,8 +1894,9 @@
     const emoji = document.getElementById('trip-emoji-input').value.trim() || '✈️';
     const startDate = document.getElementById('trip-start-input').value;
     let endDate = document.getElementById('trip-end-input').value;
+    const foodLabel = document.getElementById('trip-food-label-input').value.trim() || '🍜 Vancouver Eats';
+    const foodUrl = document.getElementById('trip-food-url-input').value.trim();
     const showTickets = document.getElementById('trip-show-tickets').checked;
-    const showNotes = document.getElementById('trip-show-notes').checked;
 
     if (!title || !startDate || !endDate) return;
     if (endDate < startDate) endDate = startDate;
@@ -2117,8 +1913,9 @@
       emoji,
       startDate: newDates[0],
       endDate: newDates[newDates.length - 1],
-      showTickets,
-      showNotes
+      foodLabel,
+      foodUrl,
+      showTickets
     };
 
     appData.days = newDates.map(iso => {
@@ -2272,57 +2069,6 @@
     renderTickets();
   }
 
-  // --- NOTES ---
-  function openNoteModal(idx = null) {
-    const meta = appData.meta || DEFAULT_DATA.meta;
-    const sectionName = meta.notesTitle || 'Quick Notes';
-    const isEdit = idx !== null && appData.notes[idx];
-    const note = isEdit ? appData.notes[idx] : null;
-
-    document.getElementById('note-modal-title').textContent = isEdit
-      ? `Edit ${sectionName} Item`
-      : `Add to ${sectionName}`;
-    document.getElementById('edit-note-index').value = isEdit ? String(idx) : '';
-    document.getElementById('note-label').value = note ? note.label || '' : '';
-    document.getElementById('note-text').value = note ? note.text || '' : '';
-    document.getElementById('note-url').value = note ? note.url || '' : '';
-    document.getElementById('note-link-text').value = note ? note.linkText || '' : '';
-
-    document.getElementById('note-modal').classList.add('open');
-    document.getElementById('note-text').focus();
-  }
-
-  function saveNote(event) {
-    event.preventDefault();
-    const idxVal = document.getElementById('edit-note-index').value;
-    const updated = {
-      label: document.getElementById('note-label').value.trim(),
-      text: document.getElementById('note-text').value.trim(),
-      url: document.getElementById('note-url').value.trim(),
-      linkText: document.getElementById('note-link-text').value.trim()
-    };
-
-    if (!updated.text) return;
-
-    if (idxVal === '') {
-      appData.notes.push(updated);
-    } else {
-      appData.notes[Number(idxVal)] = updated;
-    }
-
-    persistData();
-    renderNotes();
-    closeModal('note-modal');
-  }
-
-  function removeNote(idx) {
-    if (!confirm('Remove this note?')) return;
-
-    appData.notes.splice(idx, 1);
-    persistData();
-    renderNotes();
-  }
-
   document.addEventListener('click', function(e) {
     if (!e.target.closest('.tile-menu-wrap')) {
       closeAllTileMenus();
@@ -2336,7 +2082,7 @@
     }
   });
 
-  ['trip-modal', 'section-modal', 'day-modal', 'stop-modal', 'ticket-modal', 'note-modal'].forEach(id => {
+  ['trip-modal', 'section-modal', 'day-modal', 'stop-modal', 'ticket-modal'].forEach(id => {
     document.getElementById(id).addEventListener('click', function(e) {
       if (e.target === this) closeModal(id);
     });
