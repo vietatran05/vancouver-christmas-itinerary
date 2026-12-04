@@ -14,10 +14,10 @@
     --bg-pine-deep: #0b241e;
     --bg-pine-mid: #10332b;
     --card-glass: rgba(255, 255, 255, 0.30);
-    --tile-glass: rgba(255, 255, 255, 0.48);
-    --tile-glass-hover: rgba(255, 255, 255, 0.68);
+    --tile-glass: rgba(255, 255, 255, 0.52);
+    --tile-glass-hover: rgba(255, 255, 255, 0.72);
     --card-border: rgba(255, 255, 255, 0.48);
-    --tile-border: rgba(255, 255, 255, 0.62);
+    --tile-border: rgba(255, 255, 255, 0.65);
     --red-festive: #b91c1c;
     --red-dark: #881313;
     --green-pine: #14532d;
@@ -120,7 +120,7 @@
     margin: 0 auto;
   }
 
-  /* MOBILE-FIRST FLOWING HEADER */
+  /* HEADER */
   header {
     color: #fff;
     padding: 4px 2px 14px;
@@ -217,12 +217,12 @@
   }
 
   .food-pill {
-    background: rgba(185, 28, 28, 0.76);
-    border-color: rgba(254, 202, 202, 0.52);
+    background: rgba(185, 28, 28, 0.78);
+    border-color: rgba(254, 202, 202, 0.55);
   }
 
   .food-pill:hover {
-    background: rgba(185, 28, 28, 0.92);
+    background: rgba(185, 28, 28, 0.94);
   }
 
   .sync-dot-wrap {
@@ -290,49 +290,48 @@
     }
   }
 
-  /* MOBILE STICKY DAY TABS */
+  /* UNIFORM STRETCHED DAY TABS */
   .day-tabs-bar {
     display: none;
     position: sticky;
     top: max(6px, env(safe-area-inset-top));
     z-index: 40;
-    background: rgba(14, 38, 32, 0.66);
+    background: rgba(14, 38, 32, 0.72);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.32);
+    border: 1px solid rgba(255, 255, 255, 0.34);
     border-radius: 14px;
     padding: 5px;
     margin-bottom: 12px;
     gap: 6px;
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-
-  .day-tabs-bar::-webkit-scrollbar {
-    display: none;
   }
 
   .day-tab {
-    flex: 0 0 auto;
-    padding: 7px 12px;
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 8px 10px;
     border-radius: 10px;
     border: none;
     background: transparent;
     color: #ecfdf5;
-    font-size: 0.8rem;
+    font-size: 0.84rem;
     font-weight: 700;
+    text-align: center;
     cursor: pointer;
     white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
     transition: background 0.15s, color 0.15s;
   }
 
   .day-tab.active {
-    background: rgba(255, 255, 255, 0.92);
+    background: rgba(255, 255, 255, 0.95);
     color: var(--bg-pine-deep);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
   }
 
   @media (max-width: 760px) {
-    .day-tabs-bar {
+    .day-tabs-bar.has-multiple {
       display: flex;
     }
   }
@@ -355,14 +354,6 @@
 
   .btn:hover {
     opacity: 0.92;
-  }
-
-  .btn-panel-add {
-    background: rgba(22, 101, 52, 0.88);
-    color: #fff;
-    min-height: 32px;
-    padding: 5px 11px;
-    font-size: 0.78rem;
   }
 
   /* DAYS GRID */
@@ -405,19 +396,19 @@
   }
 
   .day-header.theme-0 {
-    background: linear-gradient(135deg, rgba(185, 28, 28, 0.78), rgba(136, 19, 19, 0.84));
+    background: linear-gradient(135deg, rgba(185, 28, 28, 0.82), rgba(136, 19, 19, 0.88));
   }
 
   .day-header.theme-1 {
-    background: linear-gradient(135deg, rgba(22, 101, 52, 0.78), rgba(20, 83, 45, 0.84));
+    background: linear-gradient(135deg, rgba(22, 101, 52, 0.82), rgba(20, 83, 45, 0.88));
   }
 
   .day-header.theme-2 {
-    background: linear-gradient(135deg, rgba(180, 83, 9, 0.78), rgba(120, 53, 15, 0.84));
+    background: linear-gradient(135deg, rgba(180, 83, 9, 0.82), rgba(120, 53, 15, 0.88));
   }
 
   .day-header.theme-3 {
-    background: linear-gradient(135deg, rgba(29, 78, 216, 0.78), rgba(30, 58, 138, 0.84));
+    background: linear-gradient(135deg, rgba(29, 78, 216, 0.82), rgba(30, 58, 138, 0.88));
   }
 
   .day-header-text {
@@ -483,8 +474,7 @@
     transition: background 0.14s;
   }
 
-  .item:has(.tile-dropdown.open),
-  .ticket-card:has(.tile-dropdown.open) {
+  .item:has(.tile-dropdown.open) {
     z-index: 80;
   }
 
@@ -502,16 +492,16 @@
 
   .item.optional {
     border: 1.5px dashed rgba(185, 28, 28, 0.72);
-    background: rgba(255, 250, 250, 0.44);
+    background: rgba(255, 250, 250, 0.48);
   }
 
   .item.optional:hover {
-    background: rgba(255, 250, 250, 0.64);
+    background: rgba(255, 250, 250, 0.68);
   }
 
   .time-badge {
-    background: rgba(254, 226, 226, 0.62);
-    border: 1px solid rgba(252, 165, 165, 0.75);
+    background: rgba(254, 226, 226, 0.7);
+    border: 1px solid rgba(252, 165, 165, 0.8);
     color: #7f1d1d;
     font-weight: 700;
     font-size: 0.76rem;
@@ -522,20 +512,20 @@
   }
 
   .day-card.theme-1 .time-badge {
-    background: rgba(220, 252, 231, 0.62);
-    border-color: rgba(134, 239, 172, 0.75);
+    background: rgba(220, 252, 231, 0.7);
+    border-color: rgba(134, 239, 172, 0.8);
     color: #14532d;
   }
 
   .day-card.theme-2 .time-badge {
-    background: rgba(254, 243, 199, 0.64);
-    border-color: rgba(252, 211, 77, 0.78);
+    background: rgba(254, 243, 199, 0.72);
+    border-color: rgba(252, 211, 77, 0.82);
     color: #78350f;
   }
 
   .day-card.theme-3 .time-badge {
-    background: rgba(219, 234, 254, 0.64);
-    border-color: rgba(147, 197, 253, 0.78);
+    background: rgba(219, 234, 254, 0.72);
+    border-color: rgba(147, 197, 253, 0.82);
     color: #1e3a8a;
   }
 
@@ -550,7 +540,7 @@
   .item-body {
     display: flex;
     flex-direction: column;
-    gap: 3px;
+    gap: 4px;
     min-width: 0;
   }
 
@@ -590,6 +580,7 @@
   .actions-row {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     gap: 6px;
     margin-top: 3px;
   }
@@ -611,24 +602,154 @@
   }
 
   .chip-dir {
-    background: rgba(239, 246, 255, 0.62);
+    background: rgba(239, 246, 255, 0.78);
     color: #1e3a8a;
-    border: 1px solid rgba(147, 197, 253, 0.82);
+    border: 1px solid rgba(147, 197, 253, 0.88);
   }
 
   .chip-dir:hover {
-    background: rgba(239, 246, 255, 0.82);
+    background: #eff6ff;
+  }
+
+  .chip-ticket {
+    background: rgba(254, 242, 242, 0.82);
+    color: #991b1b;
+    border: 1px solid rgba(252, 165, 165, 0.9);
+  }
+
+  .chip-ticket:hover {
+    background: #fef2f2;
+  }
+
+  .chip-booked {
+    background: rgba(255, 255, 255, 0.75);
+    color: #1e293b;
+    border: 1px solid rgba(148, 163, 184, 0.75);
+  }
+
+  .chip-booked.is-booked {
+    background: rgba(220, 252, 231, 0.88);
+    color: #14532d;
+    border-color: rgba(74, 222, 128, 0.9);
+  }
+
+  .chip-food {
+    background: rgba(254, 243, 199, 0.88);
+    color: #78350f;
+    border: 1px solid rgba(245, 158, 11, 0.92);
+  }
+
+  .chip-food:hover,
+  .chip-food[aria-expanded="true"] {
+    background: #fef3c7;
   }
 
   .badge-opt {
-    background: rgba(254, 243, 199, 0.66);
-    border: 1px solid rgba(252, 211, 77, 0.82);
+    background: rgba(254, 243, 199, 0.75);
+    border: 1px solid rgba(252, 211, 77, 0.85);
     color: #78350f;
     font-size: 0.66rem;
     font-weight: 700;
     padding: 2px 6px;
     border-radius: 999px;
     text-transform: uppercase;
+  }
+
+  /* NEARBY EATS COLLAPSIBLE DRAWER ON STOP */
+  .nearby-eats-box {
+    display: none;
+    margin-top: 6px;
+    padding: 8px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.93);
+    border: 1px solid rgba(245, 158, 11, 0.85);
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .nearby-eats-box.open {
+    display: flex;
+  }
+
+  .nearby-eats-header {
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: #78350f;
+    line-height: 1.3;
+  }
+
+  .nearby-eats-ref {
+    display: block;
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: #475569;
+    margin-top: 1px;
+  }
+
+  .nearby-eat-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 6px 8px;
+    border-radius: 8px;
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    text-decoration: none;
+    color: #0f172a;
+    transition: background 0.12s;
+  }
+
+  .nearby-eat-link:hover,
+  .nearby-eat-link:active {
+    background: #fef3c7;
+  }
+
+  .nearby-eat-main {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .nearby-eat-top {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  .nearby-eat-name {
+    font-size: 0.81rem;
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1.25;
+  }
+
+  .dist-pill {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.68rem;
+    font-weight: 800;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: #e0f2fe;
+    color: #075985;
+    border: 1px solid #bae6fd;
+    white-space: nowrap;
+  }
+
+  .nearby-eat-note {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: #475569;
+    margin-top: 2px;
+  }
+
+  .nearby-eat-go {
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: #1d4ed8;
+    white-space: nowrap;
+    flex-shrink: 0;
   }
 
   /* THREE-DOT TILE MENU */
@@ -642,7 +763,7 @@
     height: 30px;
     border-radius: 8px;
     border: 1px solid rgba(148, 163, 184, 0.45);
-    background: rgba(255, 255, 255, 0.62);
+    background: rgba(255, 255, 255, 0.72);
     color: #0f172a;
     font-size: 1.05rem;
     font-weight: 700;
@@ -710,197 +831,6 @@
   .tile-menu-item.danger:hover,
   .tile-menu-item.danger:active {
     background: #fef2f2;
-  }
-
-  /* BOTTOM SECTION (SINGLE PANEL) */
-  .bottom-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 16px;
-  }
-
-  .panel {
-    background: var(--card-glass);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border: 1.5px solid var(--card-border);
-    border-radius: 18px;
-    padding: 14px;
-    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.24);
-    display: flex;
-    flex-direction: column;
-  }
-
-  .panel.hidden-section {
-    display: none;
-  }
-
-  .panel-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    flex-wrap: wrap;
-    margin-bottom: 10px;
-    padding-bottom: 8px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.45);
-  }
-
-  .panel-title-wrap {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    min-width: 0;
-    flex: 1;
-  }
-
-  .panel-header h3 {
-    font-size: 1.05rem;
-    color: #fff;
-    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.65);
-    cursor: pointer;
-    word-break: break-word;
-  }
-
-  .panel-controls {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    flex-shrink: 0;
-  }
-
-  .restore-sections-bar {
-    display: none;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    margin-top: 14px;
-    padding: 10px 14px;
-    border-radius: 14px;
-    background: rgba(16, 40, 34, 0.52);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    border: 1px dashed rgba(255, 255, 255, 0.42);
-    color: #ecfdf5;
-    font-size: 0.82rem;
-  }
-
-  .restore-sections-bar.has-hidden {
-    display: flex;
-  }
-
-  .btn-restore-sec {
-    background: rgba(255, 255, 255, 0.24);
-    color: #fff;
-    border: 1px solid rgba(255, 255, 255, 0.44);
-    border-radius: 999px;
-    padding: 5px 12px;
-    font-size: 0.78rem;
-    font-weight: 700;
-    cursor: pointer;
-  }
-
-  .tickets-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
-    gap: 9px;
-  }
-
-  .ticket-card {
-    position: relative;
-    z-index: 1;
-    background: var(--tile-glass);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border: 1px solid var(--tile-border);
-    border-radius: 11px;
-    padding: 10px;
-    display: flex;
-    gap: 9px;
-    align-items: flex-start;
-    transition: background 0.14s;
-  }
-
-  .ticket-card:hover {
-    background: var(--tile-glass-hover);
-  }
-
-  .ticket-card.checked {
-    background: rgba(220, 252, 231, 0.56);
-    border-color: rgba(134, 239, 172, 0.8);
-  }
-
-  .ticket-card input[type="checkbox"] {
-    width: 19px;
-    height: 19px;
-    margin-top: 2px;
-    accent-color: var(--green-light);
-    cursor: pointer;
-    flex-shrink: 0;
-  }
-
-  .ticket-info {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    min-width: 0;
-    flex: 1;
-  }
-
-  .ticket-top {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 6px;
-  }
-
-  .ticket-info label {
-    font-weight: 700;
-    font-size: 0.92rem;
-    cursor: pointer;
-    color: var(--text-main);
-    min-width: 0;
-    flex: 1;
-    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.65);
-  }
-
-  .ticket-card.checked .ticket-info label {
-    text-decoration: line-through;
-    color: #1e293b;
-    opacity: 0.78;
-  }
-
-  .ticket-time {
-    font-size: 0.78rem;
-    color: var(--text-muted);
-    font-weight: 600;
-    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.6);
-  }
-
-  .ticket-link {
-    font-size: 0.78rem;
-    font-weight: 700;
-    color: var(--link-blue);
-    text-decoration: none;
-    word-break: break-word;
-  }
-
-  .progress-bar {
-    margin-top: 12px;
-    background: linear-gradient(135deg, rgba(185, 28, 28, 0.82), rgba(136, 19, 19, 0.88));
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
-    color: #fff;
-    text-align: center;
-    font-weight: 700;
-    padding: 9px 14px;
-    border-radius: 999px;
-    font-size: 0.88rem;
-  }
-
-  .progress-bar.all-done {
-    background: linear-gradient(135deg, rgba(22, 101, 52, 0.82), rgba(20, 83, 45, 0.88));
   }
 
   .empty-hint {
@@ -971,16 +901,23 @@
     color: #374151;
   }
 
-  .form-field input {
+  .form-field input,
+  .form-field textarea {
     width: 100%;
     min-height: 40px;
     padding: 8px 11px;
     border: 1.5px solid #d1c4a8;
     border-radius: 10px;
     background: #fff;
-    font-size: 16px;
+    font-size: 15px;
     font-family: inherit;
     color: #111827;
+  }
+
+  .form-field textarea {
+    min-height: 76px;
+    resize: vertical;
+    line-height: 1.35;
   }
 
   .form-hint {
@@ -994,7 +931,7 @@
     display: flex;
     align-items: center;
     gap: 9px;
-    margin-bottom: 14px;
+    margin-bottom: 11px;
     font-size: 0.9rem;
     font-weight: 600;
   }
@@ -1007,8 +944,10 @@
 
   .modal-actions {
     display: flex;
+    flex-wrap: wrap;
     justify-content: flex-end;
     gap: 8px;
+    margin-top: 6px;
   }
 
   .btn-cancel {
@@ -1019,6 +958,13 @@
   .btn-save {
     background: var(--green-light);
     color: #fff;
+  }
+
+  .btn-reset {
+    background: #fef3c7;
+    color: #78350f;
+    border: 1px solid #f59e0b;
+    margin-right: auto;
   }
 </style>
 </head>
@@ -1048,33 +994,14 @@
       </div>
     </header>
 
-    <!-- MOBILE DAY SWITCHER -->
+    <!-- UNIFORM DAY SWITCHER -->
     <nav class="day-tabs-bar" id="day-tabs-bar" aria-label="Trip days"></nav>
 
     <!-- DYNAMIC DAY CARDS -->
     <div class="days-grid tabbed-mobile" id="days-grid"></div>
-
-    <!-- BOTTOM ROW: TICKETS & BOOKINGS -->
-    <div class="bottom-grid" id="bottom-section">
-      <section class="panel" id="tickets-panel">
-        <div class="panel-header">
-          <div class="panel-title-wrap">
-            <h3 id="tickets-heading" onclick="openSectionModal()">🎟️ Tickets &amp; Bookings (4)</h3>
-          </div>
-          <div class="panel-controls">
-            <button type="button" class="btn btn-panel-add" onclick="openTicketModal()">+ Add</button>
-          </div>
-        </div>
-        <div class="tickets-grid" id="tickets-list"></div>
-        <div class="progress-bar" id="progress-bar">0 of 4 bookings completed</div>
-      </section>
-    </div>
-
-    <!-- RESTORE HIDDEN SECTIONS BAR -->
-    <div class="restore-sections-bar" id="restore-sections-bar"></div>
   </div>
 
-  <!-- TRIP SETTINGS MODAL (Title, Emoji, Date Range, Food List Link, Section Toggle) -->
+  <!-- TRIP SETTINGS MODAL -->
   <div class="modal-backdrop" id="trip-modal" role="dialog" aria-modal="true" aria-labelledby="trip-modal-title">
     <div class="modal">
       <h3 id="trip-modal-title">Trip Details &amp; Settings</h3>
@@ -1111,39 +1038,12 @@
           <input type="text" id="trip-food-url-input" placeholder="Paste your 🍜 Vancouver Eats share link (https://maps.app.goo.gl/...)">
         </div>
 
-        <div class="form-check">
-          <input type="checkbox" id="trip-show-tickets" checked>
-          <label for="trip-show-tickets" id="trip-show-tickets-label">Show Tickets &amp; Bookings section</label>
-        </div>
-
         <p class="form-hint">Extending the date range adds new day sections while keeping your existing stops on matching dates.</p>
 
         <div class="modal-actions">
+          <button type="button" class="btn btn-reset" onclick="resetToDefaults()">↺ Reset Defaults</button>
           <button type="button" class="btn btn-cancel" onclick="closeModal('trip-modal')">Cancel</button>
           <button type="submit" class="btn btn-save">Save Trip</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- SECTION TITLE MODAL (Rename Tickets panel) -->
-  <div class="modal-backdrop" id="section-modal" role="dialog" aria-modal="true" aria-labelledby="section-modal-title">
-    <div class="modal">
-      <h3 id="section-modal-title">Edit Section Title</h3>
-      <form id="section-form" onsubmit="saveSectionTitle(event)">
-        <div class="form-row-2">
-          <div class="form-field">
-            <label for="section-title-input">Section Title</label>
-            <input type="text" id="section-title-input" placeholder="e.g. Packing List or Reminders" required>
-          </div>
-          <div class="form-field">
-            <label for="section-emoji-input">Icon</label>
-            <input type="text" id="section-emoji-input" placeholder="🎟️" maxlength="6">
-          </div>
-        </div>
-        <div class="modal-actions">
-          <button type="button" class="btn btn-cancel" onclick="closeModal('section-modal')">Cancel</button>
-          <button type="submit" class="btn btn-save">Save</button>
         </div>
       </form>
     </div>
@@ -1167,7 +1067,7 @@
     </div>
   </div>
 
-  <!-- STOP MODAL -->
+  <!-- STOP MODAL (Includes Ticket Link, Booked Status & Nearby Food Spots) -->
   <div class="modal-backdrop" id="stop-modal" role="dialog" aria-modal="true" aria-labelledby="stop-modal-title">
     <div class="modal">
       <h3 id="stop-modal-title">Add Stop</h3>
@@ -1188,7 +1088,7 @@
 
         <div class="form-field">
           <label for="stop-title">Activity / Place Name</label>
-          <input type="text" id="stop-title" placeholder="e.g. Coffee & Pastries" required>
+          <input type="text" id="stop-title" placeholder="e.g. Canada Place Waterfront" required>
         </div>
 
         <div class="form-field">
@@ -1198,7 +1098,22 @@
 
         <div class="form-field">
           <label for="stop-dest">Google Maps Address or Link (optional)</label>
-          <input type="text" id="stop-dest" placeholder="e.g. Gastown Vancouver BC or https://...">
+          <input type="text" id="stop-dest" placeholder="e.g. Canada Place Vancouver BC or https://...">
+        </div>
+
+        <div class="form-field">
+          <label for="stop-ticket-url">Ticket / Booking URL (optional)</label>
+          <input type="text" id="stop-ticket-url" placeholder="https://...">
+        </div>
+
+        <div class="form-check">
+          <input type="checkbox" id="stop-ticket-booked">
+          <label for="stop-ticket-booked">Tickets booked / confirmed</label>
+        </div>
+
+        <div class="form-field">
+          <label for="stop-nearby-eats">Nearby Food Spots (one per line: Name | Note | Address | Distance)</label>
+          <textarea id="stop-nearby-eats" placeholder="Nemesis Coffee Gastown | Coffee & pastries | 302 W Hastings St Vancouver BC | ~0.4 mi"></textarea>
         </div>
 
         <div class="form-check">
@@ -1214,42 +1129,179 @@
     </div>
   </div>
 
-  <!-- TICKET MODAL -->
-  <div class="modal-backdrop" id="ticket-modal" role="dialog" aria-modal="true" aria-labelledby="ticket-modal-title">
-    <div class="modal">
-      <h3 id="ticket-modal-title">Add Item</h3>
-      <form id="ticket-form" onsubmit="saveTicket(event)">
-        <input type="hidden" id="edit-ticket-index">
-
-        <div class="form-field">
-          <label for="ticket-name">Item / Booking Name</label>
-          <input type="text" id="ticket-name" placeholder="e.g. Vancouver Christmas Market" required>
-        </div>
-
-        <div class="form-field">
-          <label for="ticket-time">Day &amp; Time (optional)</label>
-          <input type="text" id="ticket-time" placeholder="e.g. Sat, Dec 12 – 1:00 PM">
-        </div>
-
-        <div class="form-field">
-          <label for="ticket-url">Link (optional)</label>
-          <input type="text" id="ticket-url" placeholder="https://...">
-        </div>
-
-        <div class="modal-actions">
-          <button type="button" class="btn btn-cancel" onclick="closeModal('ticket-modal')">Cancel</button>
-          <button type="submit" class="btn btn-save">Save</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
 <script>
   const FIREBASE_DB_URL = 'https://vancouver-xmas-itinerary-default-rtdb.firebaseio.com';
-  const STORAGE_KEY = 'van_xmas_itinerary_v7';
+  const STORAGE_KEY = 'van_xmas_itinerary_v12';
+  const SCHEMA_VERSION = 4;
   const MAX_DAYS = 21;
 
-  // Saved spots from your "🍜 Vancouver Eats" Google Maps list
+  // Approximate coordinates [lat, lon] for reference points and spots in Metro Vancouver / Fraser Valley
+  const PLACE_COORDS = {
+    'canada place': [49.2888, -123.1111],
+    'jack poole plaza': [49.2896, -123.1173],
+    'christmas market': [49.2896, -123.1173],
+    'gastown': [49.2844, -123.1088],
+    'steam clock': [49.2844, -123.1088],
+    'hyatt regency': [49.2848, -123.1195],
+    'gingerbread lane': [49.2848, -123.1195],
+    'west end': [49.2855, -123.1335],
+    'bidwell': [49.2852, -123.1388],
+    'bisou bakehouse': [49.2852, -123.1388],
+    'robson': [49.2868, -123.1342],
+    'seymour': [49.2804, -123.1206],
+    'nero belgian waffle': [49.2804, -123.1206],
+    'le belisse': [49.2815, -123.1185],
+    'burger crush': [49.2798, -123.1246],
+    'monzo burger': [49.2818, -123.1225],
+    'ignite pizzeria': [49.2768, -123.1275],
+    'nemesis coffee': [49.2825, -123.1101],
+    'between 2 buns': [49.2802, -123.1045],
+    'mello': [49.2804, -123.0992],
+    'chinatown': [49.2797, -123.1014],
+    'phnom penh': [49.2794, -123.0982],
+    'commercial dr': [49.2752, -123.0695],
+    'the lunch lady': [49.2752, -123.0695],
+    'downlow chicken': [49.2738, -123.0698],
+    'wren cafe': [49.2635, -123.1145],
+    'obsidian bake': [49.2625, -123.1015],
+    'shipyards': [49.3095, -123.0793],
+    'north vancouver': [49.3100, -123.0718],
+    'capilano': [49.3429, -123.1149],
+    'canyon lights': [49.3429, -123.1149],
+    'anh and chi': [49.2547, -123.1008],
+    'main st': [49.2547, -123.1008],
+    'bodega on main': [49.2612, -123.1008],
+    'brewhall': [49.2686, -123.1038],
+    'street hawker': [49.2636, -123.1152],
+    'cambie': [49.2636, -123.1152],
+    'fraser': [49.2335, -123.0898],
+    "jack's fish": [49.2335, -123.0898],
+    'port moody': [49.2775, -122.8489],
+    'spacca napoli': [49.2775, -122.8489],
+    'langley': [49.1155, -122.6587],
+    '20381 62 ave': [49.1155, -122.6587],
+    "daddy's den": [49.1155, -122.6587],
+    'glow langley': [49.1244, -122.6253],
+    'aldergrove': [49.0578, -122.4733],
+    'merry & bright': [49.0578, -122.4733]
+  };
+
+  function lookupCoords(text) {
+    const s = String(text || '').toLowerCase();
+    for (const [key, coords] of Object.entries(PLACE_COORDS)) {
+      if (s.includes(key)) return coords;
+    }
+    return null;
+  }
+
+  function haversineMiles(c1, c2) {
+    if (!c1 || !c2) return null;
+    const R = 3958.8;
+    const toRad = d => (d * Math.PI) / 180;
+    const dLat = toRad(c2[0] - c1[0]);
+    const dLon = toRad(c2[1] - c1[1]);
+    const a =
+      Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+      Math.cos(toRad(c1[0])) * Math.cos(toRad(c2[0])) *
+      Math.sin(dLon / 2) * Math.sin(dLon / 2);
+    const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    return R * c;
+  }
+
+  function resolveStopOrigin(item) {
+    if (item && item.originLabel && item.originLabel.trim()) {
+      return {
+        label: item.originLabel.trim(),
+        coords: lookupCoords(item.originLabel)
+      };
+    }
+
+    const dest = String(item && item.dest || '').trim();
+    const title = String(item && item.title || '').trim();
+    const sub = String(item && item.sub || '').trim();
+    const combined = `${title} ${dest} ${sub}`.toLowerCase();
+
+    if (dest) {
+      return {
+        label: title || dest,
+        coords: lookupCoords(dest) || lookupCoords(title)
+      };
+    }
+
+    if (combined.includes('dim sum') || combined.includes('west end')) {
+      return { label: 'Downtown / West End start', coords: lookupCoords('west end') };
+    }
+    if (combined.includes('dinner in langley')) {
+      return { label: 'Langley (20381 62 Ave)', coords: lookupCoords('langley') };
+    }
+    if (combined.includes('breakfast')) {
+      return { label: 'North Vancouver / Vancouver start', coords: lookupCoords('north vancouver') };
+    }
+    if (combined.includes('dinner') && combined.includes('aldergrove')) {
+      return { label: 'Capilano / North Van → Aldergrove route', coords: lookupCoords('capilano') };
+    }
+
+    return {
+      label: title || 'Current itinerary stop',
+      coords: lookupCoords(title) || lookupCoords(sub)
+    };
+  }
+
+  function enrichAndSortNearbyEats(rawList, stopItem) {
+    const origin = resolveStopOrigin(stopItem);
+    const list = Array.isArray(rawList) ? rawList : [];
+
+    const enriched = list
+      .map((entry, originalIdx) => {
+        if (!entry || typeof entry !== 'object') return null;
+        const name = String(entry.name || '').trim();
+        if (!name) return null;
+        const note = String(entry.note || '').trim();
+        const dest = String(entry.dest || name + ' Vancouver BC').trim();
+        const customDist = String(entry.distanceLabel || entry.distance || '').trim();
+
+        let miles = null;
+        let distText = '';
+
+        if (customDist) {
+          distText = customDist;
+          const numMatch = customDist.match(/(\d+(?:\.\d+)?)/);
+          if (numMatch) miles = parseFloat(numMatch[1]);
+        } else {
+          const spotCoords = lookupCoords(dest) || lookupCoords(name);
+          miles = haversineMiles(origin.coords, spotCoords);
+          if (typeof miles === 'number' && !Number.isNaN(miles)) {
+            const roadFactor = miles < 2 ? 1.25 : 1.3;
+            const estMiles = miles * roadFactor;
+            distText = estMiles < 0.25 ? '~0.2 mi' : `~${estMiles.toFixed(1)} mi`;
+          }
+        }
+
+        return {
+          name,
+          note,
+          dest,
+          distanceLabel: customDist,
+          distText,
+          miles: typeof miles === 'number' ? miles : Number.MAX_SAFE_INTEGER,
+          originalIdx
+        };
+      })
+      .filter(Boolean);
+
+    enriched.sort((a, b) => {
+      if (a.miles !== b.miles) return a.miles - b.miles;
+      return a.originalIdx - b.originalIdx;
+    });
+
+    return {
+      originLabel: origin.label,
+      hasExactStop: Boolean(stopItem && stopItem.dest && stopItem.dest.trim()),
+      spots: enriched
+    };
+  }
+
+  // All 31 saved spots from your "🍜 Vancouver Eats" Google Maps list
   const VANCOUVER_EATS_SPOTS = [
     'BAM BAM',
     'Mr. Noodle Chen',
@@ -1284,32 +1336,92 @@
     'Nemesis Coffee Gastown'
   ];
 
+  // Area presets mapped from your Vancouver Eats Google Maps list
+  const AREA_FOOD_PRESETS = {
+    westEnd: [
+      { name: 'Bisou Bakehouse', note: 'Croissants & pastries • West End', dest: '1190 Bidwell St Vancouver BC' },
+      { name: 'Nero Belgian Waffle Bar', note: 'Belgian waffles • Robson / West End', dest: '1703 Robson St Vancouver BC' },
+      { name: 'Le Belisse Café', note: 'Café & brunch • Downtown', dest: 'Le Belisse Cafe Vancouver BC' }
+    ],
+    downtownCore: [
+      { name: 'Burger Crush', note: 'Smash burgers & fries • Nelson St', dest: '755 Nelson St Vancouver BC' },
+      { name: 'Monzo Burger', note: 'Burgers • Downtown', dest: 'Monzo Burger Vancouver BC' },
+      { name: 'Nero Belgian Waffle Bar', note: 'Belgian waffles • Seymour St', dest: '1002 Seymour St Vancouver BC' }
+    ],
+    gastown: [
+      { name: 'Nemesis Coffee Gastown', note: 'Specialty coffee & brunch • W Hastings', dest: '302 W Hastings St Vancouver BC' },
+      { name: 'Between 2 Buns Burgers', note: 'Smash burgers • Chinatown / Gastown', dest: 'Between 2 Buns Burgers Vancouver BC' },
+      { name: 'Mello', note: 'Brioche donuts • Chinatown', dest: '223 E Pender St Vancouver BC' }
+    ],
+    waterfront: [
+      { name: 'Nemesis Coffee Gastown', note: 'Coffee & brunch • W Hastings', dest: '302 W Hastings St Vancouver BC' },
+      { name: 'Burger Crush', note: 'Burgers & fries • Nelson St', dest: '755 Nelson St Vancouver BC' },
+      { name: 'Ignite Pizzeria Yaletown', note: 'Wood-fired pizza slices • Downtown', dest: 'Ignite Pizzeria Yaletown Vancouver BC' },
+      { name: 'Mello', note: 'Brioche donuts • E Pender', dest: '223 E Pender St Vancouver BC' },
+      { name: 'Nero Belgian Waffle Bar', note: 'Waffles & coffee • Seymour St', dest: '1002 Seymour St Vancouver BC' }
+    ],
+    langleyDinner: [
+      { name: "Daddy's Den Burger Company", note: 'Smash burgers & hot tenders • Langley (20381 62 Ave)', dest: '20381 62 Ave Langley BC' },
+      { name: 'Phnom Penh Restaurant', note: 'Wings & butter beef • Chinatown on way out', dest: '244 E Georgia St Vancouver BC' },
+      { name: 'The Lunch Lady', note: 'Vietnamese street food • Commercial Dr on way out', dest: '1046 Commercial Dr Vancouver BC' },
+      { name: 'Downlow Chicken Shack', note: 'Hot chicken • Commercial Dr on way out', dest: '905 Commercial Dr Vancouver BC' }
+    ],
+    morningBreakfast: [
+      { name: 'Wren Cafe', note: 'Coffee & breakfast', dest: 'Wren Cafe Vancouver BC' },
+      { name: 'Obsidian Bake House', note: 'Pastries & baked goods', dest: 'Obsidian Bake House Vancouver BC' },
+      { name: 'Nemesis Coffee Gastown', note: 'Coffee & brunch', dest: '302 W Hastings St Vancouver BC' }
+    ],
+    sundayDinnerRoute: [
+      { name: "Daddy's Den Burger Company", note: 'Smash burgers & hot tenders • Langley (20381 62 Ave)', dest: '20381 62 Ave Langley BC' },
+      { name: 'Pizzeria Spacca Napoli', note: 'Neapolitan pizza • Port Moody off Hwy 1', dest: '2801 St Johns St Port Moody BC' },
+      { name: 'Anh and Chi', note: 'Modern Vietnamese • Main St', dest: '3388 Main St Vancouver BC' },
+      { name: 'Bodega on Main', note: 'Spanish tapas • Main St', dest: '1014 Main St Vancouver BC' },
+      { name: 'BREWHALL', note: 'Beer hall & bites • Olympic Village', dest: '97 E 2nd Ave Vancouver BC' },
+      { name: 'Street Hawker - Cambie Village', note: 'Burgers & fried chicken • Cambie', dest: 'Street Hawker Cambie Village Vancouver BC' },
+      { name: "Jack's Fish & Chips Fraser", note: 'Fish & chips • Fraser St', dest: "Jack's Fish & Chips Fraser Vancouver BC" }
+    ]
+  };
+
+  function makeSundayDinnerStop() {
+    return {
+      time: '5:00 – 6:15 PM',
+      emoji: '🍴',
+      title: 'Dinner (En route to Aldergrove)',
+      sub: 'Langley / Port Moody / Vancouver route options',
+      dest: '',
+      originLabel: 'Capilano / North Van → Aldergrove route',
+      ticketUrl: '',
+      ticketBooked: false,
+      optional: false,
+      nearbyEats: AREA_FOOD_PRESETS.sundayDinnerRoute.map(s => ({ ...s }))
+    };
+  }
+
   const DEFAULT_DATA = {
     meta: {
+      schemaVersion: SCHEMA_VERSION,
       title: 'Vancouver Christmas Weekend',
       emoji: '🎄',
       startDate: '2026-12-12',
       endDate: '2026-12-13',
       foodLabel: '🍜 Vancouver Eats',
       foodUrl: 'https://www.google.com/maps/search/?api=1&query=Vancouver+Eats',
-      foodSpots: VANCOUVER_EATS_SPOTS,
-      ticketsEmoji: '🎟️',
-      ticketsTitle: 'Tickets & Bookings',
-      showTickets: true
+      foodSpots: VANCOUVER_EATS_SPOTS
     },
     days: [
       {
         date: '2026-12-12',
         subtitle: 'Downtown Vancouver & Langley',
         items: [
-          { time: '10:00 AM', emoji: '🥟', title: 'Dim Sum', sub: '', dest: '', optional: false },
           {
-            time: '10:45 AM',
-            emoji: '🥐',
-            title: 'Bisou Bakehouse',
-            sub: '1190 Bidwell St (West End / Downtown)',
-            dest: '1190 Bidwell St Vancouver BC',
-            optional: true
+            time: '10:00 AM',
+            emoji: '🥟',
+            title: 'Dim Sum / Morning Pastries',
+            sub: 'Downtown / West End start',
+            dest: '',
+            originLabel: 'Downtown / West End start',
+            optional: false,
+            nearbyEats: AREA_FOOD_PRESETS.westEnd
           },
           {
             time: '11:15 AM',
@@ -1317,7 +1429,8 @@
             title: 'Gingerbread Lane',
             sub: 'Hyatt Regency – open all day',
             dest: 'Hyatt Regency Vancouver 655 Burrard St Vancouver BC',
-            optional: false
+            optional: false,
+            nearbyEats: AREA_FOOD_PRESETS.downtownCore
           },
           {
             time: '12:00 PM',
@@ -1325,15 +1438,8 @@
             title: 'Gastown Steam Clock',
             sub: '',
             dest: 'Gastown Steam Clock Vancouver BC',
-            optional: false
-          },
-          {
-            time: '12:15 PM',
-            emoji: '☕',
-            title: 'Nemesis Coffee Gastown',
-            sub: '302 W Hastings St (Gastown)',
-            dest: '302 W Hastings St Vancouver BC',
-            optional: true
+            optional: false,
+            nearbyEats: AREA_FOOD_PRESETS.gastown
           },
           {
             time: '12:30 PM',
@@ -1341,33 +1447,49 @@
             title: 'Canada Place Waterfront',
             sub: '',
             dest: 'Canada Place Vancouver BC',
-            optional: false
+            optional: false,
+            nearbyEats: AREA_FOOD_PRESETS.waterfront
           },
           {
             time: '1:00 – 3:00 PM',
             emoji: '🎪',
             title: 'Vancouver Christmas Market',
-            sub: 'Ticket required',
+            sub: 'Jack Poole Plaza • Ticket required',
             dest: 'Vancouver Christmas Market Jack Poole Plaza Vancouver BC',
-            optional: false
+            ticketUrl: 'https://www.vancouverchristmasmarket.com/',
+            ticketBooked: false,
+            optional: false,
+            nearbyEats: AREA_FOOD_PRESETS.waterfront
           },
-          { time: '3:00 – 4:15 PM', emoji: '🚗', title: 'Drive to Langley / Nap time', sub: '', dest: '', optional: false },
+          {
+            time: '3:00 – 4:15 PM',
+            emoji: '🚗',
+            title: 'Drive to Langley / Nap time',
+            sub: '',
+            dest: '',
+            optional: false,
+            nearbyEats: []
+          },
           {
             time: '4:30 – 5:45 PM',
-            emoji: '🍜',
-            title: 'Phnom Penh Restaurant',
-            sub: '244 E Georgia St (Chinatown / East route)',
-            dest: '244 E Georgia St Vancouver BC',
-            optional: true
+            emoji: '🍴',
+            title: 'Dinner in Langley',
+            sub: 'Before Glow Langley',
+            dest: '',
+            originLabel: 'Langley (20381 62 Ave)',
+            optional: false,
+            nearbyEats: AREA_FOOD_PRESETS.langleyDinner
           },
-          { time: '4:30 – 5:45 PM', emoji: '🍴', title: 'Dinner in Langley', sub: '', dest: '', optional: false },
           {
             time: '6:00 – 7:30 PM',
             emoji: '✨',
             title: 'Glow Langley',
-            sub: 'Ticket required',
+            sub: '6690 216 St, Langley • Ticket required',
             dest: 'Glow Langley 6690 216 St Langley BC',
-            optional: false
+            ticketUrl: 'https://langley.glowgardens.com/',
+            ticketBooked: false,
+            optional: false,
+            nearbyEats: []
           },
           {
             time: '8:15 – 9:30 PM',
@@ -1375,7 +1497,10 @@
             title: 'Merry & Bright',
             sub: 'Martini Town, Aldergrove (1123 272 Street)',
             dest: '1123 272 St Aldergrove BC',
-            optional: true
+            ticketUrl: 'https://merrybright.ca/',
+            ticketBooked: false,
+            optional: true,
+            nearbyEats: []
           }
         ]
       },
@@ -1383,69 +1508,67 @@
         date: '2026-12-13',
         subtitle: 'North Vancouver → Langley → Home',
         items: [
-          { time: '9:30 AM', emoji: '🥐', title: 'Breakfast', sub: '', dest: '', optional: false },
+          {
+            time: '9:30 AM',
+            emoji: '🥐',
+            title: 'Breakfast',
+            sub: '',
+            dest: '',
+            originLabel: 'North Vancouver / Vancouver start',
+            optional: false,
+            nearbyEats: AREA_FOOD_PRESETS.morningBreakfast
+          },
           {
             time: '11:00 AM – 1:30 PM',
             emoji: '🎅',
             title: 'Shipyards Christmas Market & Lunch',
             sub: 'The Shipyards, North Vancouver (open 11:00 AM – 9:00 PM)',
             dest: 'The Shipyards North Vancouver BC',
-            optional: false
+            optional: false,
+            nearbyEats: []
           },
-          { time: '1:30 – 2:45 PM', emoji: '💤', title: 'Nap / Relax', sub: '', dest: '', optional: false },
+          {
+            time: '1:30 – 2:45 PM',
+            emoji: '💤',
+            title: 'Nap / Relax',
+            sub: '',
+            dest: '',
+            optional: false,
+            nearbyEats: []
+          },
           {
             time: '3:00 – 5:00 PM',
             emoji: '🌉',
             title: 'Canyon Lights (Suspension Bridge)',
-            sub: 'Ticket required',
+            sub: 'Capilano Suspension Bridge • Ticket required',
             dest: 'Capilano Suspension Bridge Park North Vancouver BC',
-            optional: false
+            ticketUrl: 'https://www.capbridge.com/tickets-and-hours/',
+            ticketBooked: false,
+            optional: false,
+            nearbyEats: []
           },
-          {
-            time: '5:00 – 6:30 PM',
-            emoji: '🥢',
-            title: 'Anh and Chi',
-            sub: '3388 Main St (Main St corridor on way toward Hwy 1 / Langley)',
-            dest: '3388 Main St Vancouver BC',
-            optional: true
-          },
-          { time: '5:00 – 6:30 PM', emoji: '🚗', title: 'Drive to Aldergrove (Langley)', sub: '', dest: '', optional: false },
+          makeSundayDinnerStop(),
           {
             time: '6:30 – 8:00 PM',
             emoji: '🎄',
             title: 'Merry & Bright',
             sub: 'Martini Town, Aldergrove (1123 272 Street) • Ticket required',
             dest: '1123 272 St Aldergrove BC',
-            optional: false
+            ticketUrl: 'https://merrybright.ca/',
+            ticketBooked: false,
+            optional: false,
+            nearbyEats: []
           },
-          { time: '8:00 PM', emoji: '🏠', title: 'Head home (via border)', sub: '', dest: '', optional: false }
+          {
+            time: '8:00 PM',
+            emoji: '🏠',
+            title: 'Head home (via border)',
+            sub: '',
+            dest: '',
+            optional: false,
+            nearbyEats: []
+          }
         ]
-      }
-    ],
-    tickets: [
-      {
-        name: 'Vancouver Christmas Market',
-        time: 'Sat, Dec 12 – 1:00 PM',
-        url: 'https://www.vancouverchristmasmarket.com/',
-        checked: false
-      },
-      {
-        name: 'Glow Langley',
-        time: 'Sat, Dec 12 – 6:00 PM',
-        url: 'https://langley.glowgardens.com/',
-        checked: false
-      },
-      {
-        name: 'Canyon Lights',
-        time: 'Sun, Dec 13 – 3:00 PM',
-        url: 'https://www.capbridge.com/tickets-and-hours/',
-        checked: false
-      },
-      {
-        name: 'Merry & Bright',
-        time: 'Sun, Dec 13 – 6:30 PM',
-        url: 'https://merrybright.ca/',
-        checked: false
       }
     ]
   };
@@ -1454,6 +1577,7 @@
   let activeMobileTab = '2026-12-12';
   let inflightPushes = 0;
   let openMenuId = null;
+  const openEatsDrawers = new Set();
 
   function initSnowfall() {
     const container = document.getElementById('snow-layer');
@@ -1549,22 +1673,128 @@
     return `${sMonth} ${s.getDate()} – ${eMonth} ${e.getDate()}`;
   }
 
+  function normalizeNearbyEats(rawList) {
+    if (!Array.isArray(rawList)) return [];
+    return rawList
+      .map(entry => {
+        if (!entry || typeof entry !== 'object') return null;
+        const name = String(entry.name || '').trim();
+        if (!name) return null;
+        return {
+          name,
+          note: String(entry.note || '').trim(),
+          dest: String(entry.dest || name + ' Vancouver BC').trim(),
+          distanceLabel: String(entry.distanceLabel || entry.distance || '').trim()
+        };
+      })
+      .filter(Boolean);
+  }
+
+  function inferDefaultsForStop(title) {
+    const t = String(title || '').toLowerCase();
+    let inferredEats = [];
+    let inferredTicket = '';
+
+    if (t.includes('canada place') || t.includes('waterfront')) {
+      inferredEats = AREA_FOOD_PRESETS.waterfront;
+    } else if (t.includes('gastown') || t.includes('steam clock')) {
+      inferredEats = AREA_FOOD_PRESETS.gastown;
+    } else if (t.includes('gingerbread') || t.includes('hyatt')) {
+      inferredEats = AREA_FOOD_PRESETS.downtownCore;
+    } else if (t.includes('dim sum')) {
+      inferredEats = AREA_FOOD_PRESETS.westEnd;
+    } else if (t.includes('vancouver christmas market')) {
+      inferredEats = AREA_FOOD_PRESETS.waterfront;
+      inferredTicket = 'https://www.vancouverchristmasmarket.com/';
+    } else if (t.includes('dinner in langley')) {
+      inferredEats = AREA_FOOD_PRESETS.langleyDinner;
+    } else if (t.includes('breakfast')) {
+      inferredEats = AREA_FOOD_PRESETS.morningBreakfast;
+    } else if (t.includes('dinner')) {
+      inferredEats = AREA_FOOD_PRESETS.sundayDinnerRoute;
+    }
+
+    if (t.includes('glow langley')) {
+      inferredTicket = 'https://langley.glowgardens.com/';
+    } else if (t.includes('canyon lights') || t.includes('capilano')) {
+      inferredTicket = 'https://www.capbridge.com/tickets-and-hours/';
+    } else if (t.includes('merry & bright') || t.includes('merry and bright')) {
+      inferredTicket = 'https://merrybright.ca/';
+    }
+
+    return {
+      nearbyEats: normalizeNearbyEats(inferredEats),
+      ticketUrl: inferredTicket
+    };
+  }
+
+  function normalizeStopItem(item) {
+    const title = String(item && item.title || '').trim();
+    const inferred = inferDefaultsForStop(title);
+    const existingEats = normalizeNearbyEats(item && item.nearbyEats);
+    const existingTicket = String(item && item.ticketUrl || '').trim();
+
+    return {
+      time: String(item && item.time || '').trim(),
+      emoji: String(item && item.emoji || '').trim(),
+      title,
+      sub: String(item && item.sub || '').trim(),
+      dest: String(item && item.dest || '').trim(),
+      originLabel: String(item && item.originLabel || '').trim(),
+      ticketUrl: existingTicket || inferred.ticketUrl,
+      ticketBooked: Boolean(item && item.ticketBooked),
+      optional: Boolean(item && item.optional),
+      nearbyEats: existingEats.length ? existingEats : inferred.nearbyEats
+    };
+  }
+
+  function ensureDinnerStopsHaveEats(days) {
+    return days.map(day => {
+      const items = (day.items || []).map(item => ({ ...item }));
+
+      items.forEach(item => {
+        const lower = item.title.toLowerCase();
+        if (lower.includes('drive to langley')) {
+          item.nearbyEats = [];
+          if (item.sub === 'Heading east via Chinatown / Hwy 1') item.sub = '';
+        }
+        if (lower.includes('dinner in langley') && (!item.nearbyEats || !item.nearbyEats.length)) {
+          item.nearbyEats = normalizeNearbyEats(AREA_FOOD_PRESETS.langleyDinner);
+        }
+        if (lower.includes('drive to aldergrove')) {
+          item.nearbyEats = [];
+          if (item.sub.toLowerCase().includes('dinner stop options')) item.sub = '';
+        }
+        if (day.date === '2026-12-13' && lower.includes('dinner') && (!item.nearbyEats || !item.nearbyEats.length)) {
+          item.nearbyEats = normalizeNearbyEats(AREA_FOOD_PRESETS.sundayDinnerRoute);
+        }
+      });
+
+      if (day.date === '2026-12-13') {
+        const hasSundayDinner = items.some(it => it.title.toLowerCase().includes('dinner'));
+        if (!hasSundayDinner) {
+          items.push(makeSundayDinnerStop());
+        }
+      }
+
+      return { ...day, items };
+    });
+  }
+
   function normalizeData(parsed) {
     if (!parsed || typeof parsed !== 'object') return null;
     const base = cloneDefaultData();
     const m = parsed.meta || {};
 
     const meta = {
+      schemaVersion: SCHEMA_VERSION,
       title: (typeof m.title === 'string' && m.title.trim()) ? m.title.trim() : base.meta.title,
       emoji: (typeof m.emoji === 'string') ? m.emoji.trim() : base.meta.emoji,
       startDate: parseIsoDate(m.startDate) ? m.startDate : base.meta.startDate,
       endDate: parseIsoDate(m.endDate) ? m.endDate : base.meta.endDate,
-      foodLabel: typeof m.foodLabel === 'string' ? m.foodLabel.trim() : base.meta.foodLabel,
-      foodUrl: typeof m.foodUrl === 'string' ? m.foodUrl.trim() : base.meta.foodUrl,
-      foodSpots: Array.isArray(m.foodSpots) ? m.foodSpots : base.meta.foodSpots,
-      ticketsEmoji: (typeof m.ticketsEmoji === 'string') ? m.ticketsEmoji.trim() : base.meta.ticketsEmoji,
-      ticketsTitle: (typeof m.ticketsTitle === 'string' && m.ticketsTitle.trim()) ? m.ticketsTitle.trim() : base.meta.ticketsTitle,
-      showTickets: m.showTickets !== false
+      foodLabel: (typeof m.foodLabel === 'string' && m.foodLabel.trim()) ? m.foodLabel.trim() : base.meta.foodLabel,
+      foodUrl: (typeof m.foodUrl === 'string' && m.foodUrl.trim()) ? m.foodUrl.trim() : base.meta.foodUrl,
+      foodSpots: Array.isArray(m.foodSpots) ? m.foodSpots : base.meta.foodSpots
     };
 
     let days = [];
@@ -1572,30 +1802,16 @@
       days = parsed.days.map(d => ({
         date: String(d && d.date || ''),
         subtitle: typeof (d && d.subtitle) === 'string' ? d.subtitle : '',
-        items: (d && hasOwn(d, 'items') && Array.isArray(d.items)) ? d.items : []
+        items: (d && hasOwn(d, 'items') && Array.isArray(d.items))
+          ? d.items.map(normalizeStopItem)
+          : []
       }));
-    } else if (hasOwn(parsed, 'sat') || hasOwn(parsed, 'sun')) {
-      days = [
-        {
-          date: '2026-12-12',
-          subtitle: 'Downtown Vancouver & Langley',
-          items: Array.isArray(parsed.sat) ? parsed.sat : []
-        },
-        {
-          date: '2026-12-13',
-          subtitle: 'North Vancouver → Langley → Home',
-          items: Array.isArray(parsed.sun) ? parsed.sun : []
-        }
-      ];
+      days = ensureDinnerStopsHaveEats(days);
     } else {
       days = base.days;
     }
 
-    const tickets = hasOwn(parsed, 'tickets')
-      ? (Array.isArray(parsed.tickets) ? parsed.tickets : [])
-      : base.tickets;
-
-    return { meta, days, tickets };
+    return { meta, days };
   }
 
   function setSyncStatus(msg, state = 'neutral') {
@@ -1670,12 +1886,16 @@
     return Boolean(document.querySelector('.modal-backdrop.open'));
   }
 
-  function applyRemoteData(normalized) {
+  function applyRemoteData(normalized, syncBackIfMigrated = false) {
     appData = normalized;
     sortAllDays();
     saveLocalData();
     renderAll();
-    setSyncStatus('Synced', 'online');
+    if (syncBackIfMigrated) {
+      pushToCloud();
+    } else {
+      setSyncStatus('Synced', 'online');
+    }
   }
 
   let dbRef = null;
@@ -1703,8 +1923,18 @@
           return;
         }
 
+        const incomingSchema = Number((val.meta && val.meta.schemaVersion) || 1);
+        const sunDay = Array.isArray(val.days) ? val.days.find(d => d && d.date === '2026-12-13') : null;
+        const sunHasDinnerWithEats = Boolean(
+          sunDay && Array.isArray(sunDay.items) && sunDay.items.some(
+            it => it && String(it.title || '').toLowerCase().includes('dinner') && Array.isArray(it.nearbyEats) && it.nearbyEats.length > 0
+          )
+        );
+
         const normalized = normalizeData(val);
         if (!normalized) return;
+
+        const needsMigrationSync = incomingSchema < SCHEMA_VERSION || !sunHasDinnerWithEats;
 
         if (inflightPushes > 0 || isUserActivelyEditing()) {
           pendingCloudData = normalized;
@@ -1713,7 +1943,7 @@
         }
 
         pendingCloudData = null;
-        applyRemoteData(normalized);
+        applyRemoteData(normalized, needsMigrationSync);
       }, () => {
         setSyncStatus('Offline', 'warn');
       });
@@ -1804,26 +2034,41 @@
     `;
   }
 
-  function hasBottomSection() {
-    const meta = appData.meta || DEFAULT_DATA.meta;
-    return Boolean(meta.showTickets);
+  function toggleNearbyEats(drawerKey) {
+    if (openEatsDrawers.has(drawerKey)) {
+      openEatsDrawers.delete(drawerKey);
+    } else {
+      openEatsDrawers.add(drawerKey);
+    }
+    const drawer = document.getElementById('eats-drawer-' + drawerKey);
+    const btn = document.getElementById('eats-btn-' + drawerKey);
+    const isOpen = openEatsDrawers.has(drawerKey);
+    if (drawer) drawer.classList.toggle('open', isOpen);
+    if (btn) {
+      btn.setAttribute('aria-expanded', String(isOpen));
+      const count = btn.getAttribute('data-count') || '';
+      btn.textContent = `🍜 Nearby Eats (${count}) ${isOpen ? '▴' : '▾'}`;
+    }
+  }
+
+  function toggleStopBooked(dateIso, idx) {
+    const day = (appData.days || []).find(d => d.date === dateIso);
+    if (!day || !day.items || !day.items[idx]) return;
+    day.items[idx].ticketBooked = !day.items[idx].ticketBooked;
+    persistData();
+    renderTabsAndDays();
   }
 
   function ensureActiveTab() {
     const validIds = (appData.days || []).map(d => d.date);
-    if (hasBottomSection()) validIds.push('INFO');
     if (!validIds.includes(activeMobileTab)) {
-      activeMobileTab = (appData.days && appData.days[0]) ? appData.days[0].date : 'INFO';
+      activeMobileTab = validIds[0] || '';
     }
   }
 
   function selectMobileTab(tabId) {
     activeMobileTab = tabId;
     renderTabsAndDays();
-    const bottom = document.getElementById('bottom-section');
-    if (tabId === 'INFO' && bottom) {
-      bottom.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
   }
 
   function renderHeader() {
@@ -1847,19 +2092,19 @@
   function renderTabsAndDays() {
     ensureActiveTab();
     const days = appData.days || [];
-    const meta = appData.meta || DEFAULT_DATA.meta;
     const tabsBar = document.getElementById('day-tabs-bar');
     const grid = document.getElementById('days-grid');
 
     tabsBar.innerHTML = '';
+    tabsBar.classList.toggle('has-multiple', days.length > 1);
     grid.innerHTML = '';
 
     days.forEach((day, dayIdx) => {
-      const isSelectedTab = activeMobileTab === day.date || (activeMobileTab === 'INFO' && dayIdx === 0);
+      const isSelectedTab = activeMobileTab === day.date;
 
       const tabBtn = document.createElement('button');
       tabBtn.type = 'button';
-      tabBtn.className = 'day-tab' + (activeMobileTab === day.date ? ' active' : '');
+      tabBtn.className = 'day-tab' + (isSelectedTab ? ' active' : '');
       tabBtn.textContent = formatDayTitle(day.date);
       tabBtn.onclick = () => selectMobileTab(day.date);
       tabsBar.appendChild(tabBtn);
@@ -1894,6 +2139,12 @@
 
       items.forEach((item, idx) => {
         const mapUrl = buildMapsUrl(item.dest);
+        const safeTicketUrl = sanitizeUrl(item.ticketUrl);
+        const eatsData = enrichAndSortNearbyEats(item.nearbyEats, item);
+        const nearbyEats = eatsData.spots;
+        const drawerKey = `${day.date}-${idx}`;
+        const isDrawerOpen = openEatsDrawers.has(drawerKey);
+
         const article = document.createElement('div');
         article.className = 'item' + (item.optional ? ' optional' : '');
 
@@ -1905,11 +2156,66 @@
         const optBadge = item.optional ? ' <span class="badge-opt">Optional</span>' : '';
         const emojiPrefix = item.emoji ? `${escapeHtml(item.emoji)} ` : '';
         const subHtml = item.sub ? `<div class="item-sub">${escapeHtml(item.sub)}</div>` : '';
-        const dirHtml = mapUrl
-          ? `<div class="actions-row"><a class="chip chip-dir" href="${escapeHtml(mapUrl)}" target="_blank" rel="noopener">🧭 Directions</a></div>`
-          : '';
 
         const safeDate = escapeHtml(day.date);
+
+        const actionChips = [];
+        if (mapUrl) {
+          actionChips.push(`<a class="chip chip-dir" href="${escapeHtml(mapUrl)}" target="_blank" rel="noopener">🧭 Directions</a>`);
+        }
+        if (safeTicketUrl) {
+          actionChips.push(`<a class="chip chip-ticket" href="${escapeHtml(safeTicketUrl)}" target="_blank" rel="noopener">🎟️ Tickets ↗</a>`);
+          actionChips.push(
+            `<button type="button" class="chip chip-booked ${item.ticketBooked ? 'is-booked' : ''}" onclick="toggleStopBooked('${safeDate}', ${idx})">${item.ticketBooked ? '✅ Booked' : '⬜ Booked?'}</button>`
+          );
+        }
+        if (nearbyEats.length) {
+          actionChips.push(
+            `<button type="button" class="chip chip-food" id="eats-btn-${escapeHtml(drawerKey)}" data-count="${nearbyEats.length}" aria-expanded="${isDrawerOpen}" onclick="toggleNearbyEats('${escapeHtml(drawerKey)}')">🍜 Nearby Eats (${nearbyEats.length}) ${isDrawerOpen ? '▴' : '▾'}</button>`
+          );
+        }
+
+        const actionsHtml = actionChips.length
+          ? `<div class="actions-row">${actionChips.join('')}</div>`
+          : '';
+
+        let nearbyHtml = '';
+        if (nearbyEats.length) {
+          const refNote = eatsData.hasExactStop
+            ? `Sorted closest first from ${eatsData.originLabel}`
+            : `No fixed pin for this slot — measured from ${eatsData.originLabel} (closest first)`;
+
+          const rows = nearbyEats.map(spot => {
+            const spotUrl = buildMapsUrl(spot.dest || spot.name + ' Vancouver BC');
+            const badgeLabel = spot.distText
+              ? `${escapeHtml(spot.distText)} from ${escapeHtml(eatsData.originLabel)}`
+              : `From ${escapeHtml(eatsData.originLabel)}`;
+            const noteHtml = spot.note ? `<div class="nearby-eat-note">${escapeHtml(spot.note)}</div>` : '';
+            return `
+              <a class="nearby-eat-link" href="${escapeHtml(spotUrl)}" target="_blank" rel="noopener">
+                <div class="nearby-eat-main">
+                  <div class="nearby-eat-top">
+                    <span class="nearby-eat-name">🍜 ${escapeHtml(spot.name)}</span>
+                    <span class="dist-pill">${badgeLabel}</span>
+                  </div>
+                  ${noteHtml}
+                </div>
+                <span class="nearby-eat-go">🧭 Go ↗</span>
+              </a>
+            `;
+          }).join('');
+
+          nearbyHtml = `
+            <div class="nearby-eats-box ${isDrawerOpen ? 'open' : ''}" id="eats-drawer-${escapeHtml(drawerKey)}">
+              <div class="nearby-eats-header">
+                From your Vancouver Eats list
+                <span class="nearby-eats-ref">${escapeHtml(refNote)}</span>
+              </div>
+              ${rows}
+            </div>
+          `;
+        }
+
         const menuHtml = renderTileMenu(
           `menu-stop-${dayIdx}-${idx}`,
           `openStopModal('${safeDate}', ${idx})`,
@@ -1924,104 +2230,20 @@
               ${menuHtml}
             </div>
             ${subHtml}
-            ${dirHtml}
+            ${actionsHtml}
+            ${nearbyHtml}
           </div>
         `;
 
         listEl.appendChild(article);
       });
     });
-
-    if (hasBottomSection()) {
-      const infoTab = document.createElement('button');
-      infoTab.type = 'button';
-      infoTab.className = 'day-tab' + (activeMobileTab === 'INFO' ? ' active' : '');
-      infoTab.textContent = `${meta.ticketsEmoji || '🎟️'} ${meta.ticketsTitle || 'Tickets'}`;
-      infoTab.onclick = () => selectMobileTab('INFO');
-      tabsBar.appendChild(infoTab);
-    }
-  }
-
-  function renderSectionLayout() {
-    const meta = appData.meta || DEFAULT_DATA.meta;
-    const bottomGrid = document.getElementById('bottom-section');
-    const ticketsPanel = document.getElementById('tickets-panel');
-    const restoreBar = document.getElementById('restore-sections-bar');
-
-    ticketsPanel.classList.toggle('hidden-section', !meta.showTickets);
-    bottomGrid.style.display = meta.showTickets ? '' : 'none';
-
-    restoreBar.innerHTML = '';
-    if (!meta.showTickets) {
-      restoreBar.classList.add('has-hidden');
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'btn-restore-sec';
-      btn.textContent = `+ Show ${meta.ticketsEmoji || '🎟️'} ${meta.ticketsTitle || 'Tickets & Bookings'}`;
-      btn.onclick = () => toggleSectionVisibility('tickets', true);
-      restoreBar.appendChild(btn);
-    } else {
-      restoreBar.classList.remove('has-hidden');
-    }
-  }
-
-  function renderTickets() {
-    const meta = appData.meta || DEFAULT_DATA.meta;
-    const container = document.getElementById('tickets-list');
-    const heading = document.getElementById('tickets-heading');
-    const tickets = appData.tickets || [];
-
-    const icon = meta.ticketsEmoji ? `${meta.ticketsEmoji} ` : '';
-    const title = meta.ticketsTitle || 'Tickets & Bookings';
-    heading.textContent = `${icon}${title} (${tickets.length})`;
-    container.innerHTML = '';
-
-    if (!tickets.length) {
-      container.innerHTML = '<div class="empty-hint">No items listed. Tap + Add to add one.</div>';
-      updateProgress();
-      return;
-    }
-
-    tickets.forEach((ticket, idx) => {
-      const safeUrl = sanitizeUrl(ticket.url);
-      const card = document.createElement('div');
-      card.className = 'ticket-card' + (ticket.checked ? ' checked' : '');
-
-      const timeHtml = ticket.time ? `<div class="ticket-time">${escapeHtml(ticket.time)}</div>` : '';
-      const linkHtml = safeUrl
-        ? `<a class="ticket-link" href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener">${escapeHtml(safeUrl)}</a>`
-        : '';
-
-      const menuHtml = renderTileMenu(
-        `menu-ticket-${idx}`,
-        `openTicketModal(${idx})`,
-        `removeTicket(${idx})`
-      );
-
-      card.innerHTML = `
-        <input type="checkbox" id="ticket-chk-${idx}" ${ticket.checked ? 'checked' : ''} onchange="toggleTicketChecked(${idx})">
-        <div class="ticket-info">
-          <div class="ticket-top">
-            <label for="ticket-chk-${idx}">${escapeHtml(ticket.name)}</label>
-            ${menuHtml}
-          </div>
-          ${timeHtml}
-          ${linkHtml}
-        </div>
-      `;
-
-      container.appendChild(card);
-    });
-
-    updateProgress();
   }
 
   function renderAll() {
     closeAllTileMenus();
     renderHeader();
-    renderSectionLayout();
     renderTabsAndDays();
-    renderTickets();
   }
 
   function flushPendingIfSafe() {
@@ -2034,88 +2256,29 @@
     }
   }
 
-  function updateProgress() {
-    const tickets = appData.tickets || [];
-    const total = tickets.length;
-    const count = tickets.filter(t => Boolean(t.checked)).length;
-    const bar = document.getElementById('progress-bar');
-
-    if (total === 0) {
-      bar.textContent = 'No items tracked';
-      bar.classList.remove('all-done');
-      return;
-    }
-
-    if (count === total) {
-      bar.classList.add('all-done');
-      bar.textContent = `🎉 All ${total} completed!`;
-    } else {
-      bar.classList.remove('all-done');
-      bar.textContent = `${count} of ${total} completed`;
-    }
-  }
-
-  function toggleTicketChecked(idx) {
-    const ticket = appData.tickets[idx];
-    if (!ticket) return;
-    ticket.checked = !ticket.checked;
-    persistData();
-    renderTickets();
-  }
-
   function closeModal(modalId) {
     document.getElementById(modalId).classList.remove('open');
     flushPendingIfSafe();
   }
 
-  // --- SECTION VISIBILITY & TITLE ---
-  function toggleSectionVisibility(sectionKey, isVisible) {
-    const meta = appData.meta || DEFAULT_DATA.meta;
-    if (sectionKey === 'tickets') {
-      meta.showTickets = isVisible;
-    }
-    appData.meta = meta;
+  function resetToDefaults() {
+    if (!confirm('Reset itinerary to default stops with Nearby Eats & ticket links?')) return;
+    appData = cloneDefaultData();
+    activeMobileTab = appData.days[0].date;
     persistData();
     renderAll();
-  }
-
-  function openSectionModal() {
-    const meta = appData.meta || DEFAULT_DATA.meta;
-    document.getElementById('section-modal-title').textContent = 'Rename Section';
-    document.getElementById('section-title-input').value = meta.ticketsTitle || 'Tickets & Bookings';
-    document.getElementById('section-emoji-input').value = meta.ticketsEmoji || '🎟️';
-    document.getElementById('section-modal').classList.add('open');
-    document.getElementById('section-title-input').focus();
-  }
-
-  function saveSectionTitle(event) {
-    event.preventDefault();
-    const title = document.getElementById('section-title-input').value.trim();
-    const emoji = document.getElementById('section-emoji-input').value.trim();
-    if (!title) return;
-
-    const meta = appData.meta || DEFAULT_DATA.meta;
-    meta.ticketsTitle = title;
-    meta.ticketsEmoji = emoji;
-    appData.meta = meta;
-    persistData();
-    renderAll();
-    closeModal('section-modal');
+    closeModal('trip-modal');
   }
 
   // --- TRIP SETTINGS ---
   function openTripModal() {
     const meta = appData.meta || DEFAULT_DATA.meta;
-    const ticketsLabel = `${meta.ticketsEmoji ? meta.ticketsEmoji + ' ' : ''}${meta.ticketsTitle || 'Tickets & Bookings'}`;
-
     document.getElementById('trip-title-input').value = meta.title || '';
     document.getElementById('trip-emoji-input').value = meta.emoji || '✈️';
     document.getElementById('trip-start-input').value = meta.startDate || '2026-12-12';
     document.getElementById('trip-end-input').value = meta.endDate || '2026-12-13';
     document.getElementById('trip-food-label-input').value = meta.foodLabel || '🍜 Vancouver Eats';
     document.getElementById('trip-food-url-input').value = meta.foodUrl || '';
-    document.getElementById('trip-show-tickets').checked = meta.showTickets !== false;
-    document.getElementById('trip-show-tickets-label').textContent = `Show ${ticketsLabel} section`;
     document.getElementById('trip-modal').classList.add('open');
   }
 
@@ -2128,7 +2291,6 @@
     let endDate = document.getElementById('trip-end-input').value;
     const foodLabel = document.getElementById('trip-food-label-input').value.trim() || '🍜 Vancouver Eats';
     const foodUrl = document.getElementById('trip-food-url-input').value.trim();
-    const showTickets = document.getElementById('trip-show-tickets').checked;
 
     if (!title || !startDate || !endDate) return;
     if (endDate < startDate) endDate = startDate;
@@ -2141,13 +2303,13 @@
 
     appData.meta = {
       ...prevMeta,
+      schemaVersion: SCHEMA_VERSION,
       title,
       emoji,
       startDate: newDates[0],
       endDate: newDates[newDates.length - 1],
       foodLabel,
-      foodUrl,
-      showTickets
+      foodUrl
     };
 
     appData.days = newDates.map(iso => {
@@ -2184,6 +2346,31 @@
   }
 
   // --- STOPS ---
+  function formatNearbyEatsText(list) {
+    if (!Array.isArray(list) || !list.length) return '';
+    return list.map(s => {
+      const base = [s.name || '', s.note || '', s.dest || ''];
+      if (s.distanceLabel) base.push(s.distanceLabel);
+      return base.join(' | ');
+    }).join('\n');
+  }
+
+  function parseNearbyEatsText(rawText) {
+    return String(rawText || '')
+      .split(/\r?\n/)
+      .map(line => line.trim())
+      .filter(Boolean)
+      .map(line => {
+        const parts = line.split('|').map(p => p.trim());
+        const name = parts[0] || '';
+        const note = parts[1] || '';
+        const dest = parts[2] || (name ? `${name} Vancouver BC` : '');
+        const distanceLabel = parts[3] || '';
+        return name ? { name, note, dest, distanceLabel } : null;
+      })
+      .filter(Boolean);
+  }
+
   function openStopModal(dateIso, idx = null) {
     const day = (appData.days || []).find(d => d.date === dateIso);
     if (!day) return;
@@ -2200,6 +2387,9 @@
     document.getElementById('stop-title').value = item ? item.title || '' : '';
     document.getElementById('stop-sub').value = item ? item.sub || '' : '';
     document.getElementById('stop-dest').value = item ? item.dest || '' : '';
+    document.getElementById('stop-ticket-url').value = item ? item.ticketUrl || '' : '';
+    document.getElementById('stop-ticket-booked').checked = item ? Boolean(item.ticketBooked) : false;
+    document.getElementById('stop-nearby-eats').value = item ? formatNearbyEatsText(item.nearbyEats) : '';
     document.getElementById('stop-optional').checked = item ? Boolean(item.optional) : false;
 
     document.getElementById('stop-modal').classList.add('open');
@@ -2213,12 +2403,19 @@
     const day = (appData.days || []).find(d => d.date === dateIso);
     if (!day) return;
 
+    const existingItem = idxVal !== '' && day.items[Number(idxVal)] ? day.items[Number(idxVal)] : null;
+    const newDest = document.getElementById('stop-dest').value.trim();
+
     const updated = {
       time: document.getElementById('stop-time').value.trim(),
       emoji: document.getElementById('stop-emoji').value.trim(),
       title: document.getElementById('stop-title').value.trim(),
       sub: document.getElementById('stop-sub').value.trim(),
-      dest: document.getElementById('stop-dest').value.trim(),
+      dest: newDest,
+      originLabel: newDest ? '' : (existingItem ? existingItem.originLabel || '' : ''),
+      ticketUrl: document.getElementById('stop-ticket-url').value.trim(),
+      ticketBooked: document.getElementById('stop-ticket-booked').checked,
+      nearbyEats: parseNearbyEatsText(document.getElementById('stop-nearby-eats').value),
       optional: document.getElementById('stop-optional').checked
     };
 
@@ -2246,61 +2443,6 @@
     renderTabsAndDays();
   }
 
-  // --- TICKETS ---
-  function openTicketModal(idx = null) {
-    const meta = appData.meta || DEFAULT_DATA.meta;
-    const sectionName = meta.ticketsTitle || 'Item';
-    const isEdit = idx !== null && appData.tickets[idx];
-    const ticket = isEdit ? appData.tickets[idx] : null;
-
-    document.getElementById('ticket-modal-title').textContent = isEdit
-      ? `Edit ${sectionName} Item`
-      : `Add to ${sectionName}`;
-    document.getElementById('edit-ticket-index').value = isEdit ? String(idx) : '';
-    document.getElementById('ticket-name').value = ticket ? ticket.name || '' : '';
-    document.getElementById('ticket-time').value = ticket ? ticket.time || '' : '';
-    document.getElementById('ticket-url').value = ticket ? ticket.url || '' : '';
-
-    document.getElementById('ticket-modal').classList.add('open');
-    document.getElementById('ticket-name').focus();
-  }
-
-  function saveTicket(event) {
-    event.preventDefault();
-    const idxVal = document.getElementById('edit-ticket-index').value;
-    const name = document.getElementById('ticket-name').value.trim();
-    const time = document.getElementById('ticket-time').value.trim();
-    const url = document.getElementById('ticket-url').value.trim();
-
-    if (!name) return;
-
-    if (idxVal === '') {
-      appData.tickets.push({ name, time, url, checked: false });
-    } else {
-      const existing = appData.tickets[Number(idxVal)] || {};
-      appData.tickets[Number(idxVal)] = {
-        name,
-        time,
-        url,
-        checked: Boolean(existing.checked)
-      };
-    }
-
-    persistData();
-    renderTickets();
-    closeModal('ticket-modal');
-  }
-
-  function removeTicket(idx) {
-    const ticket = appData.tickets[idx];
-    const label = ticket ? ticket.name : 'this item';
-    if (!confirm(`Remove "${label}"?`)) return;
-
-    appData.tickets.splice(idx, 1);
-    persistData();
-    renderTickets();
-  }
-
   document.addEventListener('click', function(e) {
     if (!e.target.closest('.tile-menu-wrap')) {
       closeAllTileMenus();
@@ -2314,7 +2456,7 @@
     }
   });
 
-  ['trip-modal', 'section-modal', 'day-modal', 'stop-modal', 'ticket-modal'].forEach(id => {
+  ['trip-modal', 'day-modal', 'stop-modal'].forEach(id => {
     document.getElementById(id).addEventListener('click', function(e) {
       if (e.target === this) closeModal(id);
     });
