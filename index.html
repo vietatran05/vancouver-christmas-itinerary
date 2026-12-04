@@ -1,3 +1,7 @@
+Looking at your screenshot, the ✏️ Edit and 🗑️ Remove dropdown is opening, but it looks faint/washed out over the bright card below—likely from backdrop-filter stacking/compositing on mobile Safari when layered over frosted .item tiles.
+Here is what I changed in .tile-dropdown and .tile-menu-item so it always renders crisp and easy to read:
+ * Made .tile-dropdown a clean solid #ffffff with a darker shadow (0 12px 28px rgba(7, 27, 22, 0.42)) and removed backdrop-filter from the menu itself so parent blur layers don't wash it out.
+ * Bumped .tile-dropdown to z-index: 200 and made .tile-menu-item text high-contrast #0f172a (and #b91c1c for Remove) with clear hover/tap states.
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -379,7 +383,7 @@
     -webkit-backdrop-filter: blur(10px);
     border: 1.5px solid var(--card-border);
     border-radius: 18px;
-    overflow: hidden;
+    overflow: visible;
     box-shadow: 0 12px 28px rgba(0, 0, 0, 0.24);
     display: flex;
     flex-direction: column;
@@ -401,6 +405,7 @@
     align-items: center;
     justify-content: space-between;
     gap: 10px;
+    border-radius: 16px 16px 0 0;
   }
 
   .day-header.theme-0 {
@@ -468,6 +473,7 @@
 
   .item {
     position: relative;
+    z-index: 1;
     display: grid;
     grid-template-columns: 96px minmax(0, 1fr);
     gap: 10px;
@@ -479,6 +485,11 @@
     border-radius: 12px;
     padding: 10px;
     transition: background 0.14s;
+  }
+
+  .item:has(.tile-dropdown.open),
+  .ticket-card:has(.tile-dropdown.open) {
+    z-index: 80;
   }
 
   .item:hover {
@@ -631,13 +642,14 @@
   }
 
   .kebab-btn {
-    width: 28px;
-    height: 28px;
+    width: 30px;
+    height: 30px;
     border-radius: 8px;
-    border: 1px solid transparent;
-    background: rgba(255, 255, 255, 0.34);
-    color: #1e293b;
-    font-size: 1rem;
+    border: 1px solid rgba(148, 163, 184, 0.45);
+    background: rgba(255, 255, 255, 0.62);
+    color: #0f172a;
+    font-size: 1.05rem;
+    font-weight: 700;
     line-height: 1;
     display: inline-flex;
     align-items: center;
@@ -649,8 +661,8 @@
 
   .kebab-btn:hover,
   .kebab-btn[aria-expanded="true"] {
-    background: rgba(255, 255, 255, 0.78);
-    border-color: rgba(203, 213, 225, 0.9);
+    background: #ffffff;
+    border-color: #94a3b8;
     color: #0f172a;
   }
 
@@ -658,50 +670,50 @@
     display: none;
     position: absolute;
     right: 0;
-    top: calc(100% + 4px);
-    min-width: 132px;
-    background: rgba(255, 255, 255, 0.95);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border: 1.5px solid #e5d5b7;
-    border-radius: 11px;
-    box-shadow: 0 10px 24px rgba(7, 27, 22, 0.28);
-    padding: 4px;
-    z-index: 60;
+    top: calc(100% + 5px);
+    min-width: 138px;
+    background: #ffffff;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 12px;
+    box-shadow: 0 12px 28px rgba(7, 27, 22, 0.42);
+    padding: 5px;
+    z-index: 200;
   }
 
   .tile-dropdown.open {
     display: flex;
     flex-direction: column;
-    gap: 2px;
+    gap: 3px;
   }
 
   .tile-menu-item {
     width: 100%;
     text-align: left;
-    background: transparent;
+    background: #ffffff;
     border: none;
     border-radius: 8px;
-    padding: 7px 10px;
-    font-size: 0.8rem;
-    font-weight: 600;
-    color: #1f2937;
+    padding: 9px 11px;
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: #0f172a;
     display: flex;
     align-items: center;
-    gap: 7px;
+    gap: 8px;
     cursor: pointer;
   }
 
-  .tile-menu-item:hover {
-    background: rgba(253, 248, 238, 0.9);
+  .tile-menu-item:hover,
+  .tile-menu-item:active {
+    background: #f1f5f9;
   }
 
   .tile-menu-item.danger {
-    color: #991b1b;
+    color: #b91c1c;
   }
 
-  .tile-menu-item.danger:hover {
-    background: rgba(254, 242, 242, 0.9);
+  .tile-menu-item.danger:hover,
+  .tile-menu-item.danger:active {
+    background: #fef2f2;
   }
 
   /* BOTTOM SECTION (SINGLE PANEL) */
@@ -801,6 +813,7 @@
 
   .ticket-card {
     position: relative;
+    z-index: 1;
     background: var(--tile-glass);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
@@ -1237,7 +1250,7 @@
 
 <script>
   const FIREBASE_DB_URL = 'https://vancouver-xmas-itinerary-default-rtdb.firebaseio.com';
-  const STORAGE_KEY = 'van_xmas_itinerary_v6';
+  const STORAGE_KEY = 'van_xmas_itinerary_v7';
   const MAX_DAYS = 21;
 
   // Saved spots from your "🍜 Vancouver Eats" Google Maps list
