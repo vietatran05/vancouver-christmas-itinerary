@@ -1030,7 +1030,7 @@
       <div class="header-meta-row">
         <div class="meta-left">
           <button type="button" class="date-pill" id="trip-date-pill" onclick="openTripModal()">📅 Dec 12 – 13 ✎</button>
-          <a class="food-pill" id="food-list-pill" href="https://www.google.com/maps/search/Vancouver+Eats" target="_blank" rel="noopener">🍜 Vancouver Eats ↗</a>
+          <a class="food-pill" id="food-list-pill" href="https://www.google.com/maps/search/?api=1&query=Vancouver+Eats" target="_blank" rel="noopener">🍜 Vancouver Eats ↗</a>
           <span class="sync-dot-wrap" id="sync-status-wrap" title="Live sync status">
             <span class="sync-dot" id="sync-dot"></span>
             <span id="sync-status">Connecting...</span>
@@ -1099,7 +1099,7 @@
 
         <div class="form-field">
           <label for="trip-food-url-input">Google Maps Shared List Link</label>
-          <input type="text" id="trip-food-url-input" placeholder="Paste Google Maps share link (https://maps.app.goo.gl/...)">
+          <input type="text" id="trip-food-url-input" placeholder="Paste your 🍜 Vancouver Eats share link (https://maps.app.goo.gl/...)">
         </div>
 
         <div class="form-check">
@@ -1237,8 +1237,43 @@
 
 <script>
   const FIREBASE_DB_URL = 'https://vancouver-xmas-itinerary-default-rtdb.firebaseio.com';
-  const STORAGE_KEY = 'van_xmas_itinerary_v4';
+  const STORAGE_KEY = 'van_xmas_itinerary_v6';
   const MAX_DAYS = 21;
+
+  // Saved spots from your "🍜 Vancouver Eats" Google Maps list
+  const VANCOUVER_EATS_SPOTS = [
+    'BAM BAM',
+    'Mr. Noodle Chen',
+    'Wren Cafe',
+    "Jack's Fish & Chips Fraser",
+    "Old Xian's Food Noodle & Mart",
+    'Monzo Burger',
+    'Bisou Bakehouse',
+    'Obsidian Bake House',
+    'Tap & Barrel • Bridges',
+    'Street Hawker - Cambie Village',
+    "Juicy Joe's Burgers",
+    'Between 2 Buns Burgers',
+    'Burger Crush',
+    "Fisherman's Terrace Seafood Restaurant",
+    'Bodega on Main',
+    'LE COQ FRIT (VANCOUVER)',
+    'Phnom Penh Restaurant',
+    'Anh and Chi',
+    'Ignite Pizzeria Yaletown',
+    'Le Belisse Café',
+    'No Ne Kitchen And Bar',
+    "Daddy's Den Burger Company",
+    'Nero Belgian Waffle Bar',
+    'Mello',
+    'The Lunch Lady',
+    'Como Taperia',
+    'BREWHALL',
+    'Pizzeria Spacca Napoli',
+    'Downlow Chicken Shack',
+    'Vonns | Smash Burgers | Philly Cheesesteak | Hot Chicken | Birria Tacos',
+    'Nemesis Coffee Gastown'
+  ];
 
   const DEFAULT_DATA = {
     meta: {
@@ -1247,7 +1282,8 @@
       startDate: '2026-12-12',
       endDate: '2026-12-13',
       foodLabel: '🍜 Vancouver Eats',
-      foodUrl: 'https://www.google.com/maps/search/Vancouver+Eats',
+      foodUrl: 'https://www.google.com/maps/search/?api=1&query=Vancouver+Eats',
+      foodSpots: VANCOUVER_EATS_SPOTS,
       ticketsEmoji: '🎟️',
       ticketsTitle: 'Tickets & Bookings',
       showTickets: true
@@ -1258,6 +1294,14 @@
         subtitle: 'Downtown Vancouver & Langley',
         items: [
           { time: '10:00 AM', emoji: '🥟', title: 'Dim Sum', sub: '', dest: '', optional: false },
+          {
+            time: '10:45 AM',
+            emoji: '🥐',
+            title: 'Bisou Bakehouse',
+            sub: '1190 Bidwell St (West End / Downtown)',
+            dest: '1190 Bidwell St Vancouver BC',
+            optional: true
+          },
           {
             time: '11:15 AM',
             emoji: '🍪',
@@ -1273,6 +1317,14 @@
             sub: '',
             dest: 'Gastown Steam Clock Vancouver BC',
             optional: false
+          },
+          {
+            time: '12:15 PM',
+            emoji: '☕',
+            title: 'Nemesis Coffee Gastown',
+            sub: '302 W Hastings St (Gastown)',
+            dest: '302 W Hastings St Vancouver BC',
+            optional: true
           },
           {
             time: '12:30 PM',
@@ -1291,6 +1343,14 @@
             optional: false
           },
           { time: '3:00 – 4:15 PM', emoji: '🚗', title: 'Drive to Langley / Nap time', sub: '', dest: '', optional: false },
+          {
+            time: '4:30 – 5:45 PM',
+            emoji: '🍜',
+            title: 'Phnom Penh Restaurant',
+            sub: '244 E Georgia St (Chinatown / East route)',
+            dest: '244 E Georgia St Vancouver BC',
+            optional: true
+          },
           { time: '4:30 – 5:45 PM', emoji: '🍴', title: 'Dinner in Langley', sub: '', dest: '', optional: false },
           {
             time: '6:00 – 7:30 PM',
@@ -1331,6 +1391,14 @@
             sub: 'Ticket required',
             dest: 'Capilano Suspension Bridge Park North Vancouver BC',
             optional: false
+          },
+          {
+            time: '5:00 – 6:30 PM',
+            emoji: '🥢',
+            title: 'Anh and Chi',
+            sub: '3388 Main St (Main St corridor on way toward Hwy 1 / Langley)',
+            dest: '3388 Main St Vancouver BC',
+            optional: true
           },
           { time: '5:00 – 6:30 PM', emoji: '🚗', title: 'Drive to Aldergrove (Langley)', sub: '', dest: '', optional: false },
           {
@@ -1484,6 +1552,7 @@
       endDate: parseIsoDate(m.endDate) ? m.endDate : base.meta.endDate,
       foodLabel: typeof m.foodLabel === 'string' ? m.foodLabel.trim() : base.meta.foodLabel,
       foodUrl: typeof m.foodUrl === 'string' ? m.foodUrl.trim() : base.meta.foodUrl,
+      foodSpots: Array.isArray(m.foodSpots) ? m.foodSpots : base.meta.foodSpots,
       ticketsEmoji: (typeof m.ticketsEmoji === 'string') ? m.ticketsEmoji.trim() : base.meta.ticketsEmoji,
       ticketsTitle: (typeof m.ticketsTitle === 'string' && m.ticketsTitle.trim()) ? m.ticketsTitle.trim() : base.meta.ticketsTitle,
       showTickets: m.showTickets !== false
