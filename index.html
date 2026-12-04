@@ -646,7 +646,6 @@
     display: inline-flex;
   }
 
-  /* Restore bar shown in Edit mode when any section is hidden */
   .restore-sections-bar {
     display: none;
     flex-wrap: wrap;
@@ -1015,12 +1014,12 @@
 
         <div class="form-check">
           <input type="checkbox" id="trip-show-tickets" checked>
-          <label for="trip-show-tickets">Show Tickets / Checklist section</label>
+          <label for="trip-show-tickets" id="trip-show-tickets-label">Show Tickets &amp; Bookings section</label>
         </div>
 
         <div class="form-check">
           <input type="checkbox" id="trip-show-notes" checked>
-          <label for="trip-show-notes">Show Quick Notes section</label>
+          <label for="trip-show-notes" id="trip-show-notes-label">Show Quick Notes section</label>
         </div>
 
         <p class="form-hint">Extending the date range adds new day sections while keeping your existing stops on matching dates.</p>
@@ -2012,12 +2011,17 @@
   // --- TRIP SETTINGS (TITLE, EMOJI, DATE RANGE, SECTIONS) ---
   function openTripModal() {
     const meta = appData.meta || DEFAULT_DATA.meta;
+    const ticketsLabel = `${meta.ticketsEmoji ? meta.ticketsEmoji + ' ' : ''}${meta.ticketsTitle || 'Tickets & Bookings'}`;
+    const notesLabel = `${meta.notesEmoji ? meta.notesEmoji + ' ' : ''}${meta.notesTitle || 'Quick Notes'}`;
+
     document.getElementById('trip-title-input').value = meta.title || '';
     document.getElementById('trip-emoji-input').value = meta.emoji || '✈️';
     document.getElementById('trip-start-input').value = meta.startDate || '2026-12-12';
     document.getElementById('trip-end-input').value = meta.endDate || '2026-12-13';
     document.getElementById('trip-show-tickets').checked = meta.showTickets !== false;
     document.getElementById('trip-show-notes').checked = meta.showNotes !== false;
+    document.getElementById('trip-show-tickets-label').textContent = `Show ${ticketsLabel} section`;
+    document.getElementById('trip-show-notes-label').textContent = `Show ${notesLabel} section`;
     document.getElementById('trip-modal').classList.add('open');
   }
 
