@@ -11,10 +11,13 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <style>
   :root {
-    --bg-night: #0b192c;
-    --bg-deep: #13294b;
-    --card-cream: #fdf8ee;
-    --card-border: #e5d5b7;
+    --bg-pine-deep: #071b16;
+    --bg-pine-mid: #0d2b24;
+    --card-glass: rgba(255, 255, 255, 0.22);
+    --tile-glass: rgba(10, 22, 20, 0.44);
+    --tile-glass-hover: rgba(10, 22, 20, 0.62);
+    --card-border: rgba(255, 255, 255, 0.32);
+    --tile-border: rgba(255, 255, 255, 0.22);
     --red-festive: #b91c1c;
     --red-dark: #881313;
     --green-pine: #14532d;
@@ -23,32 +26,96 @@
     --blue-dark: #1e3a8a;
     --amber-warm: #b45309;
     --amber-dark: #78350f;
-    --text-main: #1f2937;
-    --text-muted: #4b5563;
-    --link-blue: #1d4ed8;
+    --text-main: #f9fafb;
+    --text-muted: #e5e7eb;
+    --link-sky: #93c5fd;
   }
 
   * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
-    -webkit-tap-highlight-color: rgba(29, 78, 216, 0.14);
+    -webkit-tap-highlight-color: rgba(255, 255, 255, 0.16);
   }
 
   body {
+    position: relative;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    background: linear-gradient(180deg, var(--bg-night) 0%, var(--bg-deep) 45%, #1e3a5f 100%);
+    background-color: var(--bg-pine-deep);
     color: var(--text-main);
     min-height: 100vh;
+    overflow-x: hidden;
     padding:
       max(12px, env(safe-area-inset-top))
       max(12px, env(safe-area-inset-right))
-      max(36px, env(safe-area-inset-bottom))
+      max(42px, env(safe-area-inset-bottom))
       max(12px, env(safe-area-inset-left));
     line-height: 1.4;
   }
 
+  /* SNOWY WHISTLER MOUNTAIN BACKDROP */
+  .whistler-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-color: #091d19;
+    background-image:
+      linear-gradient(
+        180deg,
+        rgba(6, 20, 17, 0.56) 0%,
+        rgba(10, 29, 25, 0.36) 38%,
+        rgba(9, 25, 22, 0.5) 74%,
+        rgba(6, 18, 15, 0.74) 100%
+      ),
+      url('https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=2000&q=80');
+    background-size: cover;
+    background-position: center 35%;
+    background-repeat: no-repeat;
+  }
+
+  /* BIGGER FALLING SNOWFLAKES */
+  .snow-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+  }
+
+  .snowflake {
+    position: absolute;
+    top: -36px;
+    color: #ffffff;
+    user-select: none;
+    line-height: 1;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
+    animation: snowfall linear infinite;
+    will-change: transform;
+  }
+
+  @keyframes snowfall {
+    0% {
+      transform: translate3d(0, -40px, 0) rotate(0deg);
+    }
+    50% {
+      transform: translate3d(var(--drift, 24px), 52vh, 0) rotate(180deg);
+    }
+    100% {
+      transform: translate3d(calc(var(--drift, 24px) * -0.5), 106vh, 0) rotate(360deg);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .snowflake {
+      animation: none;
+      display: none;
+    }
+  }
+
   .container {
+    position: relative;
+    z-index: 2;
     max-width: 1120px;
     margin: 0 auto;
   }
@@ -77,8 +144,10 @@
   .trip-emoji-btn {
     font-size: 1.6rem;
     line-height: 1;
-    background: rgba(255, 255, 255, 0.12);
-    border: 1px solid rgba(255, 255, 255, 0.24);
+    background: rgba(11, 29, 24, 0.46);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.28);
     border-radius: 12px;
     width: 42px;
     height: 42px;
@@ -91,7 +160,7 @@
   }
 
   .trip-emoji-btn:hover {
-    background: rgba(255, 255, 255, 0.2);
+    background: rgba(11, 29, 24, 0.7);
   }
 
   header h1 {
@@ -99,7 +168,7 @@
     font-size: clamp(1.35rem, 5.2vw, 2.15rem);
     font-weight: 700;
     line-height: 1.18;
-    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
     cursor: pointer;
     min-width: 0;
     word-break: break-word;
@@ -127,8 +196,10 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    background: rgba(255, 255, 255, 0.14);
-    border: 1px solid rgba(255, 255, 255, 0.28);
+    background: rgba(11, 29, 24, 0.5);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
     color: #fff;
     padding: 5px 12px;
     border-radius: 999px;
@@ -142,16 +213,16 @@
 
   .date-pill:hover,
   .food-pill:hover {
-    background: rgba(255, 255, 255, 0.22);
+    background: rgba(11, 29, 24, 0.72);
   }
 
   .food-pill {
-    background: rgba(22, 101, 52, 0.55);
-    border-color: rgba(134, 239, 172, 0.45);
+    background: rgba(185, 28, 28, 0.68);
+    border-color: rgba(254, 202, 202, 0.45);
   }
 
   .food-pill:hover {
-    background: rgba(22, 101, 52, 0.78);
+    background: rgba(185, 28, 28, 0.86);
   }
 
   .sync-dot-wrap {
@@ -159,7 +230,8 @@
     align-items: center;
     gap: 5px;
     font-size: 0.76rem;
-    color: #cbd5e1;
+    color: #ecfdf5;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
     white-space: nowrap;
   }
 
@@ -173,7 +245,7 @@
 
   .sync-dot.online {
     background: #4ade80;
-    box-shadow: 0 0 6px rgba(74, 222, 128, 0.7);
+    box-shadow: 0 0 6px rgba(74, 222, 128, 0.85);
   }
 
   .sync-dot.warn {
@@ -188,8 +260,10 @@
     height: 36px;
     padding: 0 12px;
     border-radius: 999px;
-    border: 1px solid rgba(255, 255, 255, 0.28);
-    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    background: rgba(11, 29, 24, 0.5);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
     color: #fff;
     font-size: 0.82rem;
     font-weight: 700;
@@ -201,7 +275,7 @@
   }
 
   .icon-btn:hover {
-    background: rgba(255, 255, 255, 0.2);
+    background: rgba(11, 29, 24, 0.72);
   }
 
   .icon-btn.icon-only {
@@ -222,10 +296,10 @@
     position: sticky;
     top: max(6px, env(safe-area-inset-top));
     z-index: 40;
-    background: rgba(11, 25, 44, 0.92);
+    background: rgba(7, 27, 22, 0.72);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.24);
     border-radius: 14px;
     padding: 5px;
     margin-bottom: 12px;
@@ -244,7 +318,7 @@
     border-radius: 10px;
     border: none;
     background: transparent;
-    color: #cbd5e1;
+    color: #d1fae5;
     font-size: 0.8rem;
     font-weight: 700;
     cursor: pointer;
@@ -253,8 +327,8 @@
   }
 
   .day-tab.active {
-    background: #fff;
-    color: var(--bg-night);
+    background: rgba(255, 255, 255, 0.88);
+    color: var(--bg-pine-deep);
   }
 
   @media (max-width: 760px) {
@@ -284,7 +358,8 @@
   }
 
   .btn-panel-add {
-    background: var(--green-light);
+    background: rgba(22, 101, 52, 0.78);
+    border: 1px solid rgba(134, 239, 172, 0.45);
     color: #fff;
     min-height: 32px;
     padding: 5px 11px;
@@ -300,11 +375,13 @@
   }
 
   .day-card {
-    background: var(--card-cream);
-    border: 2.5px solid var(--card-border);
+    background: var(--card-glass);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1.5px solid var(--card-border);
     border-radius: 18px;
     overflow: hidden;
-    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
     display: flex;
     flex-direction: column;
   }
@@ -325,22 +402,23 @@
     align-items: center;
     justify-content: space-between;
     gap: 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.22);
   }
 
   .day-header.theme-0 {
-    background: linear-gradient(135deg, var(--red-festive), var(--red-dark));
+    background: linear-gradient(135deg, rgba(185, 28, 28, 0.72), rgba(136, 19, 19, 0.78));
   }
 
   .day-header.theme-1 {
-    background: linear-gradient(135deg, var(--green-light), var(--green-pine));
+    background: linear-gradient(135deg, rgba(22, 101, 52, 0.72), rgba(20, 83, 45, 0.78));
   }
 
   .day-header.theme-2 {
-    background: linear-gradient(135deg, var(--blue-slate), var(--blue-dark));
+    background: linear-gradient(135deg, rgba(180, 83, 9, 0.72), rgba(120, 53, 15, 0.78));
   }
 
   .day-header.theme-3 {
-    background: linear-gradient(135deg, var(--amber-warm), var(--amber-dark));
+    background: linear-gradient(135deg, rgba(29, 78, 216, 0.72), rgba(30, 58, 138, 0.78));
   }
 
   .day-header-text {
@@ -351,11 +429,12 @@
   .day-header h2 {
     font-size: 1.12rem;
     line-height: 1.25;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
   }
 
   .day-subtitle {
     font-size: 0.8rem;
-    opacity: 0.9;
+    opacity: 0.95;
     margin-top: 2px;
     cursor: pointer;
     display: inline-flex;
@@ -371,7 +450,7 @@
   }
 
   .btn-add-stop {
-    background: rgba(255, 255, 255, 0.22);
+    background: rgba(255, 255, 255, 0.2);
     color: #fff;
     border: 1px solid rgba(255, 255, 255, 0.42);
     border-radius: 999px;
@@ -396,10 +475,17 @@
     grid-template-columns: 96px minmax(0, 1fr);
     gap: 10px;
     align-items: start;
-    background: #fff;
-    border: 1px solid #ede2ce;
+    background: var(--tile-glass);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border: 1px solid var(--tile-border);
     border-radius: 12px;
     padding: 10px;
+    transition: background 0.14s;
+  }
+
+  .item:hover {
+    background: var(--tile-glass-hover);
   }
 
   @media (max-width: 440px) {
@@ -411,13 +497,18 @@
   }
 
   .item.optional {
-    border: 1.5px dashed #dc2626;
-    background: #fffafa;
+    border: 1.5px dashed rgba(252, 165, 165, 0.68);
+    background: rgba(36, 14, 16, 0.42);
+  }
+
+  .item.optional:hover {
+    background: rgba(36, 14, 16, 0.6);
   }
 
   .time-badge {
-    background: #fee2e2;
-    color: #991b1b;
+    background: rgba(248, 113, 113, 0.24);
+    border: 1px solid rgba(254, 202, 202, 0.34);
+    color: #fef2f2;
     font-weight: 700;
     font-size: 0.76rem;
     padding: 4px 7px;
@@ -427,18 +518,21 @@
   }
 
   .day-card.theme-1 .time-badge {
-    background: #dcfce7;
-    color: #166534;
+    background: rgba(74, 222, 128, 0.22);
+    border-color: rgba(187, 247, 208, 0.34);
+    color: #f0fdf4;
   }
 
   .day-card.theme-2 .time-badge {
-    background: #dbeafe;
-    color: #1e40af;
+    background: rgba(251, 191, 36, 0.24);
+    border-color: rgba(253, 230, 138, 0.34);
+    color: #fffbeb;
   }
 
   .day-card.theme-3 .time-badge {
-    background: #fef3c7;
-    color: #92400e;
+    background: rgba(96, 165, 250, 0.24);
+    border-color: rgba(191, 219, 254, 0.34);
+    color: #eff6ff;
   }
 
   @media (max-width: 440px) {
@@ -466,24 +560,27 @@
   .item-title {
     font-weight: 700;
     font-size: 0.96rem;
-    color: #111827;
+    color: var(--text-main);
     display: flex;
     align-items: center;
     flex-wrap: wrap;
     gap: 5px;
     min-width: 0;
     flex: 1;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
   }
 
   .item-title a {
-    color: var(--link-blue);
+    color: var(--link-sky);
     text-decoration: none;
-    border-bottom: 1.5px solid rgba(29, 78, 216, 0.35);
+    border-bottom: 1.5px solid rgba(147, 197, 253, 0.45);
   }
 
   .item-sub {
     font-size: 0.82rem;
     color: var(--text-muted);
+    font-weight: 500;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
   }
 
   .actions-row {
@@ -510,14 +607,19 @@
   }
 
   .chip-dir {
-    background: #eff6ff;
-    color: #1d4ed8;
-    border: 1px solid #bfdbfe;
+    background: rgba(59, 130, 246, 0.22);
+    color: #dbeafe;
+    border: 1px solid rgba(147, 197, 253, 0.36);
+  }
+
+  .chip-dir:hover {
+    background: rgba(59, 130, 246, 0.38);
   }
 
   .badge-opt {
-    background: #dbeafe;
-    color: #1e40af;
+    background: rgba(245, 158, 11, 0.25);
+    border: 1px solid rgba(253, 230, 138, 0.38);
+    color: #fef3c7;
     font-size: 0.66rem;
     font-weight: 700;
     padding: 2px 6px;
@@ -537,7 +639,7 @@
     border-radius: 8px;
     border: 1px solid transparent;
     background: transparent;
-    color: #6b7280;
+    color: rgba(255, 255, 255, 0.78);
     font-size: 1rem;
     line-height: 1;
     display: inline-flex;
@@ -550,9 +652,9 @@
 
   .kebab-btn:hover,
   .kebab-btn[aria-expanded="true"] {
-    background: #f3f4f6;
-    border-color: #e5e7eb;
-    color: #111827;
+    background: rgba(255, 255, 255, 0.16);
+    border-color: rgba(255, 255, 255, 0.28);
+    color: #fff;
   }
 
   .tile-dropdown {
@@ -561,10 +663,12 @@
     right: 0;
     top: calc(100% + 4px);
     min-width: 132px;
-    background: #fff;
-    border: 1.5px solid #e5d5b7;
+    background: rgba(15, 28, 25, 0.94);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.28);
     border-radius: 11px;
-    box-shadow: 0 10px 24px rgba(11, 25, 44, 0.22);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
     padding: 4px;
     z-index: 60;
   }
@@ -584,7 +688,7 @@
     padding: 7px 10px;
     font-size: 0.8rem;
     font-weight: 600;
-    color: #1f2937;
+    color: #f9fafb;
     display: flex;
     align-items: center;
     gap: 7px;
@@ -592,15 +696,15 @@
   }
 
   .tile-menu-item:hover {
-    background: #fdf8ee;
+    background: rgba(255, 255, 255, 0.12);
   }
 
   .tile-menu-item.danger {
-    color: #991b1b;
+    color: #fca5a5;
   }
 
   .tile-menu-item.danger:hover {
-    background: #fef2f2;
+    background: rgba(239, 68, 68, 0.18);
   }
 
   /* BOTTOM SECTION (SINGLE PANEL) */
@@ -611,11 +715,13 @@
   }
 
   .panel {
-    background: var(--card-cream);
-    border: 2.5px solid var(--card-border);
+    background: var(--card-glass);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1.5px solid var(--card-border);
     border-radius: 18px;
     padding: 14px;
-    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
     display: flex;
     flex-direction: column;
   }
@@ -632,7 +738,7 @@
     flex-wrap: wrap;
     margin-bottom: 10px;
     padding-bottom: 8px;
-    border-bottom: 1.5px solid #e5d5b7;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.24);
   }
 
   .panel-title-wrap {
@@ -645,7 +751,8 @@
 
   .panel-header h3 {
     font-size: 1.05rem;
-    color: #7c2d12;
+    color: #fff;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
     cursor: pointer;
     word-break: break-word;
   }
@@ -666,9 +773,11 @@
     margin-top: 14px;
     padding: 10px 14px;
     border-radius: 14px;
-    background: rgba(255, 255, 255, 0.1);
-    border: 1px dashed rgba(255, 255, 255, 0.32);
-    color: #e2e8f0;
+    background: rgba(11, 29, 24, 0.56);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px dashed rgba(255, 255, 255, 0.35);
+    color: #ecfdf5;
     font-size: 0.82rem;
   }
 
@@ -677,9 +786,9 @@
   }
 
   .btn-restore-sec {
-    background: rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.2);
     color: #fff;
-    border: 1px solid rgba(255, 255, 255, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.38);
     border-radius: 999px;
     padding: 5px 12px;
     font-size: 0.78rem;
@@ -695,25 +804,32 @@
 
   .ticket-card {
     position: relative;
-    background: #fff;
-    border: 1.5px solid #e5d5b7;
+    background: var(--tile-glass);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border: 1px solid var(--tile-border);
     border-radius: 11px;
     padding: 10px;
     display: flex;
     gap: 9px;
     align-items: flex-start;
+    transition: background 0.14s;
+  }
+
+  .ticket-card:hover {
+    background: var(--tile-glass-hover);
   }
 
   .ticket-card.checked {
-    background: #f0fdf4;
-    border-color: #86efac;
+    background: rgba(22, 101, 52, 0.34);
+    border-color: rgba(134, 239, 172, 0.45);
   }
 
   .ticket-card input[type="checkbox"] {
     width: 19px;
     height: 19px;
     margin-top: 2px;
-    accent-color: var(--green-light);
+    accent-color: #4ade80;
     cursor: pointer;
     flex-shrink: 0;
   }
@@ -737,32 +853,38 @@
     font-weight: 700;
     font-size: 0.92rem;
     cursor: pointer;
-    color: #111827;
+    color: var(--text-main);
     min-width: 0;
     flex: 1;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
   }
 
   .ticket-card.checked .ticket-info label {
     text-decoration: line-through;
-    color: #4b5563;
+    color: #d1fae5;
+    opacity: 0.78;
   }
 
   .ticket-time {
     font-size: 0.78rem;
     color: var(--text-muted);
+    font-weight: 500;
   }
 
   .ticket-link {
     font-size: 0.78rem;
     font-weight: 600;
-    color: var(--link-blue);
+    color: var(--link-sky);
     text-decoration: none;
     word-break: break-word;
   }
 
   .progress-bar {
     margin-top: 12px;
-    background: linear-gradient(135deg, var(--red-festive), var(--red-dark));
+    background: linear-gradient(135deg, rgba(185, 28, 28, 0.74), rgba(136, 19, 19, 0.8));
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border: 1px solid rgba(254, 202, 202, 0.3);
     color: #fff;
     text-align: center;
     font-weight: 700;
@@ -772,7 +894,8 @@
   }
 
   .progress-bar.all-done {
-    background: linear-gradient(135deg, var(--green-light), var(--green-pine));
+    background: linear-gradient(135deg, rgba(22, 101, 52, 0.76), rgba(20, 83, 45, 0.82));
+    border-color: rgba(187, 247, 208, 0.35);
   }
 
   .empty-hint {
@@ -786,7 +909,7 @@
   .modal-backdrop {
     position: fixed;
     inset: 0;
-    background: rgba(11, 25, 44, 0.74);
+    background: rgba(7, 27, 22, 0.78);
     display: none;
     align-items: center;
     justify-content: center;
@@ -800,20 +923,21 @@
   }
 
   .modal {
-    background: var(--card-cream);
-    border: 2.5px solid var(--card-border);
+    background: rgba(253, 248, 238, 0.98);
+    color: #1f2937;
+    border: 2.5px solid #e5d5b7;
     border-radius: 18px;
     width: 100%;
     max-width: 440px;
     max-height: 90dvh;
     overflow-y: auto;
     padding: 18px;
-    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5);
   }
 
   .modal h3 {
     font-size: 1.12rem;
-    color: var(--bg-night);
+    color: var(--bg-pine-deep);
     margin-bottom: 12px;
   }
 
@@ -894,6 +1018,9 @@
 </style>
 </head>
 <body>
+  <div class="whistler-bg" aria-hidden="true"></div>
+  <div class="snow-layer" id="snow-layer" aria-hidden="true"></div>
+
   <div class="container">
     <header>
       <div class="header-top">
@@ -927,7 +1054,7 @@
       <section class="panel" id="tickets-panel">
         <div class="panel-header">
           <div class="panel-title-wrap">
-            <h3 id="tickets-heading" onclick="openSectionModal('tickets')">🎟️ Tickets &amp; Bookings (4)</h3>
+            <h3 id="tickets-heading" onclick="openSectionModal()">🎟️ Tickets &amp; Bookings (4)</h3>
           </div>
           <div class="panel-controls">
             <button type="button" class="btn btn-panel-add" onclick="openTicketModal()">+ Add</button>
@@ -1254,6 +1381,37 @@
   let activeMobileTab = '2026-12-12';
   let inflightPushes = 0;
   let openMenuId = null;
+
+  function initSnowfall() {
+    const container = document.getElementById('snow-layer');
+    if (!container) return;
+    const glyphs = ['❄', '❅', '❆'];
+    const flakeCount = 36;
+    const frag = document.createDocumentFragment();
+
+    for (let i = 0; i < flakeCount; i++) {
+      const flake = document.createElement('span');
+      flake.className = 'snowflake';
+      flake.textContent = glyphs[i % glyphs.length];
+
+      const sizePx = 14 + (i % 5) * 4;
+      const leftPct = (i * 27.5) % 100;
+      const duration = (9 + (i % 7) * 2.2).toFixed(1);
+      const delay = (-((i * 1.9) % 15)).toFixed(1);
+      const drift = ((i % 2 === 0 ? 1 : -1) * (18 + (i % 5) * 7)) + 'px';
+      const opacity = (0.55 + (i % 5) * 0.1).toFixed(2);
+
+      flake.style.fontSize = `${sizePx}px`;
+      flake.style.left = `${leftPct}%`;
+      flake.style.opacity = opacity;
+      flake.style.animationDuration = `${duration}s`;
+      flake.style.animationDelay = `${delay}s`;
+      flake.style.setProperty('--drift', drift);
+      frag.appendChild(flake);
+    }
+
+    container.appendChild(frag);
+  }
 
   function cloneDefaultData() {
     return JSON.parse(JSON.stringify(DEFAULT_DATA));
@@ -2088,6 +2246,7 @@
     });
   });
 
+  initSnowfall();
   renderAll();
   initLiveSync();
 </script>
