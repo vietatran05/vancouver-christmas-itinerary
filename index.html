@@ -1347,9 +1347,15 @@
 
   let pendingCloudData = null;
   let activeMobileTab = '2026-12-12';
+  let localMutationEpoch = 0;
+  let lastPushedEpoch = 0;
 
   function cloneDefaultData() {
     return JSON.parse(JSON.stringify(DEFAULT_DATA));
+  }
+
+  function hasOwn(obj, key) {
+    return Boolean(obj && typeof obj === 'object' && Object.prototype.hasOwnProperty.call(obj, key));
   }
 
   function parseIsoDate(iso) {
@@ -1407,6 +1413,7 @@
     return `${sMonth} ${s.getDate()} – ${eMonth} ${e.getDate()}`;
   }
 
+  // Preserves explicit empty arrays ([]) so deleting all items in a section never resurrects defaults
   function normalizeData(parsed) {
     if (!parsed || typeof parsed !== 'object') return null;
     const base = cloneDefaultData();
@@ -1426,35 +1433,38 @@
     };
 
     let days = [];
-    if (Array.isArray(parsed.days) && parsed.days.length) {
+    if (hasOwn(parsed, 'days') && Array.isArray(parsed.days)) {
       days = parsed.days.map(d => ({
-        date: String(d.date || ''),
-        subtitle: typeof d.subtitle === 'string' ? d.subtitle : '',
-        items: Array.isArray(d.items) ? d.items : []
+        date: String(d && d.date || ''),
+        subtitle: typeof (d && d.subtitle) === 'string' ? d.subtitle : '',
+        items: (d && hasOwn(d, 'items') && Array.isArray(d.items)) ? d.items : []
       }));
-    } else if (Array.isArray(parsed.sat) || Array.isArray(parsed.sun)) {
+    } else if (hasOwn(parsed, 'sat') || hasOwn(parsed, 'sun')) {
       days = [
         {
           date: '2026-12-12',
           subtitle: 'Downtown Vancouver & Langley',
-          items: Array.isArray(parsed.sat) ? parsed.sat : base.days[0].items
+          items: Array.isArray(parsed.sat) ? parsed.sat : []
         },
         {
           date: '2026-12-13',
           subtitle: 'North Vancouver → Langley → Home',
-          items: Array.isArray(parsed.sun) ? parsed.sun : base.days[1].items
+          items: Array.isArray(parsed.sun) ? parsed.sun : []
         }
       ];
     } else {
       days = base.days;
     }
 
-    return {
-      meta,
-      days,
-      tickets: Array.isArray(parsed.tickets) ? parsed.tickets : base.tickets,
-      notes: Array.isArray(parsed.notes) ? parsed.notes : base.notes
-    };
+    const tickets = hasOwn(parsed, 'tickets')
+      ? (Array.isArray(parsed.tickets) ? parsed.tickets : [])
+      : base.tickets;
+
+    const notes = hasOwn(parsed, 'notes')
+      ? (Array.isArray(parsed.notes) ? parsed.notes : [])
+      : base.notes;
+
+    return { meta, days, tickets, notes };
   }
 
   function setSyncStatus(msg, state = 'neutral') {
@@ -1554,6 +1564,11 @@
       dbRef = firebase.database().ref('itinerary');
 
       dbRef.on('value', snapshot => {
+        // Ignore stale echo snapshots while a newer local delete/edit is still saving
+        if (localMutationEpoch > lastPushedEpoch) {
+          return;
+        }
+
         const val = snapshot.val();
         if (!val) {
           dbRef.set(appData).catch(() => {});
@@ -1588,6 +1603,7 @@
 
     setSyncStatus('Refreshing...');
     dbRef.once('value').then(snapshot => {
+      if (localMutationEpoch > lastPushedEpoch) return;
       const normalized = normalizeData(snapshot.val());
       if (normalized) {
         pendingCloudData = null;
@@ -1600,13 +1616,21 @@
 
   function pushToCloud() {
     if (!dbRef) return;
+    const epochAtStart = localMutationEpoch;
     setSyncStatus('Saving...');
     dbRef.set(appData)
-      .then(() => setSyncStatus('Synced', 'online'))
+      .then(() => {
+        if (epochAtStart === localMutationEpoch) {
+          lastPushedEpoch = epochAtStart;
+          setSyncStatus('Synced', 'online');
+        }
+      })
       .catch(() => setSyncStatus('Saved locally', 'warn'));
   }
 
   function persistData() {
+    localMutationEpoch += 1;
+    pendingCloudData = null;
     sortAllDays();
     saveLocalData();
     pushToCloud();
@@ -1905,10 +1929,12 @@
   }
 
   function flushPendingIfSafe() {
-    if (!isUserActivelyEditing() && pendingCloudData) {
+    if (!isUserActivelyEditing() && pendingCloudData && localMutationEpoch <= lastPushedEpoch) {
       const next = pendingCloudData;
       pendingCloudData = null;
       applyRemoteData(next);
+    } else if (!isUserActivelyEditing()) {
+      pendingCloudData = null;
     }
   }
 
