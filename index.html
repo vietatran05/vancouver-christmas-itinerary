@@ -168,13 +168,6 @@
     background: #facc15;
   }
 
-  .header-actions {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    flex-shrink: 0;
-  }
-
   .icon-btn {
     display: inline-flex;
     align-items: center;
@@ -191,25 +184,18 @@
     cursor: pointer;
     touch-action: manipulation;
     white-space: nowrap;
+    flex-shrink: 0;
     transition: background 0.15s;
+  }
+
+  .icon-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
   }
 
   .icon-btn.icon-only {
     width: 36px;
     padding: 0;
     font-size: 0.92rem;
-  }
-
-  .icon-btn.edit-btn {
-    background: #fff;
-    color: var(--bg-night);
-    border-color: #fff;
-  }
-
-  .icon-btn.edit-btn.active {
-    background: #facc15;
-    color: #111827;
-    border-color: #facc15;
   }
 
   @media (max-width: 560px) {
@@ -384,24 +370,6 @@
     white-space: nowrap;
   }
 
-  .btn-day-edit {
-    display: none;
-    background: rgba(0, 0, 0, 0.25);
-    color: #fff;
-    border: 1px solid rgba(255, 255, 255, 0.35);
-    border-radius: 999px;
-    width: 30px;
-    height: 30px;
-    align-items: center;
-    justify-content: center;
-    font-size: 0.78rem;
-    cursor: pointer;
-  }
-
-  body.editing .btn-day-edit {
-    display: inline-flex;
-  }
-
   .schedule-list {
     padding: 12px;
     display: flex;
@@ -411,6 +379,7 @@
   }
 
   .item {
+    position: relative;
     display: grid;
     grid-template-columns: 96px minmax(0, 1fr);
     gap: 10px;
@@ -475,6 +444,13 @@
     min-width: 0;
   }
 
+  .item-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
   .item-title {
     font-weight: 700;
     font-size: 0.96rem;
@@ -483,6 +459,8 @@
     align-items: center;
     flex-wrap: wrap;
     gap: 5px;
+    min-width: 0;
+    flex: 1;
   }
 
   .item-title a {
@@ -525,18 +503,6 @@
     border: 1px solid #bfdbfe;
   }
 
-  .chip-edit {
-    background: #fef3c7;
-    color: #92400e;
-    border: 1px solid #fcd34d;
-  }
-
-  .chip-del {
-    background: #fee2e2;
-    color: #991b1b;
-    border: 1px solid #fca5a5;
-  }
-
   .badge-opt {
     background: #dbeafe;
     color: #1e40af;
@@ -547,15 +513,82 @@
     text-transform: uppercase;
   }
 
-  .edit-actions {
-    display: none;
-    gap: 6px;
-    margin-top: 6px;
+  /* THREE-DOT TILE MENU */
+  .tile-menu-wrap {
+    position: relative;
+    flex-shrink: 0;
   }
 
-  body.editing .edit-actions {
+  .kebab-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: #6b7280;
+    font-size: 1rem;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: background 0.12s, color 0.12s;
+  }
+
+  .kebab-btn:hover,
+  .kebab-btn[aria-expanded="true"] {
+    background: #f3f4f6;
+    border-color: #e5e7eb;
+    color: #111827;
+  }
+
+  .tile-dropdown {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: calc(100% + 4px);
+    min-width: 132px;
+    background: #fff;
+    border: 1.5px solid #e5d5b7;
+    border-radius: 11px;
+    box-shadow: 0 10px 24px rgba(11, 25, 44, 0.22);
+    padding: 4px;
+    z-index: 60;
+  }
+
+  .tile-dropdown.open {
     display: flex;
-    flex-wrap: wrap;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .tile-menu-item {
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    border: none;
+    border-radius: 8px;
+    padding: 7px 10px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #1f2937;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    cursor: pointer;
+  }
+
+  .tile-menu-item:hover {
+    background: #fdf8ee;
+  }
+
+  .tile-menu-item.danger {
+    color: #991b1b;
+  }
+
+  .tile-menu-item.danger:hover {
+    background: #fef2f2;
   }
 
   /* BOTTOM SECTION */
@@ -622,30 +655,6 @@
     flex-shrink: 0;
   }
 
-  .panel-icon-btn {
-    display: none;
-    align-items: center;
-    justify-content: center;
-    width: 30px;
-    height: 30px;
-    border-radius: 999px;
-    border: 1px solid #d1c4a8;
-    background: #fff;
-    color: #374151;
-    font-size: 0.78rem;
-    cursor: pointer;
-  }
-
-  .panel-icon-btn.danger {
-    background: #fee2e2;
-    border-color: #fca5a5;
-    color: #991b1b;
-  }
-
-  body.editing .panel-icon-btn {
-    display: inline-flex;
-  }
-
   .restore-sections-bar {
     display: none;
     flex-wrap: wrap;
@@ -661,7 +670,7 @@
     font-size: 0.82rem;
   }
 
-  body.editing .restore-sections-bar.has-hidden {
+  .restore-sections-bar.has-hidden {
     display: flex;
   }
 
@@ -683,6 +692,7 @@
   }
 
   .ticket-card {
+    position: relative;
     background: #fff;
     border: 1.5px solid #e5d5b7;
     border-radius: 11px;
@@ -714,11 +724,20 @@
     flex: 1;
   }
 
+  .ticket-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
   .ticket-info label {
     font-weight: 700;
     font-size: 0.92rem;
     cursor: pointer;
     color: #111827;
+    min-width: 0;
+    flex: 1;
   }
 
   .ticket-card.checked .ticket-info label {
@@ -762,6 +781,7 @@
   }
 
   .notes-list li {
+    position: relative;
     display: flex;
     gap: 8px;
     align-items: flex-start;
@@ -779,6 +799,15 @@
   }
 
   .note-content {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 6px;
+    min-width: 0;
+    flex: 1;
+  }
+
+  .note-text-wrap {
     min-width: 0;
     flex: 1;
   }
@@ -935,11 +964,6 @@
             <span id="sync-status">Connecting...</span>
           </span>
         </div>
-
-        <div class="header-actions">
-          <button type="button" class="icon-btn edit-btn" id="edit-toggle-btn" onclick="toggleEditMode()">✏️ Edit</button>
-          <button type="button" class="icon-btn icon-only" id="refresh-btn" onclick="manualRefresh()" title="Sync latest updates" aria-label="Refresh">🔄</button>
-        </div>
       </div>
     </header>
 
@@ -957,8 +981,6 @@
             <h3 id="tickets-heading" onclick="openSectionModal('tickets')">🎟️ Tickets &amp; Bookings (4)</h3>
           </div>
           <div class="panel-controls">
-            <button type="button" class="panel-icon-btn" onclick="openSectionModal('tickets')" title="Rename section">✏️</button>
-            <button type="button" class="panel-icon-btn danger" onclick="toggleSectionVisibility('tickets', false)" title="Hide section">🗑️</button>
             <button type="button" class="btn btn-panel-add" onclick="openTicketModal()">+ Add</button>
           </div>
         </div>
@@ -972,8 +994,6 @@
             <h3 id="notes-heading" onclick="openSectionModal('notes')">📌 Quick Notes</h3>
           </div>
           <div class="panel-controls">
-            <button type="button" class="panel-icon-btn" onclick="openSectionModal('notes')" title="Rename section">✏️</button>
-            <button type="button" class="panel-icon-btn danger" onclick="toggleSectionVisibility('notes', false)" title="Hide section">🗑️</button>
             <button type="button" class="btn btn-panel-add" onclick="openNoteModal()">+ Add</button>
           </div>
         </div>
@@ -981,7 +1001,7 @@
       </section>
     </div>
 
-    <!-- RESTORE HIDDEN SECTIONS BAR (Visible in Edit Mode when a section is hidden) -->
+    <!-- RESTORE HIDDEN SECTIONS BAR -->
     <div class="restore-sections-bar" id="restore-sections-bar"></div>
   </div>
 
@@ -1348,6 +1368,7 @@
   let pendingCloudData = null;
   let activeMobileTab = '2026-12-12';
   let inflightPushes = 0;
+  let openMenuId = null;
 
   function cloneDefaultData() {
     return JSON.parse(JSON.stringify(DEFAULT_DATA));
@@ -1412,7 +1433,6 @@
     return `${sMonth} ${s.getDate()} – ${eMonth} ${e.getDate()}`;
   }
 
-  // Preserves explicit empty arrays ([]) so deleting all items in a section never resurrects defaults
   function normalizeData(parsed) {
     if (!parsed || typeof parsed !== 'object') return null;
     const base = cloneDefaultData();
@@ -1535,7 +1555,6 @@
   }
 
   function isUserActivelyEditing() {
-    if (document.body.classList.contains('editing')) return true;
     return Boolean(document.querySelector('.modal-backdrop.open'));
   }
 
@@ -1591,27 +1610,6 @@
     }
   }
 
-  function manualRefresh() {
-    if (!dbRef) {
-      setSyncStatus('Local only', 'warn');
-      return;
-    }
-
-    setSyncStatus('Refreshing...');
-    dbRef.once('value').then(snapshot => {
-      const normalized = normalizeData(snapshot.val());
-      if (!normalized) return;
-      if (inflightPushes > 0 || isUserActivelyEditing()) {
-        pendingCloudData = normalized;
-        return;
-      }
-      pendingCloudData = null;
-      applyRemoteData(normalized);
-    }).catch(() => {
-      setSyncStatus('Offline', 'warn');
-    });
-  }
-
   function pushToCloud() {
     if (!dbRef) return;
     inflightPushes += 1;
@@ -1658,6 +1656,40 @@
     if (!trimmed) return '';
     if (/^https?:\/\//i.test(trimmed)) return trimmed;
     return 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(trimmed);
+  }
+
+  // --- THREE-DOT TILE MENU ---
+  function closeAllTileMenus() {
+    openMenuId = null;
+    document.querySelectorAll('.tile-dropdown.open').forEach(el => el.classList.remove('open'));
+    document.querySelectorAll('.kebab-btn[aria-expanded="true"]').forEach(btn => btn.setAttribute('aria-expanded', 'false'));
+  }
+
+  function toggleTileMenu(event, menuId) {
+    event.stopPropagation();
+    const isAlreadyOpen = openMenuId === menuId;
+    closeAllTileMenus();
+    if (isAlreadyOpen) return;
+
+    const dropdown = document.getElementById(menuId);
+    const btn = event.currentTarget;
+    if (dropdown) {
+      dropdown.classList.add('open');
+      openMenuId = menuId;
+      if (btn) btn.setAttribute('aria-expanded', 'true');
+    }
+  }
+
+  function renderTileMenu(menuId, editHandlerJs, removeHandlerJs) {
+    return `
+      <div class="tile-menu-wrap">
+        <button type="button" class="kebab-btn" aria-label="Item options" aria-expanded="false" onclick="toggleTileMenu(event, '${menuId}')">⋮</button>
+        <div class="tile-dropdown" id="${menuId}" role="menu">
+          <button type="button" class="tile-menu-item" role="menuitem" onclick="closeAllTileMenus(); ${editHandlerJs}">✏️ Edit</button>
+          <button type="button" class="tile-menu-item danger" role="menuitem" onclick="closeAllTileMenus(); ${removeHandlerJs}">🗑️ Remove</button>
+        </div>
+      </div>
+    `;
   }
 
   function hasAnyBottomSection() {
@@ -1722,7 +1754,6 @@
             <div class="day-subtitle" onclick="openDayModal('${escapeHtml(day.date)}')">${subText} ✎</div>
           </div>
           <div class="day-header-actions">
-            <button type="button" class="btn-day-edit" onclick="openDayModal('${escapeHtml(day.date)}')" title="Edit day label">✏️</button>
             <button type="button" class="btn-add-stop" onclick="openStopModal('${escapeHtml(day.date)}')">+ Stop</button>
           </div>
         </div>
@@ -1756,16 +1787,22 @@
           ? `<div class="actions-row"><a class="chip chip-dir" href="${escapeHtml(mapUrl)}" target="_blank" rel="noopener">🧭 Directions</a></div>`
           : '';
 
+        const safeDate = escapeHtml(day.date);
+        const menuHtml = renderTileMenu(
+          `menu-stop-${dayIdx}-${idx}`,
+          `openStopModal('${safeDate}', ${idx})`,
+          `removeStop('${safeDate}', ${idx})`
+        );
+
         article.innerHTML = `
           <div class="time-badge">${escapeHtml(item.time)}</div>
           <div class="item-body">
-            <div class="item-title">${emojiPrefix}${titleHtml}${optBadge}</div>
+            <div class="item-top">
+              <div class="item-title">${emojiPrefix}${titleHtml}${optBadge}</div>
+              ${menuHtml}
+            </div>
             ${subHtml}
             ${dirHtml}
-            <div class="edit-actions">
-              <button type="button" class="chip chip-edit" onclick="openStopModal('${escapeHtml(day.date)}', ${idx})">✏️ Edit</button>
-              <button type="button" class="chip chip-del" onclick="removeStop('${escapeHtml(day.date)}', ${idx})">🗑️ Remove</button>
-            </div>
           </div>
         `;
 
@@ -1862,16 +1899,21 @@
         ? `<a class="ticket-link" href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener">${escapeHtml(safeUrl)}</a>`
         : '';
 
+      const menuHtml = renderTileMenu(
+        `menu-ticket-${idx}`,
+        `openTicketModal(${idx})`,
+        `removeTicket(${idx})`
+      );
+
       card.innerHTML = `
         <input type="checkbox" id="ticket-chk-${idx}" ${ticket.checked ? 'checked' : ''} onchange="toggleTicketChecked(${idx})">
         <div class="ticket-info">
-          <label for="ticket-chk-${idx}">${escapeHtml(ticket.name)}</label>
+          <div class="ticket-top">
+            <label for="ticket-chk-${idx}">${escapeHtml(ticket.name)}</label>
+            ${menuHtml}
+          </div>
           ${timeHtml}
           ${linkHtml}
-          <div class="edit-actions">
-            <button type="button" class="chip chip-edit" onclick="openTicketModal(${idx})">✏️ Edit</button>
-            <button type="button" class="chip chip-del" onclick="removeTicket(${idx})">🗑️ Remove</button>
-          </div>
         </div>
       `;
 
@@ -1893,7 +1935,7 @@
     container.innerHTML = '';
 
     if (!notes.length) {
-      container.innerHTML = '<li><div class="note-content empty-hint">No notes yet. Tap + Add to add one.</div></li>';
+      container.innerHTML = '<li><div class="note-content"><div class="note-text-wrap empty-hint">No notes yet. Tap + Add to add one.</div></div></li>';
       return;
     }
 
@@ -1908,14 +1950,17 @@
         ? ` <a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener">${linkLabel}</a>`
         : '';
 
+      const menuHtml = renderTileMenu(
+        `menu-note-${idx}`,
+        `openNoteModal(${idx})`,
+        `removeNote(${idx})`
+      );
+
       li.innerHTML = `
         <span class="check">✔</span>
         <div class="note-content">
-          <div>${labelHtml}${textHtml}${linkHtml}</div>
-          <div class="edit-actions">
-            <button type="button" class="chip chip-edit" onclick="openNoteModal(${idx})">✏️ Edit</button>
-            <button type="button" class="chip chip-del" onclick="removeNote(${idx})">🗑️ Remove</button>
-          </div>
+          <div class="note-text-wrap">${labelHtml}${textHtml}${linkHtml}</div>
+          ${menuHtml}
         </div>
       `;
 
@@ -1924,6 +1969,7 @@
   }
 
   function renderAll() {
+    closeAllTileMenus();
     renderHeader();
     renderSectionLayout();
     renderTabsAndDays();
@@ -1970,14 +2016,6 @@
     renderTickets();
   }
 
-  function toggleEditMode() {
-    const isEditing = document.body.classList.toggle('editing');
-    const btn = document.getElementById('edit-toggle-btn');
-    btn.classList.toggle('active', isEditing);
-    btn.textContent = isEditing ? '✓ Done' : '✏️ Edit';
-    if (!isEditing) flushPendingIfSafe();
-  }
-
   function closeModal(modalId) {
     document.getElementById(modalId).classList.remove('open');
     flushPendingIfSafe();
@@ -1987,10 +2025,10 @@
   function toggleSectionVisibility(sectionKey, isVisible) {
     const meta = appData.meta || DEFAULT_DATA.meta;
     if (sectionKey === 'tickets') {
-      if (!isVisible && !confirm(`Remove "${meta.ticketsTitle || 'Tickets & Bookings'}" from view? (You can re-add it anytime in Edit mode or ⚙️ Settings.)`)) return;
+      if (!isVisible && !confirm(`Remove "${meta.ticketsTitle || 'Tickets & Bookings'}" from view? (You can re-add it anytime in ⚙️ Settings.)`)) return;
       meta.showTickets = isVisible;
     } else if (sectionKey === 'notes') {
-      if (!isVisible && !confirm(`Remove "${meta.notesTitle || 'Quick Notes'}" from view? (You can re-add it anytime in Edit mode or ⚙️ Settings.)`)) return;
+      if (!isVisible && !confirm(`Remove "${meta.notesTitle || 'Quick Notes'}" from view? (You can re-add it anytime in ⚙️ Settings.)`)) return;
       meta.showNotes = isVisible;
     }
     appData.meta = meta;
@@ -2284,6 +2322,19 @@
     persistData();
     renderNotes();
   }
+
+  document.addEventListener('click', function(e) {
+    if (!e.target.closest('.tile-menu-wrap')) {
+      closeAllTileMenus();
+    }
+  });
+
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+      closeAllTileMenus();
+      document.querySelectorAll('.modal-backdrop.open').forEach(m => closeModal(m.id));
+    }
+  });
 
   ['trip-modal', 'section-modal', 'day-modal', 'stop-modal', 'ticket-modal', 'note-modal'].forEach(id => {
     document.getElementById(id).addEventListener('click', function(e) {
